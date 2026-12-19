@@ -10,7 +10,7 @@ export interface PlayerRecord {
     best_round_profit: number;
     rounds_played: number;
   };
-  /** Today's date in UTC, e.g. "2026-12-19". */
+  /** Today's game day: the date in New York, e.g. "2026-12-19". */
   day: string;
   /** Daily credits left today (100 if the player hasn't dealt yet today). */
   daily: number;

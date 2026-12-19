@@ -31,7 +31,7 @@ export interface PlayerSummary {
   peakReachedAt: string | null;
   bestRoundProfit: number;
   roundsPlayed: number;
-  /** The current game day (UTC). */
+  /** The current game day (the date in New York). */
   day: string;
 }
 

@@ -159,6 +159,27 @@ describe('leaderboards', () => {
       { rank: 2, username: 'alice', bank: 50 },
     ]);
   });
+
+  it('leave out hidden profiles and rank the rest without gaps', async () => {
+    const a = await newUser('alice');
+    const bad = await newUser('badname');
+    await db.query(`update public.profiles set bank = 50, peak_bank = 50, peak_reached_at = now() where id = $1`, [a]);
+    await db.query(`update public.profiles set bank = 900, peak_bank = 900, peak_reached_at = now(), hidden = true where id = $1`, [bad]);
+
+    for (const view of ['leaderboard_all_time', 'leaderboard_current']) {
+      const rows = await db.query(`select rank, username from public.${view}`);
+      expect(rows.rows).toEqual([{ rank: 1, username: 'alice' }]);
+    }
+  });
+});
+
+describe('game day', () => {
+  it('is the date in New York, not UTC', async () => {
+    const { rows } = await db.query<{ ok: boolean }>(
+      `select public.utc_today() = (now() at time zone 'America/New_York')::date as ok`,
+    );
+    expect(rows[0]?.ok).toBe(true);
+  });
 });
 
 describe('access from the browser roles', () => {
@@ -180,6 +201,12 @@ describe('access from the browser roles', () => {
 
   it('cannot see profiles without a username', async () => {
     await newUser(null);
+    expect(await asRole('anon', 'select id from public.profiles')).toEqual([]);
+  });
+
+  it('cannot see hidden profiles', async () => {
+    const id = await newUser('badname');
+    await db.query('update public.profiles set hidden = true where id = $1', [id]);
     expect(await asRole('anon', 'select id from public.profiles')).toEqual([]);
   });
 

@@ -3,6 +3,7 @@ import { applyAction, parseCard, stackedShoe, startRound, toPublicView, type Rou
 import { chipLabel, DENOMINATIONS, MAX_DRAWN_PER_STACK, toChipStacks } from './chips.ts';
 import { dealerReaction } from './dealer.ts';
 import { shouldReload } from './freshness.ts';
+import { msUntilReset } from './reset-time.ts';
 
 function deal(codes: string, bet = 10): RoundState {
   return startRound({ wallet: { daily: 100, bank: 0 }, shoe: stackedShoe(codes.split(' ').map(parseCard)), bet });
@@ -47,6 +48,25 @@ describe('toChipStacks', () => {
   it('draws nothing for zero or less', () => {
     expect(toChipStacks(0)).toEqual([]);
     expect(toChipStacks(-5)).toEqual([]);
+  });
+});
+
+describe('msUntilReset (midnight in New York)', () => {
+  const H = 3_600_000;
+  it('counts to midnight EST in winter (05:00 UTC)', () => {
+    expect(msUntilReset(Date.parse('2026-12-19T12:00:00Z'))).toBe(17 * H);
+    expect(msUntilReset(Date.parse('2026-12-20T04:30:00Z'))).toBe(H / 2);
+    expect(msUntilReset(Date.parse('2026-12-20T05:00:00Z'))).toBe(24 * H);
+  });
+
+  it('counts to midnight EDT in summer (04:00 UTC)', () => {
+    expect(msUntilReset(Date.parse('2026-07-04T12:00:00Z'))).toBe(16 * H);
+  });
+
+  it('handles the days the clocks change', () => {
+    // 2026-03-08 is 23 hours long in New York, 2026-11-01 is 25.
+    expect(msUntilReset(Date.parse('2026-03-08T05:00:00Z'))).toBe(23 * H);
+    expect(msUntilReset(Date.parse('2026-11-01T04:00:00Z'))).toBe(25 * H);
   });
 });
 
