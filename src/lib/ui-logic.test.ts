@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { applyAction, parseCard, stackedShoe, startRound, toPublicView, type RoundState } from '@engine';
-import { toChipStacks } from './chips.ts';
+import { chipLabel, DENOMINATIONS, MAX_DRAWN_PER_STACK, toChipStacks } from './chips.ts';
 import { dealerReaction } from './dealer.ts';
+import { shouldReload } from './freshness.ts';
 
 function deal(codes: string, bet = 10): RoundState {
   return startRound({ wallet: { daily: 100, bank: 0 }, shoe: stackedShoe(codes.split(' ').map(parseCard)), bet });
@@ -16,10 +17,25 @@ describe('toChipStacks', () => {
       [1, 2],
     ]);
     expect(toChipStacks(1250).map((s) => [s.value, s.count])).toEqual([
-      [500, 2],
+      [1000, 1],
       [100, 2],
       [25, 2],
     ]);
+  });
+
+  it('never draws more than a capped stack per denomination, however big the bet', () => {
+    for (const amount of [10_000_000, Number.MAX_SAFE_INTEGER, 99_999]) {
+      const stacks = toChipStacks(amount);
+      expect(stacks.length).toBeLessThanOrEqual(DENOMINATIONS.length);
+      for (const s of stacks) expect(s.drawn).toBe(Math.min(s.count, MAX_DRAWN_PER_STACK));
+    }
+    expect(toChipStacks(10_000_000)).toEqual([expect.objectContaining({ value: 10000, count: 1000, drawn: 8 })]);
+    expect(toChipStacks(Infinity)).toEqual([]);
+    expect(toChipStacks(NaN)).toEqual([]);
+  });
+
+  it('labels big chips in thousands', () => {
+    expect([1, 500, 1000, 10000].map(chipLabel)).toEqual(['1', '500', '1K', '10K']);
   });
 
   it('adds up to the amount', () => {
@@ -31,6 +47,20 @@ describe('toChipStacks', () => {
   it('draws nothing for zero or less', () => {
     expect(toChipStacks(0)).toEqual([]);
     expect(toChipStacks(-5)).toEqual([]);
+  });
+});
+
+describe('shouldReload', () => {
+  it('reloads once into a newer build', () => {
+    expect(shouldReload('b2', 'b1', null)).toBe(true);
+    expect(shouldReload('b2', 'b1', 'b2')).toBe(false);
+  });
+
+  it('stays put on the same build or a bad answer', () => {
+    expect(shouldReload('b1', 'b1', null)).toBe(false);
+    expect(shouldReload(undefined, 'b1', null)).toBe(false);
+    expect(shouldReload('', 'b1', null)).toBe(false);
+    expect(shouldReload(42, 'b1', null)).toBe(false);
   });
 });
 
