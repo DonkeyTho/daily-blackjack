@@ -1,10 +1,13 @@
 # Daily Blackjack
 
 [![CI](https://github.com/DonkeyTho/daily-blackjack/actions/workflows/ci.yml/badge.svg)](https://github.com/DonkeyTho/daily-blackjack/actions/workflows/ci.yml)
+[![Deploy](https://github.com/DonkeyTho/daily-blackjack/actions/workflows/deploy.yml/badge.svg)](https://github.com/DonkeyTho/daily-blackjack/actions/workflows/deploy.yml)
+
+**▶ Play: [donkeytho.github.io/daily-blackjack](https://donkeytho.github.io/daily-blackjack/)**
 
 A free-to-play daily blackjack game with global leaderboards. Everyone gets **100 credits a day**: play them, bank your winnings, and climb the board.
 
-> 🚧 In development. The rules engine and backend are done; the table UI is next.
+> 🚧 In development. It's playable now; the leaderboard screen and visual polish are next.
 
 ## How it works
 
@@ -45,7 +48,7 @@ React ──────────── reads ──────────�
 | Frontend | React, TypeScript, Vite, hosted on GitHub Pages |
 | Auth | Supabase Auth (GitHub / Google OAuth) |
 | Backend | Supabase Edge Functions (Deno) + Postgres with row-level security |
-| Tests / CI | Vitest, ESLint, GitHub Actions |
+| Tests / CI | Vitest, ESLint, GitHub Actions (CI on every PR, deploy to Pages on every merge) |
 
 ### Project layout
 
