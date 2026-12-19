@@ -1,0 +1,26 @@
+name: Keep Supabase awake
+
+# Free Supabase projects pause after about a week with no activity. One tiny read a day
+# keeps the live demo running. Needs two repository variables (Settings → Secrets and
+# variables → Actions → Variables): SUPABASE_URL and SUPABASE_ANON_KEY. Both are public values.
+on:
+  schedule:
+    - cron: '17 9 * * *' # once a day, 09:17 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one leaderboard row
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "SUPABASE_URL / SUPABASE_ANON_KEY repository variables are not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/leaderboard_current?select=rank&limit=1"

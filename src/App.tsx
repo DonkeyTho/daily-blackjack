@@ -1,4 +1,4 @@
-import { DEFAULT_RULES } from './engine/index.ts';
+import { DEFAULT_RULES } from '@engine';
 
 // Placeholder screen until the table UI is built (Milestone 4).
 export default function App() {
