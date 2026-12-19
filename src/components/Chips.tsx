@@ -1,28 +1,25 @@
 import type { CSSProperties } from 'react';
-import { toChipStacks } from '../lib/chips.ts';
+import { chipLabel, toChipStacks } from '../lib/chips.ts';
 
-// Past this many, a stack is drawn at this height (the label shows the real amount).
-const MAX_DRAWN = 8;
-
-/** An amount drawn as side-on stacks of chips, one stack per denomination. */
-export function ChipStacks({ amount, label = true }: { amount: number; label?: boolean }) {
+/**
+ * An amount drawn as side-on stacks of chips, one stack per denomination.
+ * Stacks are capped in height (see MAX_DRAWN_PER_STACK); a capped stack shows its real count.
+ */
+export function ChipStacks({ amount }: { amount: number }) {
   const stacks = toChipStacks(amount);
   if (stacks.length === 0) return null;
 
   return (
-    <div className="chip-stacks" aria-label={`${amount} credits in chips`} role="img">
-      {stacks.map((s) => {
-        const drawn = Math.min(s.count, MAX_DRAWN);
-        return (
-          <div key={s.value} className="chip-stack" style={{ '--chip': s.color } as CSSProperties} title={`${s.count} × ${s.value}`}>
-            {Array.from({ length: drawn - 1 }, (_, i) => (
-              <div key={i} className="chip-edge" />
-            ))}
-            <div className="chip-top" data-value={s.value} />
-          </div>
-        );
-      })}
-      {label && <span className="sr-only">{amount}</span>}
+    <div className="chip-stacks" role="img" aria-label={`${amount.toLocaleString()} credits in chips`}>
+      {stacks.map((s) => (
+        <div key={s.value} className="chip-stack" style={{ '--chip': s.color } as CSSProperties} title={`${s.count} × ${s.value}`}>
+          {Array.from({ length: s.drawn - 1 }, (_, i) => (
+            <div key={i} className="chip-edge" />
+          ))}
+          <div className="chip-top" data-value={chipLabel(s.value)} />
+          {s.count > s.drawn && <span className="chip-count">×{s.count.toLocaleString()}</span>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -48,7 +45,7 @@ export function ChipButton({
       disabled={disabled}
       aria-label={`Add ${value} to bet`}
     >
-      <span>{value}</span>
+      <span>{chipLabel(value)}</span>
     </button>
   );
 }

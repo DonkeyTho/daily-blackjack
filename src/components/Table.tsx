@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ActionType, Outcome, PublicHand, PublicRoundView } from '@engine';
 import type { GameController } from '../hooks/useGame.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
-import { DENOMINATIONS } from '../lib/chips.ts';
+import { BET_CHIPS } from '../lib/chips.ts';
 import { dealerReaction } from '../lib/dealer.ts';
 import { CatDealer } from './CatDealer.tsx';
 import { ChipButton, ChipStacks } from './Chips.tsx';
@@ -25,9 +25,6 @@ const OUTCOME_LABEL: Record<Outcome, string> = {
   lose: 'Lose',
   surrender: 'Surrendered',
 };
-
-// Smallest first for the bet buttons.
-const CHIP_BUTTONS = [...DENOMINATIONS].reverse();
 
 export function Table({ game }: { game: GameController }) {
   const snapshot = game.snapshot!;
@@ -191,7 +188,7 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
         <ChipStacks amount={amount} />
       </div>
       <div className="bet-row">
-        {CHIP_BUTTONS.map((chip) => (
+        {BET_CHIPS.map((chip) => (
           <ChipButton
             key={chip.value}
             value={chip.value}
