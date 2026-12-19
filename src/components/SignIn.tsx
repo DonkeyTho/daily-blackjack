@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { redirectUrl, supabase } from '../lib/supabase.ts';
+import { routeHref } from '../hooks/useRoute.ts';
+import { signInWithGitHub } from '../lib/supabase.ts';
 
 export function SignIn() {
   const [error, setError] = useState<string | null>(null);
@@ -8,13 +9,10 @@ export function SignIn() {
   async function signIn() {
     setPending(true);
     setError(null);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'github',
-      options: { redirectTo: redirectUrl() },
-    });
-    // On success the browser leaves for GitHub, so we only get here on failure.
-    if (error) {
-      setError(error.message);
+    // On success the browser leaves for GitHub, so we only get a message back on failure.
+    const message = await signInWithGitHub();
+    if (message) {
+      setError(message);
       setPending(false);
     }
   }
@@ -32,6 +30,9 @@ export function SignIn() {
         {pending ? 'Opening GitHub…' : 'Sign in with GitHub'}
       </button>
       {error && <p className="error">{error}</p>}
+      <p className="hint">
+        <a href={routeHref('leaderboards')}>See who's on top first →</a>
+      </p>
     </section>
   );
 }

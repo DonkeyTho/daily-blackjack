@@ -15,3 +15,12 @@ export const supabase = createClient(url ?? 'http://localhost', key ?? 'missing-
 export function redirectUrl(): string {
   return new URL(import.meta.env.BASE_URL, window.location.origin).toString();
 }
+
+/** Sends the browser to GitHub to sign in. Resolves with an error message only if that fails. */
+export async function signInWithGitHub(): Promise<string | null> {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'github',
+    options: { redirectTo: redirectUrl() },
+  });
+  return error?.message ?? null;
+}

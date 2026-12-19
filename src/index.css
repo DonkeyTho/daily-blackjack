@@ -46,9 +46,38 @@ code {
   padding: 0.5rem 0 1rem;
 }
 
+a {
+  color: var(--gold);
+}
+
 .brand {
   font-weight: 700;
   font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a[aria-current='page'] {
+  color: var(--ink);
+  background: rgba(244, 241, 232, 0.12);
 }
 
 .stats {
@@ -404,7 +433,122 @@ code {
   background: #6e7681 !important;
 }
 
+/* Leaderboards ------------------------------------------------------------ */
+
+.leaderboards {
+  padding: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(244, 241, 232, 0.15);
+}
+
+.tab {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab-active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.board th,
+.board td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(244, 241, 232, 0.08);
+}
+
+.board th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.board .num {
+  text-align: right;
+}
+
+.board .col-rank {
+  width: 3rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.board .player {
+  font-weight: 600;
+}
+
+.board .score {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.board tr.me td {
+  background: rgba(227, 179, 65, 0.12);
+}
+
+.board .you {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 0.4rem;
+}
+
+.board tr.gap td {
+  text-align: center;
+  color: var(--muted);
+  border-bottom: none;
+  padding: 0.2rem;
+}
+
+.board-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+.empty,
+.loading-inline {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 0;
+}
+
 @media (max-width: 600px) {
+  .hide-sm {
+    display: none;
+  }
   .stats {
     order: 3;
     width: 100%;
