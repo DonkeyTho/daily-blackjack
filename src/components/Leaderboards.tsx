@@ -13,8 +13,6 @@ const BOARDS: { id: Board; title: string; blurb: string }[] = [
   { id: 'current', title: 'Current Leaders', blurb: "Who's holding the biggest bank right now." },
 ];
 
-const MEDALS = ['🥇', '🥈', '🥉'];
-
 export function Leaderboards({ username }: { username: string | null }) {
   const [board, setBoard] = useState<Board>('all-time');
   const info = BOARDS.find((b) => b.id === board)!;
@@ -135,7 +133,7 @@ function BoardTable<B extends Board>({ board, username }: { board: B; username: 
 function Row({ row, allTime, isMe }: { row: AllTimeRow | CurrentRow; allTime: boolean; isMe: boolean }) {
   return (
     <tr className={isMe ? 'me' : undefined}>
-      <td className="col-rank">{MEDALS[row.rank - 1] ?? row.rank}</td>
+      <td className={`col-rank ${row.rank <= 3 ? `rank-${row.rank}` : ''}`}>{String(row.rank).padStart(2, '0')}</td>
       <td className="player">
         {row.username}
         {isMe && <span className="you"> you</span>}
