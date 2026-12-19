@@ -1,0 +1,224 @@
+// End-to-end tests of the game Edge Function's logic: request handling, the engine and the
+// real SQL functions together. Only the HTTP and auth wrapper in index.ts is left out.
+import type { PGlite } from '@electric-sql/pglite';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { parseCard, stackedShoe } from '../functions/_shared/engine/index.ts';
+import { handleGame, type GameSnapshot } from '../functions/game/handler.ts';
+import { checkUsername } from '../functions/game/username.ts';
+import { createTestDb, createUser, PgliteStore } from './pglite.ts';
+
+let db: PGlite;
+let store: PgliteStore;
+
+beforeEach(async () => {
+  db = await createTestDb();
+  store = new PgliteStore(db);
+});
+
+/** Puts a stacked shoe in place so the next deal is predictable. */
+async function stackShoe(userId: string, codes: string) {
+  const shoe = stackedShoe(codes.split(' ').map(parseCard));
+  await db.query('select public.save_shoe($1, $2)', [userId, JSON.stringify(shoe)]);
+}
+
+async function ok(userId: string, body: unknown): Promise<GameSnapshot> {
+  const res = await handleGame(store, userId, body);
+  if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${JSON.stringify(res.body)}`);
+  return res.body as GameSnapshot;
+}
+
+async function fails(userId: string, body: unknown) {
+  const res = await handleGame(store, userId, body);
+  expect(res.status).not.toBe(200);
+  return { status: res.status, code: (res.body as { error: { code: string } }).error.code };
+}
+
+describe('state', () => {
+  it('shows a new player 100 daily credits and no round', async () => {
+    const id = await createUser(db, null);
+    const s = await ok(id, { action: 'state' });
+    expect(s.player).toMatchObject({ username: null, bank: 0, daily: 100, peakBank: 0, roundsPlayed: 0 });
+    expect(s.round).toBeNull();
+  });
+
+  it('returns 404 for an account with no profile', async () => {
+    expect(await fails('00000000-0000-0000-0000-000000000000', { action: 'state' })).toEqual({
+      status: 404,
+      code: 'NO_PROFILE',
+    });
+  });
+});
+
+describe('a full round', () => {
+  it('deals, hides the hole card, and pays the bank when the player wins', async () => {
+    const id = await createUser(db, 'player1');
+    await stackShoe(id, '10S 9H 9D 8C');
+
+    const dealt = await ok(id, { action: 'deal', bet: 10 });
+    expect(dealt.player.daily).toBe(90);
+    expect(dealt.round?.phase).toBe('player');
+    expect(dealt.round?.dealer).toEqual([parseCard('9H'), null]);
+    expect(dealt.round).not.toHaveProperty('shoe');
+    expect(dealt.roundId).toBeTruthy();
+
+    // Reloading the page shows the same round.
+    const reloaded = await ok(id, { action: 'state' });
+    expect(reloaded.roundId).toBe(dealt.roundId);
+    expect(reloaded.round?.dealer[1]).toBeNull();
+
+    const done = await ok(id, { action: 'act', roundId: dealt.roundId, move: 'stand' });
+    expect(done.round?.phase).toBe('settled');
+    expect(done.round?.hands[0]?.outcome).toBe('win');
+    expect(done.round?.dealer).toHaveLength(2);
+    expect(done.player).toMatchObject({ bank: 20, daily: 90, peakBank: 20, roundsPlayed: 1, bestRoundProfit: 10 });
+
+    // The round is finished, so it no longer shows up in state.
+    expect((await ok(id, { action: 'state' })).round).toBeNull();
+  });
+
+  it('settles a blackjack on the deal', async () => {
+    const id = await createUser(db);
+    await stackShoe(id, 'AS 9H KD 7C');
+    const s = await ok(id, { action: 'deal', bet: 10 });
+    expect(s.round?.phase).toBe('settled');
+    expect(s.player.bank).toBe(25);
+    expect((await ok(id, { action: 'state' })).round).toBeNull();
+  });
+
+  it('plays a split with a double across several requests', async () => {
+    const id = await createUser(db);
+    await stackShoe(id, '8S 6H 8D 10C 3S 10H KD 5S');
+    let s = await ok(id, { action: 'deal', bet: 10 });
+    s = await ok(id, { action: 'act', roundId: s.roundId, move: 'split' });
+    s = await ok(id, { action: 'act', roundId: s.roundId, move: 'double' });
+    s = await ok(id, { action: 'act', roundId: s.roundId, move: 'stand' });
+    expect(s.round?.hands.map((h) => h.outcome)).toEqual(['push', 'lose']);
+    expect(s.player).toMatchObject({ daily: 70, bank: 20 });
+  });
+
+  it('bets banked credits once daily credits are used up', async () => {
+    const id = await createUser(db, 'player1', 500);
+    await stackShoe(id, '10S 10H 7D 8C');
+    const dealt = await ok(id, { action: 'deal', bet: 300 });
+    expect(dealt.player).toMatchObject({ daily: 0, bank: 300 });
+    const done = await ok(id, { action: 'act', roundId: dealt.roundId, move: 'stand' }); // 17 loses to 18
+    expect(done.player).toMatchObject({ daily: 0, bank: 300, peakBank: 500 });
+  });
+});
+
+describe('rules the server enforces', () => {
+  it('requires a username before dealing', async () => {
+    const id = await createUser(db, null);
+    expect(await fails(id, { action: 'deal', bet: 10 })).toEqual({ status: 400, code: 'USERNAME_REQUIRED' });
+  });
+
+  it('refuses a bet larger than daily + bank', async () => {
+    const id = await createUser(db, 'player1', 5);
+    expect(await fails(id, { action: 'deal', bet: 106 })).toEqual({ status: 400, code: 'INSUFFICIENT_CREDITS' });
+  });
+
+  it('refuses a second deal while a round is in progress', async () => {
+    const id = await createUser(db);
+    await stackShoe(id, '10S 9H 7D 8C');
+    await ok(id, { action: 'deal', bet: 10 });
+    expect(await fails(id, { action: 'deal', bet: 10 })).toEqual({ status: 409, code: 'ROUND_IN_PROGRESS' });
+  });
+
+  it('refuses an illegal move', async () => {
+    const id = await createUser(db);
+    await stackShoe(id, '10S 9H 7D 8C');
+    const s = await ok(id, { action: 'deal', bet: 10 });
+    expect(await fails(id, { action: 'act', roundId: s.roundId, move: 'split' })).toEqual({
+      status: 400,
+      code: 'ILLEGAL_ACTION',
+    });
+  });
+
+  it('refuses moves on a finished or unknown round', async () => {
+    const id = await createUser(db);
+    await stackShoe(id, '10S 9H 9D 8C');
+    const s = await ok(id, { action: 'deal', bet: 10 });
+    await ok(id, { action: 'act', roundId: s.roundId, move: 'stand' });
+    expect(await fails(id, { action: 'act', roundId: s.roundId, move: 'hit' })).toEqual({
+      status: 409,
+      code: 'NO_ACTIVE_ROUND',
+    });
+  });
+
+  it("can't touch another player's round", async () => {
+    const alice = await createUser(db, 'alice');
+    const bob = await createUser(db, 'bob');
+    await stackShoe(alice, '10S 9H 7D 8C');
+    const s = await ok(alice, { action: 'deal', bet: 10 });
+    expect(await fails(bob, { action: 'act', roundId: s.roundId, move: 'stand' })).toEqual({
+      status: 409,
+      code: 'NO_ACTIVE_ROUND',
+    });
+  });
+
+  it('turns a lost race (double-click) into a 409 instead of a double payout', async () => {
+    const id = await createUser(db);
+    await stackShoe(id, '10S 9H 9D 8C');
+    const s = await ok(id, { action: 'deal', bet: 10 });
+    const results = await Promise.all([
+      handleGame(store, id, { action: 'act', roundId: s.roundId, move: 'stand' }),
+      handleGame(store, id, { action: 'act', roundId: s.roundId, move: 'stand' }),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([200, 409]);
+    expect((await ok(id, { action: 'state' })).player.bank).toBe(20);
+  });
+
+  it.each([
+    [null],
+    ['nope'],
+    [{ action: 'fly' }],
+    [{ action: 'deal' }],
+    [{ action: 'deal', bet: 2.5 }],
+    [{ action: 'act', roundId: 'x', move: 'cheat' }],
+    [{ action: 'set-username' }],
+  ])('rejects a malformed request: %j', async (body) => {
+    const id = await createUser(db);
+    expect(await fails(id, body)).toEqual({ status: 400, code: 'BAD_REQUEST' });
+  });
+});
+
+describe('usernames', () => {
+  it('can be set, and show up on the leaderboard after winning', async () => {
+    const id = await createUser(db, null);
+    const s = await ok(id, { action: 'set-username', username: '  LuckyAce  ' });
+    expect(s.player.username).toBe('LuckyAce');
+
+    await stackShoe(id, 'AS 9H KD 7C');
+    await ok(id, { action: 'deal', bet: 10 });
+    const { rows } = await db.query('select username, peak_bank from public.leaderboard_all_time');
+    expect(rows).toEqual([{ username: 'LuckyAce', peak_bank: 25 }]);
+  });
+
+  it('must be unique, ignoring case', async () => {
+    await createUser(db, 'LuckyAce');
+    const id = await createUser(db, null);
+    expect(await fails(id, { action: 'set-username', username: 'luckyace' })).toEqual({
+      status: 409,
+      code: 'USERNAME_TAKEN',
+    });
+  });
+
+  it('must have a valid format', async () => {
+    const id = await createUser(db, null);
+    expect(await fails(id, { action: 'set-username', username: 'a b' })).toEqual({
+      status: 400,
+      code: 'USERNAME_INVALID',
+    });
+  });
+
+  it('filters offensive and staff-like names', () => {
+    expect(checkUsername('Admin_01')).toBe('blocked');
+    expect(checkUsername('xxSh1tl0rdxx')).toBe('blocked');
+    expect(checkUsername('4dm1n')).toBe('blocked');
+    expect(checkUsername('big_shit_energy')).toBe('blocked');
+    expect(checkUsername('ace_of_spades')).toBe(null);
+    expect(checkUsername('player1')).toBe(null);
+    expect(checkUsername('Card_Shark_2026')).toBe(null);
+    expect(checkUsername('no')).toBe('format');
+  });
+});

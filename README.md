@@ -4,7 +4,7 @@
 
 A free-to-play daily blackjack game with global leaderboards. Everyone gets **100 credits a day**: play them, bank your winnings, and climb the board.
 
-> 🚧 In development. The rules engine is done; the backend and table UI are next.
+> 🚧 In development. The rules engine and backend are done; the table UI is next.
 
 ## How it works
 
@@ -32,9 +32,12 @@ A free-to-play daily blackjack game with global leaderboards. Everyone gets **10
 The server runs the game. The browser only sends moves (`hit`, `stand`, …) and draws the state it gets back. It never sees the shoe or the dealer's hole card, so scores can't be faked from DevTools.
 
 ```
-React (GitHub Pages) ──moves──▶ Supabase Edge Function ──▶ Postgres
-        ▲                         runs src/engine            wallet, shoe, rounds
-        └──── public view ◀──────  (hole card hidden)
+React (GitHub Pages) ──moves──▶ Edge Function `game` ──────────▶ Postgres
+        ▲                        checks the token,               start_round / advance_round
+        │                        runs the engine                 (atomic, compare-and-swap)
+        └──── public view ◀───── (shoe + hole card stripped)
+
+React ──────────── reads ────────────────────────────────────▶ leaderboard views (public)
 ```
 
 | Layer | Tech |
@@ -44,9 +47,22 @@ React (GitHub Pages) ──moves──▶ Supabase Edge Function ──▶ Postg
 | Backend | Supabase Edge Functions (Deno) + Postgres with row-level security |
 | Tests / CI | Vitest, ESLint, GitHub Actions |
 
-### The engine (`src/engine`)
+### Project layout
 
-Pure TypeScript with no dependencies, so the same code runs in the browser, in Node tests and in the Deno edge function.
+```
+src/                              React app (imports the engine as @engine)
+supabase/
+  functions/_shared/engine/       blackjack rules engine (shared by server and app)
+  functions/game/                 the game Edge Function
+    handler.ts                    request handling, independent of Deno and Supabase
+    index.ts                      HTTP, CORS and auth wrapper (Deno)
+  migrations/                     database schema, security rules, game functions, leaderboards
+  tests/                          database and handler tests on an in-memory Postgres
+```
+
+### The engine (`supabase/functions/_shared/engine`)
+
+Pure TypeScript with no dependencies, so the same code runs in the browser, in Node tests and in the Deno Edge Function.
 
 - `startRound()` and `applyAction()` are pure: they return a new state and never modify their input. Each round can be stored as JSON and replayed.
 - `legalActions()` is the single source of truth for what a player may do; anything else throws a `RuleError`.
@@ -54,14 +70,32 @@ Pure TypeScript with no dependencies, so the same code runs in the browser, in N
 - Shuffling uses Fisher–Yates with `crypto.getRandomValues` and rejection sampling, so there's no modulo bias.
 - Tests use stacked shoes for exact scenarios, plus a randomized check that credits are never created or destroyed across thousands of rounds.
 
+### The database (`supabase/migrations`)
+
+- **Row-level security on every table.** The browser can read the two leaderboard views and nothing else. It can't write anything, and it can never read the shoe.
+- **All writes go through the `game` function**, which saves with the service role by calling Postgres functions (`start_round`, `advance_round`). Each save runs in one transaction.
+- **Compare-and-swap wallets.** A save names the bank and daily balance it expects to replace, and the round version it expects to advance. If anything changed in between (a double-click, two tabs), the save fails with a 409 instead of paying out twice.
+- **Peak tracking happens in the same update as the bank**, so the All-Time Greats board can't miss a peak.
+- **Daily credits need no cron job.** Each player's row for the day (UTC) is created on their first deal.
+- Tests run the real migrations on [PGlite](https://pglite.dev) (Postgres in WebAssembly), so CI checks the SQL, the access rules and the whole request flow without Docker.
+
 ## Development
 
 ```bash
 npm install
-npm run dev            # start the app
-npm test               # run the engine tests
-npm run test:coverage  # with coverage
+npm run dev               # start the app
+npm test                  # engine, database and Edge Function tests
+npm run test:coverage     # with coverage
 npm run lint && npm run typecheck && npm run build
+```
+
+Backend (needs the [Supabase CLI](https://supabase.com/docs/guides/cli), installed as a dev dependency):
+
+```bash
+npx supabase login
+npx supabase link --project-ref <your-project-ref>
+npm run db:push           # apply migrations
+npm run functions:deploy  # deploy the game function
 ```
 
 ## License
