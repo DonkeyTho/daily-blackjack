@@ -2,6 +2,10 @@ import { useState } from 'react';
 import type { ActionType, Outcome, PublicHand, PublicRoundView } from '@engine';
 import type { GameController } from '../hooks/useGame.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
+import { DENOMINATIONS } from '../lib/chips.ts';
+import { dealerReaction } from '../lib/dealer.ts';
+import { CatDealer } from './CatDealer.tsx';
+import { ChipButton, ChipStacks } from './Chips.tsx';
 import { PlayingCard } from './PlayingCard.tsx';
 
 const ACTION_LABEL: Record<ActionType, string> = {
@@ -15,14 +19,15 @@ const ACTION_LABEL: Record<ActionType, string> = {
 };
 
 const OUTCOME_LABEL: Record<Outcome, string> = {
-  blackjack: 'Blackjack!',
+  blackjack: 'Blackjack',
   win: 'Win',
   push: 'Push',
   lose: 'Lose',
   surrender: 'Surrendered',
 };
 
-const CHIPS = [1, 5, 25, 100];
+// Smallest first for the bet buttons.
+const CHIP_BUTTONS = [...DENOMINATIONS].reverse();
 
 export function Table({ game }: { game: GameController }) {
   const snapshot = game.snapshot!;
@@ -30,6 +35,7 @@ export function Table({ game }: { game: GameController }) {
   const inPlay = round !== null && round.phase !== 'settled';
   // Kept here so the last bet is remembered between hands.
   const [bet, setBet] = useState(10);
+  const reaction = dealerReaction(round);
 
   function act(move: ActionType) {
     if (roundId) void game.send({ action: 'act', roundId, move });
@@ -38,7 +44,17 @@ export function Table({ game }: { game: GameController }) {
   return (
     <section className="table">
       <div className="felt">
-        {round ? <RoundView round={round} /> : <EmptyTable />}
+        <div className="dealer-row">
+          <div className="dealer-side">
+            <CatDealer mood={reaction.mood} />
+            <span className="speech" aria-live="polite">
+              {reaction.line}
+            </span>
+          </div>
+          {/* Remount per round so the new cards animate in. */}
+          {round && <DealerHand key={roundId} round={round} />}
+        </div>
+        {round ? <RoundView key={roundId} round={round} /> : <p className="felt-message cursor">awaiting bet</p>}
       </div>
 
       {game.error && (
@@ -66,8 +82,21 @@ export function Table({ game }: { game: GameController }) {
   );
 }
 
-function EmptyTable() {
-  return <p className="felt-message">Place a bet to deal.</p>;
+function DealerHand({ round }: { round: PublicRoundView }) {
+  const settled = round.phase === 'settled';
+  return (
+    <div className="seat">
+      <div className="seat-label">
+        Dealer <span className="total">{round.dealerTotal}</span>
+        {!settled && <span>showing</span>}
+      </div>
+      <div className="cards">
+        {round.dealer.map((card, i) => (
+          <PlayingCard key={i} card={card} />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function RoundView({ round }: { round: PublicRoundView }) {
@@ -76,17 +105,6 @@ function RoundView({ round }: { round: PublicRoundView }) {
 
   return (
     <>
-      <div className="seat">
-        <div className="seat-label">
-          Dealer <span className="total">{settled ? round.dealerTotal : `${round.dealerTotal} showing`}</span>
-        </div>
-        <div className="cards">
-          {round.dealer.map((card, i) => (
-            <PlayingCard key={i} card={card} />
-          ))}
-        </div>
-      </div>
-
       {round.phase === 'insurance' && (
         <p className="felt-message">
           {round.evenMoneyOffer
@@ -103,39 +121,41 @@ function RoundView({ round }: { round: PublicRoundView }) {
 
       {settled && (
         <p className={`felt-message result ${net > 0 ? 'up' : net < 0 ? 'down' : ''}`}>
-          {round.dealerBlackjack && 'Dealer has blackjack. '}
-          {net > 0 ? `+${net} to your bank` : net < 0 ? `${net} this hand` : 'Your stake went to the bank'}
-          {round.insurance && ` (insurance ${round.insurance.payout > 0 ? 'paid' : 'lost'})`}
+          {net > 0 ? `+${net}` : net < 0 ? `${net}` : '±0'}
+          {round.insurance && (
+            <span className="felt-note"> insurance {round.insurance.payout > 0 ? 'paid' : 'lost'}</span>
+          )}
         </p>
       )}
 
-      {round.reshuffled && !settled && <p className="felt-note">Fresh shoe shuffled.</p>}
+      {round.reshuffled && !settled && <p className="felt-note">fresh shoe shuffled</p>}
     </>
   );
 }
 
 function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
   return (
-    <div className={`seat hand ${active ? 'active' : ''}`}>
-      <div className="cards">
-        {hand.cards.map((card, i) => (
-          <PlayingCard key={i} card={card} />
-        ))}
+    <div className={`hand ${active ? 'active' : ''}`}>
+      <div className="hand-main">
+        <div className="cards">
+          {hand.cards.map((card, i) => (
+            <PlayingCard key={i} card={card} />
+          ))}
+        </div>
+        <div className="seat-label">
+          <span className="total">{hand.soft && hand.total < 21 ? `soft ${hand.total}` : hand.total}</span>
+          {hand.doubled && <span>doubled</span>}
+          {hand.outcome && (
+            <span className={`outcome outcome-${hand.outcome}`}>
+              {OUTCOME_LABEL[hand.outcome]}
+              {hand.payout > 0 && <span className="bet"> +{hand.payout} bank</span>}
+            </span>
+          )}
+        </div>
       </div>
-      <div className="seat-label">
-        <span className="total">
-          {hand.soft && hand.total < 21 ? `soft ${hand.total}` : hand.total}
-        </span>
-        <span className="bet">
-          bet {hand.bet}
-          {hand.doubled && ' (doubled)'}
-        </span>
-        {hand.outcome && (
-          <span className={`outcome outcome-${hand.outcome}`}>
-            {OUTCOME_LABEL[hand.outcome]}
-            {hand.payout > 0 && ` · ${hand.payout} to bank`}
-          </span>
-        )}
+      <div className="seat">
+        <ChipStacks amount={hand.bet} />
+        <span className="seat-label bet">{hand.bet}</span>
       </div>
     </div>
   );
@@ -151,12 +171,14 @@ interface BetPanelProps {
 
 function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
   const countdown = useResetCountdown();
-  const amount = Math.min(bet, available);
+  const amount = Math.max(1, Math.min(bet, available));
 
   if (available < 1) {
     return (
       <div className="bet-panel">
-        <p>You're out of credits. New daily credits in {countdown}.</p>
+        <p className="felt-message">
+          out of credits. new daily credits in <span className="num">{countdown}</span>
+        </p>
       </div>
     );
   }
@@ -165,6 +187,20 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
 
   return (
     <div className="bet-panel">
+      <div className="bet-preview">
+        <ChipStacks amount={amount} />
+      </div>
+      <div className="bet-row">
+        {CHIP_BUTTONS.map((chip) => (
+          <ChipButton
+            key={chip.value}
+            value={chip.value}
+            color={chip.color}
+            onClick={() => setBet(Math.min(available, (bet === 1 ? 0 : amount) + chip.value))}
+            disabled={amount >= available}
+          />
+        ))}
+      </div>
       <div className="bet-row">
         <label className="bet-input">
           Bet
@@ -177,25 +213,20 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
             onChange={(e) => setBet(Math.max(1, Math.floor(Number(e.target.value) || 1)))}
           />
         </label>
-        {CHIPS.map((chip) => (
-          <button key={chip} className="chip" onClick={() => setBet(Math.min(available, amount + chip))}>
-            +{chip}
-          </button>
-        ))}
-        <button className="chip chip-max" onClick={() => setBet(available)}>
+        <button className="btn btn-quiet" onClick={() => setBet(1)}>
+          Clear
+        </button>
+        <button className="btn btn-quiet" onClick={() => setBet(available)}>
           All in
         </button>
-        <button className="chip chip-clear" onClick={() => setBet(1)}>
-          Reset
-        </button>
       </div>
-      <p className="hint">
-        {fromBank > 0 ? `${amount - fromBank} from daily + ${fromBank} from your bank` : `${amount} from daily credits`}
+      <p className="hint num">
+        {fromBank > 0 ? `${amount - fromBank} daily + ${fromBank} bank` : `${amount} from daily credits`}
       </p>
       <button
         className="btn btn-primary btn-large"
         onClick={() => void game.send({ action: 'deal', bet: amount })}
-        disabled={game.busy || amount < 1}
+        disabled={game.busy}
       >
         {game.busy ? 'Dealing…' : 'Deal'}
       </button>

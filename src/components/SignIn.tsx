@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { routeHref } from '../hooks/useRoute.ts';
 import { signInWithGitHub } from '../lib/supabase.ts';
+import { CatDealer } from './CatDealer.tsx';
 
 export function SignIn() {
   const [error, setError] = useState<string | null>(null);
@@ -19,6 +20,7 @@ export function SignIn() {
 
   return (
     <section className="panel intro">
+      <CatDealer mood="idle" />
       <h1>Daily Blackjack</h1>
       <p className="lead">100 free credits every day. Bank your winnings. Climb the leaderboards.</p>
       <ul className="rules">

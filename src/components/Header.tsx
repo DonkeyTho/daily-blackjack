@@ -15,7 +15,7 @@ export function Header({ route, signedIn, player }: HeaderProps) {
   return (
     <header className="header">
       <a className="brand" href={routeHref('table')}>
-        ♠ Daily Blackjack
+        Daily <b>Blackjack</b>
       </a>
 
       <nav className="nav" aria-label="Main">
@@ -53,7 +53,7 @@ export function Header({ route, signedIn, player }: HeaderProps) {
 
 function Stat({ label, value, hint }: { label: string; value: number; hint: string }) {
   return (
-    <div className="stat" title={hint}>
+    <div className={`stat stat-${label.toLowerCase()}`} title={hint}>
       <span className="stat-label">{label}</span>
       <span className="stat-value">{value.toLocaleString()}</span>
     </div>

@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { applyAction, parseCard, stackedShoe, startRound, toPublicView, type RoundState } from '@engine';
+import { toChipStacks } from './chips.ts';
+import { dealerReaction } from './dealer.ts';
+
+function deal(codes: string, bet = 10): RoundState {
+  return startRound({ wallet: { daily: 100, bank: 0 }, shoe: stackedShoe(codes.split(' ').map(parseCard)), bet });
+}
+
+describe('toChipStacks', () => {
+  it('uses the fewest chips, highest first', () => {
+    expect(toChipStacks(137).map((s) => [s.value, s.count])).toEqual([
+      [100, 1],
+      [25, 1],
+      [5, 2],
+      [1, 2],
+    ]);
+    expect(toChipStacks(1250).map((s) => [s.value, s.count])).toEqual([
+      [500, 2],
+      [100, 2],
+      [25, 2],
+    ]);
+  });
+
+  it('adds up to the amount', () => {
+    for (const amount of [1, 4, 30, 99, 501, 12345]) {
+      expect(toChipStacks(amount).reduce((sum, s) => sum + s.value * s.count, 0)).toBe(amount);
+    }
+  });
+
+  it('draws nothing for zero or less', () => {
+    expect(toChipStacks(0)).toEqual([]);
+    expect(toChipStacks(-5)).toEqual([]);
+  });
+});
+
+describe('dealerReaction', () => {
+  const view = (s: RoundState) => toPublicView(s);
+
+  it('asks for a bet with no round', () => {
+    expect(dealerReaction(null)).toEqual({ mood: 'idle', line: 'place your bet' });
+  });
+
+  it('waits on the player mid-round', () => {
+    expect(dealerReaction(view(deal('10S 9H 7D 8C'))).line).toBe('your move');
+  });
+
+  it('offers insurance or even money', () => {
+    expect(dealerReaction(view(deal('10S AH 9D 7C'))).line).toBe('insurance?');
+    expect(dealerReaction(view(deal('AS AH KD 7C'))).line).toBe('even money?');
+  });
+
+  it('is shocked by a player blackjack', () => {
+    expect(dealerReaction(view(deal('AS 9H KD 7C'))).mood).toBe('shocked');
+  });
+
+  it('is smug when the house has blackjack', () => {
+    expect(dealerReaction(view(deal('10S KH 9D AC')))).toEqual({ mood: 'smug', line: 'blackjack. house wins' });
+  });
+
+  it('is annoyed when the player wins', () => {
+    expect(dealerReaction(view(applyAction(deal('10S 9H 9D 8C'), 'stand'))).mood).toBe('annoyed');
+  });
+
+  it('gloats over a bust', () => {
+    expect(dealerReaction(view(applyAction(deal('10S 10H 6D 6C KD'), 'hit')))).toEqual({
+      mood: 'smug',
+      line: 'bust. purrfect',
+    });
+  });
+
+  it('shrugs at a push and respects a surrender', () => {
+    expect(dealerReaction(view(applyAction(deal('10S 10H 8D 8C'), 'stand'))).line).toBe('push. again?');
+    expect(dealerReaction(view(applyAction(deal('10S 10H 6D 7C'), 'surrender'))).line).toBe('wise retreat');
+  });
+});
