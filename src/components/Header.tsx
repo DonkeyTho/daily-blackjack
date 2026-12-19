@@ -1,13 +1,32 @@
 import type { GameSnapshot } from '../lib/api.ts';
-import { supabase } from '../lib/supabase.ts';
+import { signInWithGitHub, supabase } from '../lib/supabase.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
+import { routeHref, type Route } from '../hooks/useRoute.ts';
 
-export function Header({ player }: { player: GameSnapshot['player'] | null }) {
+interface HeaderProps {
+  route: Route;
+  signedIn: boolean;
+  player: GameSnapshot['player'] | null;
+}
+
+export function Header({ route, signedIn, player }: HeaderProps) {
   const countdown = useResetCountdown();
 
   return (
     <header className="header">
-      <span className="brand">♠ Daily Blackjack</span>
+      <a className="brand" href={routeHref('table')}>
+        ♠ Daily Blackjack
+      </a>
+
+      <nav className="nav" aria-label="Main">
+        <a href={routeHref('table')} aria-current={route === 'table' ? 'page' : undefined}>
+          Table
+        </a>
+        <a href={routeHref('leaderboards')} aria-current={route === 'leaderboards' ? 'page' : undefined}>
+          Leaderboards
+        </a>
+      </nav>
+
       {player && (
         <div className="stats">
           <Stat label="Daily" value={player.daily} hint={`resets in ${countdown}`} />
@@ -15,11 +34,18 @@ export function Header({ player }: { player: GameSnapshot['player'] | null }) {
           <Stat label="Peak" value={player.peakBank} hint="all-time best" />
         </div>
       )}
+
       <div className="who">
         {player?.username && <span className="username">{player.username}</span>}
-        <button className="btn btn-quiet" onClick={() => void supabase.auth.signOut()}>
-          Sign out
-        </button>
+        {signedIn ? (
+          <button className="btn btn-quiet" onClick={() => void supabase.auth.signOut()}>
+            Sign out
+          </button>
+        ) : (
+          <button className="btn btn-quiet" onClick={() => void signInWithGitHub()}>
+            Sign in
+          </button>
+        )}
       </div>
     </header>
   );
