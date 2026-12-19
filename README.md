@@ -11,7 +11,7 @@ A free-to-play daily blackjack game with global leaderboards. Everyone gets **10
 
 ## How it works
 
-- **100 daily credits** at midnight UTC. Unused daily credits expire. They don't stack.
+- **100 daily credits** at midnight Eastern time (New York, so it follows daylight saving). Unused daily credits expire. They don't stack.
 - **Your bank is your score.** Anything a hand returns (wins, pushes, surrenders, insurance) goes to the bank.
 - **Bet daily credits, banked credits, or both.** Bets use daily credits first. No table maximum: go all in if you dare.
 - **Two leaderboards**
@@ -79,7 +79,11 @@ Pure TypeScript with no dependencies, so the same code runs in the browser, in N
 - **All writes go through the `game` function**, which saves with the service role by calling Postgres functions (`start_round`, `advance_round`). Each save runs in one transaction.
 - **Compare-and-swap wallets.** A save names the bank and daily balance it expects to replace, and the round version it expects to advance. If anything changed in between (a double-click, two tabs), the save fails with a 409 instead of paying out twice.
 - **Peak tracking happens in the same update as the bank**, so the All-Time Greats board can't miss a peak.
-- **Daily credits need no cron job.** Each player's row for the day (UTC) is created on their first deal.
+- **Daily credits need no cron job.** Each player's row for the day (New York date) is created on their first deal.
+- **Usernames are filtered** in the `game` function (`username.ts`): slurs and profanity are caught through spacing, repeated letters and look-alike digits, while short words that hide inside innocent ones ("grape", "raccoon") are blocked only on their own. Anything that slips through can be pulled from the leaderboards without deleting the player:
+  ```sql
+  update public.profiles set hidden = true where lower(username) = lower('BadName');
+  ```
 - Tests run the real migrations on [PGlite](https://pglite.dev) (Postgres in WebAssembly), so CI checks the SQL, the access rules and the whole request flow without Docker.
 
 ## Development

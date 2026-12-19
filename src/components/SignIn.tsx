@@ -51,7 +51,7 @@ export function SignIn() {
           Daily <b>Blackjack</b>
         </h1>
         <p className="lead">
-          A fresh stack every midnight UTC. Bank your wins, ride your streaks, and see how high you can climb.
+          A fresh stack every midnight ET. Bank your wins, ride your streaks, and see how high you can climb.
         </p>
 
         <ul className="features">
@@ -75,7 +75,7 @@ export function SignIn() {
 
         <ul className="rules">
           <li>3-deck shoe · dealer stands on soft 17 · late surrender</li>
-          <li>unused daily credits expire at midnight UTC</li>
+          <li>unused daily credits expire at midnight ET (New York time)</li>
           <li>everything you win goes to your bank. your bank is your score</li>
         </ul>
       </div>

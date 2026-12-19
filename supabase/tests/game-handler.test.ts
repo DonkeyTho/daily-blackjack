@@ -221,4 +221,25 @@ describe('usernames', () => {
     expect(checkUsername('Card_Shark_2026')).toBe(null);
     expect(checkUsername('no')).toBe('format');
   });
+
+  it('sees through spacing, repeats and look-alike digits', () => {
+    for (const name of ['f_u_c_k', 'fuuuuck_you', 'FvckFuk', 'b1tch', 'n1gg3r', 'Ni99a', 'r3tard_', 'h1tler88', 'x_N_a_Z_i_x']) {
+      expect(checkUsername(name), name).toBe('blocked');
+    }
+  });
+
+  it('blocks short words only when they stand alone', () => {
+    for (const name of ['rape', 'Big_Rape', 'BigRape', 'rape69', 'spic', 'coon_hunter', 'kys', 'ass_man']) {
+      expect(checkUsername(name), name).toBe('blocked');
+    }
+    for (const name of ['GrapeJuice', 'Scraper', 'spicy_tuna', 'raccoon', 'cucumber', 'analyst', 'Class_Act', 'crisis_mode', 'homework']) {
+      expect(checkUsername(name), name).toBe(null);
+    }
+  });
+
+  it('lets innocent words with blocked fragments through', () => {
+    for (const name of ['therapist', 'Peacock', 'Scunthorpe', 'torpedo_ace', 'Montenegro', 'dickens_fan']) {
+      expect(checkUsername(name), name).toBe(null);
+    }
+  });
 });

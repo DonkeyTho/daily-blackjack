@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react';
-
-function msUntilUtcMidnight(now = Date.now()): number {
-  const d = new Date(now);
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - now;
-}
+import { msUntilReset } from '../lib/reset-time.ts';
 
 function format(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -13,11 +9,11 @@ function format(ms: number): string {
   return `${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
 }
 
-/** Time left until daily credits reset (midnight UTC), updated every second. */
+/** Time left until daily credits reset (midnight US Eastern), updated every second. */
 export function useResetCountdown(): string {
-  const [left, setLeft] = useState(() => msUntilUtcMidnight());
+  const [left, setLeft] = useState(() => msUntilReset());
   useEffect(() => {
-    const id = setInterval(() => setLeft(msUntilUtcMidnight()), 1000);
+    const id = setInterval(() => setLeft(msUntilReset()), 1000);
     return () => clearInterval(id);
   }, []);
   return format(left);
