@@ -18,6 +18,7 @@
     "functions:deploy": "supabase functions deploy game --use-api"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
