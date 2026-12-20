@@ -14,6 +14,7 @@ import {
   type Shoe,
   type Wallet,
 } from '@engine';
+import { Header } from '../src/components/Header.tsx';
 import { Table } from '../src/components/Table.tsx';
 import type { GameController } from '../src/hooks/useGame.ts';
 import type { GameRequest } from '../src/lib/api.ts';
@@ -79,9 +80,7 @@ function Preview() {
 
   return (
     <main className="page">
-      <p className="hint">
-        local preview · daily {wallet.daily} · bank {wallet.bank}
-      </p>
+      <Header route="table" signedIn player={game.snapshot.player} />
       <Table game={game} />
     </main>
   );

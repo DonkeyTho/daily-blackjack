@@ -145,10 +145,16 @@ function RoundView({ round }: { round: PublicRoundView }) {
 function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
   return (
     <div className={`hand ${active ? 'active' : ''}`}>
-      <div className="cards">
-        {hand.cards.map((card, i) => (
-          <PlayingCard key={i} card={card} />
-        ))}
+      <div className="hand-main">
+        <div className="cards">
+          {hand.cards.map((card, i) => (
+            <PlayingCard key={i} card={card} />
+          ))}
+        </div>
+        <div className="hand-bet">
+          <ChipStacks amount={hand.bet} />
+          <span className="seat-label bet">bet {hand.bet.toLocaleString()}</span>
+        </div>
       </div>
       <div className="seat-label">
         <span className="total">{hand.soft && hand.total < 21 ? `soft ${hand.total}` : hand.total}</span>
@@ -159,10 +165,6 @@ function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
             {hand.payout > 0 && <span className="bet"> +{hand.payout}</span>}
           </span>
         )}
-      </div>
-      <div className="hand-bet">
-        <ChipStacks amount={hand.bet} />
-        <span className="seat-label bet">bet {hand.bet.toLocaleString()}</span>
       </div>
     </div>
   );
@@ -194,20 +196,22 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
 
   return (
     <div className="bet-panel">
-      <div className="bet-preview">{amount > 0 ? <ChipStacks amount={amount} /> : <span className="hint">add chips to bet</span>}</div>
-      <div className="bet-row">
-        {BET_CHIPS.map((chip) => (
-          <ChipButton
-            key={chip.value}
-            value={chip.value}
-            color={chip.color}
-            onClick={() => {
-              play('chip');
-              setBet(Math.min(available, amount + chip.value));
-            }}
-            disabled={amount >= available}
-          />
-        ))}
+      <div className="bet-chips">
+        <div className="bet-preview">{amount > 0 ? <ChipStacks amount={amount} /> : <span className="hint">add chips to bet</span>}</div>
+        <div className="bet-row">
+          {BET_CHIPS.map((chip) => (
+            <ChipButton
+              key={chip.value}
+              value={chip.value}
+              color={chip.color}
+              onClick={() => {
+                play('chip');
+                setBet(Math.min(available, amount + chip.value));
+              }}
+              disabled={amount >= available}
+            />
+          ))}
+        </div>
       </div>
       <div className="bet-row">
         <label className="bet-input">
@@ -229,20 +233,20 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
         <button className="btn btn-quiet" onClick={() => setBet(available)}>
           All in
         </button>
+        <button
+          className="btn btn-primary btn-deal"
+          onClick={() => {
+            unlockAudio();
+            void game.send({ action: 'deal', bet: amount });
+          }}
+          disabled={game.busy || amount < 1}
+        >
+          {game.busy ? 'Dealing…' : 'Deal'}
+        </button>
       </div>
       <p className="hint num">
         {amount === 0 ? 'min bet 1' : fromBank > 0 ? `${amount - fromBank} daily + ${fromBank} bank` : `${amount} from daily credits`}
       </p>
-      <button
-        className="btn btn-primary btn-large"
-        onClick={() => {
-          unlockAudio();
-          void game.send({ action: 'deal', bet: amount });
-        }}
-        disabled={game.busy || amount < 1}
-      >
-        {game.busy ? 'Dealing…' : 'Deal'}
-      </button>
     </div>
   );
 }
