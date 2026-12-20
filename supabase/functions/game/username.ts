@@ -1,4 +1,5 @@
-const FORMAT = /^[A-Za-z0-9_]{3,20}$/;
+// 3 to 20 letters, digits or underscores, with at least one letter or digit ("___" looks blank).
+const FORMAT = /^(?=.*[A-Za-z0-9])[A-Za-z0-9_]{3,20}$/;
 
 // Digits commonly used in place of letters ("sh1t", "4dm1n", "n1gg3r").
 const LOOKALIKES: Record<string, string> = {
@@ -11,7 +12,7 @@ const BLOCKED_ANYWHERE = [
   'admin', 'moderator', 'official', 'support', 'staff',
   // profanity and sexual terms
   'fuck', 'fuk', 'shit', 'cunt', 'bitch', 'whore', 'slut', 'dick', 'cock', 'pussy', 'penis', 'vagina',
-  'porn', 'blowjob', 'jizz', 'dildo', 'boob', 'tits', 'rapist', 'molest', 'pedo', 'paedo',
+  'porn', 'blowjob', 'jizz', 'dildo', 'boob', 'tits', 'rapist', 'molest', 'pedo', 'paedo', 'kunt',
   // slurs and hate
   'nigg', 'nigr', 'niga', 'negro', 'fag', 'retard', 'tranny', 'chink', 'kike', 'wetback', 'beaner',
   'gook', 'raghead', 'towelhead', 'dyke', 'nazi', 'hitler', 'kkk', 'siegheil', 'heilhitler',
@@ -21,7 +22,10 @@ const BLOCKED_ANYWHERE = [
 // Blocked only as a whole name or a whole word of it (split on _, camelCase and digits): these are
 // also parts of innocent words (scrape, spicy, raccoon, cucumber, analyst, homework, crisis).
 const BLOCKED_WORDS = [
-  'rape', 'spic', 'coon', 'cum', 'anal', 'anus', 'homo', 'jap', 'paki', 'nig', 'ass', 'sex', 'kys', 'isis', 'sandnigger',
+  'rape', 'raper', 'rapes', 'spic', 'coon', 'cum', 'anal', 'anus', 'homo', 'jap', 'paki', 'nig', 'ass', 'sex', 'kys', 'isis',
+  'sandnigger',
+  // could pass for staff
+  'mod', 'mods', 'owner', 'dev', 'devs', 'devteam', 'gm',
 ];
 
 // Innocent words that contain a blocked fragment (the "Scunthorpe problem"). Removed before checking.
@@ -47,6 +51,17 @@ function withoutAllowed(text: string): string {
 }
 
 /**
+ * Folds letters that pass for each other, applied to the name and the blocked words alike:
+ * i and l ("shlt", "nlgga"), v and u ("fvck"), ph and f ("phuck").
+ */
+function fold(text: string): string {
+  return text.replace(/ph/g, 'f').replace(/[il]/g, 'l').replace(/v/g, 'u');
+}
+
+const BLOCKED_ANYWHERE_FOLDED = BLOCKED_ANYWHERE.map(fold);
+const BLOCKED_WORDS_FOLDED = BLOCKED_WORDS.map(fold);
+
+/**
  * Checks a requested username. Blocking is deliberately strict: a rejected name only means
  * picking another, while a slur on a public leaderboard can't be taken back.
  * Names that slip through can be hidden with `profiles.hidden` (see the README).
@@ -58,6 +73,8 @@ export function checkUsername(name: string): UsernameProblem | null {
   const squashed = withoutAllowed(normalize(name).replace(/_/g, ''));
   for (const text of [squashed, collapseRepeats(squashed)]) {
     if (BLOCKED_ANYWHERE.some((word) => text.includes(word))) return 'blocked';
+    const folded = fold(text);
+    if (BLOCKED_ANYWHERE_FOLDED.some((word) => folded.includes(word))) return 'blocked';
   }
 
   // 2. Whole words: "rape", "Big_Rape", "BigRape", "rape69", "c4m" style look-alikes.
@@ -69,6 +86,9 @@ export function checkUsername(name: string): UsernameProblem | null {
     name.replace(/\d+/g, '').replace(/_/g, '').toLowerCase(),
   ].filter(Boolean);
   if (words.some((w) => BLOCKED_WORDS.includes(w) || BLOCKED_WORDS.includes(collapseRepeats(w)))) return 'blocked';
+  if (words.some((w) => BLOCKED_WORDS_FOLDED.includes(fold(w)) || BLOCKED_WORDS_FOLDED.includes(fold(collapseRepeats(w))))) {
+    return 'blocked';
+  }
 
   return null;
 }

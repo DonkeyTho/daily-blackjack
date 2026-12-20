@@ -69,12 +69,13 @@ export class PgliteStore implements GameStore {
     }
   }
 
-  async startRound(userId: string, expected: Wallet, state: RoundState): Promise<SavedRound> {
+  async startRound(userId: string, expected: Wallet, expectedShoePosition: number | null, state: RoundState): Promise<SavedRound> {
     try {
-      const { rows } = await this.db.query<{ r: SavedRound }>('select public.start_round($1, $2, $3, $4) as r', [
+      const { rows } = await this.db.query<{ r: SavedRound }>('select public.start_round($1, $2, $3, $4, $5) as r', [
         userId,
         expected.bank,
         expected.daily,
+        expectedShoePosition,
         JSON.stringify(state),
       ]);
       return rows[0]!.r;

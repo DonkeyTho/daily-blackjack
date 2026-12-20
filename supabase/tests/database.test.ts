@@ -22,7 +22,8 @@ const cards = (codes: string) => codes.split(' ').map(parseCard);
 
 async function saveStart(id: string, state: RoundState, expected: { bank: number; daily: number }) {
   const { rows } = await db.query<{ r: { id: string; version: number } }>(
-    'select public.start_round($1, $2, $3, $4) as r',
+    // Dealt from whatever shoe is saved now, as the game function does.
+    "select public.start_round($1, $2, $3, (select (s.state ->> 'position')::integer from public.shoes s where s.user_id = $1), $4) as r",
     [id, expected.bank, expected.daily, JSON.stringify(state)],
   );
   return rows[0]!.r;
@@ -214,13 +215,20 @@ describe('access from the browser roles', () => {
 
   it('cannot see profiles without a username', async () => {
     await newUser(null);
-    expect(await asRole('anon', 'select id from public.profiles')).toEqual([]);
+    expect(await asRole('anon', 'select username from public.profiles')).toEqual([]);
   });
 
   it('cannot see hidden profiles', async () => {
     const id = await newUser('badname');
     await db.query('update public.profiles set hidden = true where id = $1', [id]);
-    expect(await asRole('anon', 'select id from public.profiles')).toEqual([]);
+    expect(await asRole('anon', 'select username from public.profiles')).toEqual([]);
+  });
+
+  it.each(['id', 'created_at', 'username_key', '*'])('cannot read profiles.%s', async (column) => {
+    await newUser('alice');
+    for (const role of ['anon', 'authenticated'] as const) {
+      await expect(asRole(role, `select ${column} from public.profiles`)).rejects.toThrow(/permission denied/);
+    }
   });
 
   it.each([
@@ -229,7 +237,8 @@ describe('access from the browser roles', () => {
     'select * from public.daily_wallets',
     "update public.profiles set bank = 1000000",
     "select public.get_player(gen_random_uuid())",
-    "select public.start_round(gen_random_uuid(), 0, 100, '{}'::jsonb)",
+    "select public.start_round(gen_random_uuid(), 0, 100, null, '{}'::jsonb)",
+    "select public.void_round(gen_random_uuid())",
   ])('is denied: %s', async (sql) => {
     await newUser('alice');
     for (const role of ['anon', 'authenticated'] as const) {
