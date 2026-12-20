@@ -146,7 +146,7 @@ a {
 
 .stats {
   display: flex;
-  gap: 1.1rem;
+  gap: 0.9rem;
   margin: 0 auto;
 }
 
@@ -165,7 +165,7 @@ a {
 
 .stat-value {
   font-family: var(--font-num);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   line-height: 1.1;
   color: var(--cyan);
   text-shadow: 0 0 10px var(--cyan-soft);
@@ -552,6 +552,13 @@ a.btn {
 
 .mute.is-muted {
   color: var(--muted);
+}
+
+/* Narrower than a wide monitor: the sound button is just its icon, so the header stays on one line. */
+@media (max-width: 1400px) {
+  .mute .hide-sm {
+    display: none;
+  }
 }
 
 .btn-quiet:hover:not(:disabled) {

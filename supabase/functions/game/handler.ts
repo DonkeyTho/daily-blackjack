@@ -107,7 +107,7 @@ async function dispatch(store: GameStore, userId: string, request: GameRequest):
       try {
         await store.setUsername(userId, name);
       } catch (err) {
-        if (err instanceof StoreError) throw new HttpError(409, 'USERNAME_TAKEN', 'That name is taken');
+        if (err instanceof StoreError) throw new HttpError(409, 'USERNAME_TAKEN', 'That name, or one that looks just like it, is taken');
         throw err;
       }
       return snapshot(await loadPlayer(store, userId), activeRoundState(player), player.round?.id ?? null);

@@ -78,6 +78,12 @@ export function Table({ game }: { game: GameController }) {
 
       {inPlay ? (
         <div className="actions">
+          {/* Insurance the player can't afford stays visible, greyed out, so the choice isn't silently missing. */}
+          {round.phase === 'insurance' && !round.legalActions.includes('insurance') && (
+            <button className="btn" disabled title="Not enough spare credits for insurance">
+              Insurance
+            </button>
+          )}
           {round.legalActions.map((move) => (
             <button key={move} className="btn" onClick={() => act(move)} disabled={game.busy}>
               {move === 'insurance' && round.evenMoneyOffer
@@ -115,23 +121,21 @@ function DealerHand({ round }: { round: PublicRoundView }) {
 function RoundView({ round }: { round: PublicRoundView }) {
   const settled = round.phase === 'settled';
   const net = round.returned - round.wagered.fromDaily - round.wagered.fromBank;
+  // A ten showing: no insurance is offered, the dealer just checks the hole card.
+  const peekedBlackjack = round.dealerBlackjack && round.dealer[0]?.rank !== 'A';
 
   return (
     <>
       <div className="table-center">
-        {round.phase === 'insurance' && (
-          <p className="felt-message">
-            {round.evenMoneyOffer
-              ? 'Dealer shows an ace. Take even money on your blackjack?'
-              : 'Dealer shows an ace. Insurance costs half your bet and pays 2:1.'}
-          </p>
-        )}
+        {round.phase === 'insurance' && <p className="felt-message">{insuranceMessage(round)}</p>}
         {settled && (
           <p className={`felt-message result ${net > 0 ? 'up' : net < 0 ? 'down' : ''}`}>
             {net > 0 ? `+${net}` : net < 0 ? `${net}` : '±0'}
             {round.insurance && (
               <span className="felt-note"> insurance {round.insurance.payout > 0 ? 'paid' : 'lost'}</span>
             )}
+            {round.evenMoney && <span className="felt-note"> even money paid</span>}
+            {peekedBlackjack && <span className="felt-note"> dealer peeked under the {round.dealer[0]?.rank}. no insurance on a ten</span>}
           </p>
         )}
         {round.reshuffled && !settled && <p className="felt-note">fresh shoe shuffled</p>}
@@ -172,6 +176,18 @@ function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
       </div>
     </div>
   );
+}
+
+function insuranceMessage(round: PublicRoundView): string {
+  if (round.evenMoneyOffer) return 'Dealer shows an ace. Take even money (1:1 now) on your blackjack?';
+  if (round.legalActions.includes('insurance')) {
+    return `Dealer shows an ace. Insurance costs ${round.insuranceCost} (half your bet) and pays 2:1.`;
+  }
+  if (round.insuranceCost < 1) return 'Dealer shows an ace. Insurance needs a bet of 2 or more.';
+  const spare = round.wallet.daily + round.wallet.bank;
+  return spare > 0
+    ? `Dealer shows an ace. Insurance costs ${round.insuranceCost}, but you only have ${spare} spare.`
+    : `Dealer shows an ace. Insurance costs ${round.insuranceCost}, but all your credits are on the table.`;
 }
 
 /** Winning hands glow and grow a little; losing ones (and busts, straight away) shrink and grey out. */
