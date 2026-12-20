@@ -86,18 +86,29 @@ function tone(ac: AudioContext, type: OscillatorType, freq: number, start: numbe
 }
 
 const RECIPES: Record<SoundName, (ac: AudioContext, t: number) => void> = {
-  // A card sliding off the shoe: a swept burst of filtered noise.
+  // A card sliding across the felt: airy noise that swells and fades, with no hard attack
+  // (a sharp attack is what makes it sound like a drum).
   deal(ac, t) {
+    const length = 0.26;
     const src = ac.createBufferSource();
     src.buffer = noise;
+    const high = ac.createBiquadFilter();
+    high.type = 'highpass';
+    high.frequency.value = 1200;
     const band = ac.createBiquadFilter();
     band.type = 'bandpass';
-    band.Q.value = 1.2;
-    band.frequency.setValueAtTime(4200, t);
-    band.frequency.exponentialRampToValueAtTime(1100, t + 0.11);
-    src.connect(band).connect(envelope(ac, t, 0.9, 0.004, 0.11));
+    band.Q.value = 0.7;
+    band.frequency.setValueAtTime(2200, t);
+    band.frequency.exponentialRampToValueAtTime(6000, t + length * 0.45);
+    band.frequency.exponentialRampToValueAtTime(3200, t + length);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.55, t + length * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    g.connect(master!);
+    src.connect(high).connect(band).connect(g);
     src.start(t);
-    src.stop(t + 0.16);
+    src.stop(t + length + 0.02);
   },
   // Two clay chips clacking together.
   chip(ac, t) {

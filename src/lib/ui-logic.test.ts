@@ -79,8 +79,8 @@ describe('soundsForChange', () => {
     expect(soundsForChange(null, state('r1', applyAction(deal('10S 9H 9D 8C'), 'stand')))).toEqual([]);
   });
 
-  it('deals four cards for a new round', () => {
-    expect(names(soundsForChange(state(null, null), state('r1', deal('10S 9H 7D 8C'))))).toEqual(['deal', 'deal', 'deal', 'deal']);
+  it('plays one swish for the opening deal, not one per card', () => {
+    expect(names(soundsForChange(state(null, null), state('r1', deal('10S 9H 7D 8C'))))).toEqual(['deal']);
   });
 
   it('deals one card on a hit, then the loss on a bust', () => {
@@ -90,7 +90,7 @@ describe('soundsForChange', () => {
 
   it('cheers and meows on a player blackjack', () => {
     expect(names(soundsForChange(state(null, null), state('r1', deal('AS 9H KD 7C'))))).toEqual([
-      'deal', 'deal', 'deal', 'deal', 'blackjack', 'meow',
+      'deal', 'blackjack', 'meow',
     ]);
   });
 
@@ -130,7 +130,7 @@ describe('dealerReaction', () => {
   const view = (s: RoundState) => toPublicView(s);
 
   it('asks for a bet with no round', () => {
-    expect(dealerReaction(null)).toEqual({ mood: 'idle', line: 'place your bet' });
+    expect(dealerReaction(null)).toEqual({ mood: 'idle', line: 'feeling lucky?' });
   });
 
   it('waits on the player mid-round', () => {
@@ -138,16 +138,32 @@ describe('dealerReaction', () => {
   });
 
   it('offers insurance or even money', () => {
-    expect(dealerReaction(view(deal('10S AH 9D 7C'))).line).toBe('insurance?');
-    expect(dealerReaction(view(deal('AS AH KD 7C'))).line).toBe('even money?');
+    expect(dealerReaction(view(deal('10S AH 9D 7C'))).line).toBe('ace up. insurance?');
+    expect(dealerReaction(view(deal('AS AH KD 7C'))).line).toBe('even money? safe paws');
   });
 
   it('is shocked by a player blackjack', () => {
     expect(dealerReaction(view(deal('AS 9H KD 7C'))).mood).toBe('shocked');
   });
 
-  it('is smug when the house has blackjack', () => {
-    expect(dealerReaction(view(deal('10S KH 9D AC')))).toEqual({ mood: 'smug', line: 'blackjack. house wins' });
+  it('says he peeked when a ten showing hides a blackjack', () => {
+    expect(dealerReaction(view(deal('10S KH 9D AC')))).toEqual({ mood: 'smug', line: 'peeked. blackjack. sorry!' });
+  });
+
+  it('is smug when his ace turns into blackjack', () => {
+    expect(dealerReaction(view(applyAction(deal('10S AH 9D KC'), 'decline-insurance')))).toEqual({
+      mood: 'smug',
+      line: 'blackjack! house luck',
+    });
+  });
+
+  it('calls a blackjack against blackjack a push, not a house win', () => {
+    expect(dealerReaction(view(deal('AS KH KD AC')))).toEqual({ mood: 'shocked', line: 'double blackjack?! push' });
+  });
+
+  it('credits even money and paid insurance', () => {
+    expect(dealerReaction(view(applyAction(deal('AS AH KD KC'), 'insurance'))).line).toBe('even money. smart');
+    expect(dealerReaction(view(applyAction(deal('10S AH 9D KC'), 'insurance'))).line).toBe('insured. smart');
   });
 
   it('is annoyed when the player wins', () => {
@@ -157,12 +173,12 @@ describe('dealerReaction', () => {
   it('gloats over a bust', () => {
     expect(dealerReaction(view(applyAction(deal('10S 10H 6D 6C KD'), 'hit')))).toEqual({
       mood: 'smug',
-      line: 'bust. purrfect',
+      line: 'bust. unlucky!',
     });
   });
 
   it('shrugs at a push and respects a surrender', () => {
-    expect(dealerReaction(view(applyAction(deal('10S 10H 8D 8C'), 'stand'))).line).toBe('push. again?');
+    expect(dealerReaction(view(applyAction(deal('10S 10H 8D 8C'), 'stand'))).line).toBe('push. go again?');
     expect(dealerReaction(view(applyAction(deal('10S 10H 6D 7C'), 'surrender'))).line).toBe('wise retreat');
   });
 });
