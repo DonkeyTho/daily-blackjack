@@ -27,10 +27,11 @@ export interface ScheduledSound {
   delay: number;
 }
 
-const CARD_GAP = 0.14;
+// How long the deal swish lasts, so the outcome sound waits for it.
+const SWISH_LENGTH = 0.26;
 
 /**
- * What to play when the table goes from `prev` to `next`: one deal sound per new card, then the
+ * What to play when the table goes from `prev` to `next`: one swish when cards are dealt, then the
  * outcome once the round settles. Returns nothing for the first look at the table (page load), so
  * reopening the page doesn't replay the last hand.
  */
@@ -40,11 +41,12 @@ export function soundsForChange(prev: TableSoundState | null, next: TableSoundSt
   const newRound = prev.roundId !== next.roundId;
   if (!newRound && prev.settled) return [];
 
+  // One swish per deal, however many cards came out: a swish per card got repetitive.
   const dealt = newRound ? next.cards : Math.max(0, next.cards - prev.cards);
-  const sounds: ScheduledSound[] = Array.from({ length: dealt }, (_, i) => ({ name: 'deal', delay: i * CARD_GAP }));
+  const sounds: ScheduledSound[] = dealt > 0 ? [{ name: 'deal', delay: 0 }] : [];
 
   if (next.settled && (newRound || !prev.settled)) {
-    const at = dealt * CARD_GAP + 0.12;
+    const at = (dealt > 0 ? SWISH_LENGTH : 0) + 0.12;
     if (next.playerBlackjack && next.net > 0) {
       sounds.push({ name: 'blackjack', delay: at }, { name: 'meow', delay: at + 0.75 });
     } else if (next.net > 0) {

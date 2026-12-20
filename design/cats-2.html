@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="dark" />
+<meta name="darkreader-lock" />
+<title>Daily Blackjack: cat dealer options, round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; padding: 28px; background: #07090b; color: #e6f1f0; font-family: system-ui, sans-serif; }
+  h1 { font: 600 13px system-ui; letter-spacing: .2em; text-transform: uppercase; color: #8a9a9e; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 1100px; }
+  .opt { border: 1px solid rgba(0,240,255,.16); padding: 18px 20px; background: #0c1114; }
+  .opt h2 { margin: 0 0 4px; font: 400 18px 'Audiowide', sans-serif; color: #f6ff3b; }
+  .opt p { margin: 0 0 12px; font-size: 13px; color: #8a9a9e; min-height: 52px; }
+  .opt .line { font: 13px 'Share Tech Mono', monospace; color: #00f0ff; }
+  .opt .line::before { content: '> '; color: #ff1f6b; }
+  .stage { display: flex; align-items: flex-end; justify-content: center; gap: 26px; padding: 14px 0 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,240,255,.07), transparent 60%), linear-gradient(160deg, #10161a, #070a0c);
+    border: 2px solid #f6ff3b; border-radius: 14px 14px 0 0; box-shadow: 0 0 12px rgba(246,255,59,.25); }
+  .stage svg { width: 170px; height: auto; display: block; }
+  .stage .small svg { width: 96px; }
+  .moods { display: flex; gap: 14px; justify-content: center; margin-top: 10px; font: 12px 'Share Tech Mono', monospace; color: #8a9a9e; }
+  .moods div { text-align: center; }
+  .moods svg { width: 78px; height: auto; display: block; }
+  .gy { filter: drop-shadow(0 0 2px #f6ff3b) drop-shadow(0 0 6px #f6ff3b); }
+  .gc { filter: drop-shadow(0 0 2px #00f0ff) drop-shadow(0 0 6px #00f0ff); }
+  .gm { filter: drop-shadow(0 0 2px #ff1f6b) drop-shadow(0 0 5px #ff1f6b); }
+  .gg { filter: drop-shadow(0 0 2px #ffd23d) drop-shadow(0 0 4px #ffb800); }
+</style>
+</head>
+<body>
+<h1>Cat dealer options, round 2 (design preview, not the real app)</h1>
+
+<!-- E: Big Sal. An orange tabby mob boss: pinstripes, fedora, gold chain, gold tooth, fishbone toothpick. -->
+<template id="E">
+  <svg viewBox="0 0 160 170">
+    <defs>
+      <pattern id="pin" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1d1a2b"/><rect x="2.5" width=".8" height="6" fill="#3d3758"/></pattern>
+    </defs>
+    <!-- suit -->
+    <path d="M8 170 Q12 122 52 112 L80 120 L108 112 Q148 122 152 170 Z" fill="url(#pin)"/>
+    <path d="M60 112 L80 150 L100 112 Q80 106 60 112 Z" fill="#e9e4f0"/>
+    <path d="M80 120 L72 128 L80 162 L88 128 Z" fill="#ff1f6b" class="gm"/>
+    <path d="M46 116 L62 110 L76 158 L52 170 Z M114 116 L98 110 L84 158 L108 170 Z" fill="#26223a"/>
+    <path d="M56 132 Q80 152 104 132" stroke="#ffd23d" stroke-width="3" fill="none" stroke-dasharray="3 2" class="gg"/>
+    <rect x="102" y="128" width="12" height="4" rx="1" fill="#00f0ff" class="gc"/>
+    <!-- ears (left one notched) -->
+    <path d="M30 70 L30 26 L62 46 Z" fill="#e2802f"/><path d="M36 60 L36 36 L54 48 Z" fill="#f4a4b8"/>
+    <path d="M130 70 L130 26 L98 46 Z" fill="#e2802f"/><path d="M124 60 L124 36 L106 48 Z" fill="#f4a4b8"/>
+    <path d="M30 34 L38 38 L31 42 Z" fill="#07090b"/>
+    <!-- head, cheek fluff, stripes, muzzle -->
+    <path d="M24 78 Q16 86 26 92 Q20 100 32 104 Q48 116 80 116 Q112 116 128 104 Q140 100 134 92 Q144 86 136 78 Q134 40 80 40 Q26 40 24 78 Z" fill="#e98a3a"/>
+    <path d="M70 46 Q72 56 68 64 M80 44 L80 62 M90 46 Q88 56 92 64 M30 80 L44 82 M28 90 L42 88 M130 80 L116 82 M132 90 L118 88" stroke="#b55a1c" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <ellipse cx="80" cy="96" rx="24" ry="15" fill="#f8cfa2"/>
+    <!-- fedora -->
+    <ellipse cx="80" cy="46" rx="56" ry="10" fill="#15131f"/>
+    <path d="M44 46 Q46 14 80 12 Q114 14 116 46 Q80 54 44 46 Z" fill="#1d1a2b"/>
+    <path d="M45 40 Q80 48 115 40 L116 46 Q80 54 44 46 Z" fill="#00f0ff" class="gc"/>
+    <path d="M70 18 Q80 26 90 18" stroke="#0e0c16" stroke-width="3" fill="none"/>
+    <!-- half-lidded eyes -->
+    <g class="eyes">
+      <ellipse cx="60" cy="76" rx="11" ry="9" fill="#f6ff3b" class="gy"/><ellipse cx="100" cy="76" rx="11" ry="9" fill="#f6ff3b" class="gy"/>
+      <ellipse cx="60" cy="77" rx="2.4" ry="7" fill="#1a0f08"/><ellipse cx="100" cy="77" rx="2.4" ry="7" fill="#1a0f08"/>
+      <path d="M48 76 Q60 62 72 76 Q60 70 48 76 Z M88 76 Q100 62 112 76 Q100 70 88 76 Z" fill="#e98a3a"/>
+      <path d="M48 75 Q60 70 72 75 M88 75 Q100 70 112 75" stroke="#7a3a10" stroke-width="2" fill="none"/>
+    </g>
+    <path d="M50 64 L70 68 M110 64 L90 68" stroke="#7a3a10" stroke-width="3" stroke-linecap="round"/>
+    <!-- nose, smirk, gold tooth, fishbone toothpick -->
+    <path d="M75 88 L85 88 L80 94 Z" fill="#c2456b"/>
+    <path d="M80 94 Q74 102 66 98 M80 94 Q88 104 98 96" stroke="#7a3a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <rect x="86" y="98" width="4" height="5" rx="1" fill="#ffd23d" class="gg"/>
+    <g stroke="#e6f1f0" stroke-width="1.6" stroke-linecap="round" fill="none">
+      <path d="M96 97 L122 108"/><path d="M104 99 L103 94 M104 101 L106 105 M111 102 L111 97 M111 104 L113 108 M117 105 L118 100 M117 106 L119 110"/>
+      <circle cx="124" cy="109" r="2.4"/>
+    </g>
+    <path d="M56 96 L26 92 M56 100 L28 104 M104 96 L134 90" stroke="#fff3e0" stroke-width="1.3" opacity=".75"/>
+  </svg>
+</template>
+
+<!-- F: Pip the trainee. A skinny grey rookie in a giant bow tie, wide nervous eyes, sweating, cards slipping. -->
+<template id="F">
+  <svg viewBox="0 0 160 170">
+    <path d="M40 170 Q42 128 64 120 L80 126 L96 120 Q118 128 120 170 Z" fill="#232838"/>
+    <path d="M66 120 L80 152 L94 120 Q80 116 66 120 Z" fill="#f0f2f7"/>
+    <path d="M80 126 Q58 108 44 118 Q40 128 46 138 Q60 140 80 126 Q100 140 114 138 Q120 128 116 118 Q102 108 80 126 Z" fill="#ff1f6b" class="gm"/>
+    <circle cx="80" cy="127" r="5" fill="#b0124a"/>
+    <rect x="88" y="144" width="26" height="10" rx="2" fill="#0c1114" stroke="#00f0ff" stroke-width="1" class="gc"/>
+    <text x="101" y="151.6" font-family="Share Tech Mono, monospace" font-size="6" fill="#00f0ff" text-anchor="middle">TRAINEE</text>
+    <!-- ears flopped out sideways -->
+    <path d="M36 66 L8 44 L44 44 Z" fill="#8f96a6"/><path d="M34 60 L18 48 L40 48 Z" fill="#f4a4b8"/>
+    <path d="M124 66 L152 44 L116 44 Z" fill="#8f96a6"/><path d="M126 60 L142 48 L120 48 Z" fill="#f4a4b8"/>
+    <!-- head with a tuft -->
+    <ellipse cx="80" cy="76" rx="44" ry="42" fill="#9aa1b1"/>
+    <path d="M72 36 Q76 24 80 34 Q84 22 88 36" fill="#9aa1b1"/>
+    <ellipse cx="80" cy="96" rx="18" ry="12" fill="#c9cdd8"/>
+    <!-- giant worried eyes -->
+    <g class="eyes">
+      <circle cx="61" cy="72" r="15" fill="#0b1a1e"/><circle cx="99" cy="72" r="15" fill="#0b1a1e"/>
+      <circle cx="61" cy="72" r="12" fill="#00f0ff" class="gc"/><circle cx="99" cy="72" r="12" fill="#00f0ff" class="gc"/>
+      <circle cx="61" cy="73" r="8" fill="#03161a"/><circle cx="99" cy="73" r="8" fill="#03161a"/>
+      <circle cx="57" cy="68" r="3.4" fill="#fff"/><circle cx="95" cy="68" r="3.4" fill="#fff"/>
+      <circle cx="64" cy="77" r="1.6" fill="#fff"/><circle cx="102" cy="77" r="1.6" fill="#fff"/>
+    </g>
+    <path d="M46 52 Q56 46 70 54 M114 52 Q104 46 90 54" stroke="#4f5566" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M124 54 Q130 64 124 68 Q118 64 124 54 Z" fill="#00f0ff" opacity=".85" class="gc"/>
+    <!-- nose and wobbly mouth with tiny fangs -->
+    <path d="M76 90 L84 90 L80 95 Z" fill="#e57a9a"/>
+    <path d="M66 100 Q70 96 74 100 Q77 103 80 100 Q83 103 86 100 Q90 96 94 100" stroke="#4f5566" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M72 100 L73.5 104 L75 100.5 M85 100.5 L86.5 104 L88 100" fill="#fff"/>
+    <path d="M58 92 L30 90 M58 96 L32 100 M102 92 L130 90 M102 96 L128 100" stroke="#e6e9f0" stroke-width="1.2" opacity=".7"/>
+    <!-- cards slipping out of his paws -->
+    <g transform="translate(18 132) rotate(-28)"><rect width="16" height="22" rx="2" fill="#f2fbfa" stroke="#00f0ff" stroke-width=".8"/><text x="4" y="10" font-size="8" font-family="Arial Black" fill="#e0145a">7</text></g>
+    <g transform="translate(126 128) rotate(22)"><rect width="16" height="22" rx="2" fill="#f2fbfa" stroke="#00f0ff" stroke-width=".8"/><text x="4" y="10" font-size="8" font-family="Arial Black" fill="#0a1114">2</text></g>
+    <ellipse cx="40" cy="152" rx="9" ry="7" fill="#9aa1b1"/><ellipse cx="120" cy="152" rx="9" ry="7" fill="#9aa1b1"/>
+  </svg>
+</template>
+
+<!-- G: Lucky Byte. A calico maneki-neko with a cyber eye, waving paw, bell collar, blush and a blep. -->
+<template id="G">
+  <svg viewBox="0 0 160 170">
+    <!-- body and waving paw -->
+    <path d="M30 170 Q28 118 80 114 Q132 118 130 170 Z" fill="#f2eef5"/>
+    <path d="M108 140 Q126 112 124 82 Q132 72 140 80 Q146 92 134 102 Q130 128 116 150 Z" fill="#f2eef5" stroke="#d9d2e0" stroke-width="1"/>
+    <ellipse cx="135" cy="86" rx="5" ry="4" fill="#f4a4b8"/><circle cx="130" cy="78" r="2" fill="#f4a4b8"/><circle cx="136" cy="76" r="2" fill="#f4a4b8"/><circle cx="141" cy="79" r="2" fill="#f4a4b8"/>
+    <path d="M144 70 Q150 74 148 82 M146 62 Q156 68 154 82" stroke="#00f0ff" stroke-width="1.6" fill="none" stroke-linecap="round" class="gc"/>
+    <!-- koban coin with 21 -->
+    <ellipse cx="64" cy="146" rx="18" ry="13" fill="#ffd23d" stroke="#b88a00" stroke-width="1.5" class="gg"/>
+    <text x="64" y="151" font-family="Arial Black, sans-serif" font-size="13" fill="#7a5a00" text-anchor="middle">21</text>
+    <!-- collar and bell -->
+    <path d="M44 118 Q80 130 116 118 L114 126 Q80 138 46 126 Z" fill="#ff1f6b" class="gm"/>
+    <circle cx="80" cy="132" r="7" fill="#ffd23d" class="gg"/><path d="M75 132 L85 132 M80 134 L80 139" stroke="#7a5a00" stroke-width="1.4"/>
+    <!-- ears -->
+    <path d="M30 66 L32 22 L64 44 Z" fill="#f2eef5"/><path d="M36 58 L38 34 L54 46 Z" fill="#f4a4b8"/>
+    <path d="M130 66 L128 22 L96 44 Z" fill="#1b1720"/><path d="M124 58 L122 34 L106 46 Z" fill="#f4a4b8"/>
+    <!-- head with calico patches -->
+    <ellipse cx="80" cy="76" rx="50" ry="42" fill="#f2eef5"/>
+    <path d="M30 70 Q34 40 64 36 Q58 52 46 58 Q40 66 30 70 Z" fill="#f29b4b"/>
+    <path d="M96 36 Q126 40 130 70 Q116 70 108 58 Q98 50 96 36 Z" fill="#1b1720"/>
+    <!-- eyes: one happy glow, one cyber implant -->
+    <g class="eyes">
+      <ellipse cx="60" cy="74" rx="10" ry="9" fill="#f6ff3b" class="gy"/><ellipse cx="60" cy="75" rx="2.4" ry="7" fill="#1a1410"/>
+      <circle cx="102" cy="74" r="12" fill="#0c1114" stroke="#00f0ff" stroke-width="2.4" class="gc"/>
+      <circle cx="102" cy="74" r="5" fill="#00f0ff" class="gc"/>
+      <path d="M102 62 L102 66 M102 82 L102 86 M90 74 L94 74 M110 74 L114 74" stroke="#00f0ff" stroke-width="1.6"/>
+    </g>
+    <path d="M114 70 L128 66" stroke="#00f0ff" stroke-width="1.4" class="gc"/>
+    <!-- blush, nose, blep -->
+    <ellipse cx="46" cy="92" rx="7" ry="4" fill="#ff1f6b" opacity=".7" class="gm"/><ellipse cx="114" cy="92" rx="7" ry="4" fill="#ff1f6b" opacity=".7" class="gm"/>
+    <path d="M76 88 L84 88 L80 93 Z" fill="#e57a9a"/>
+    <path d="M80 93 Q74 100 68 96 M80 93 Q86 100 92 96" stroke="#7d6b88" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M76 97 Q76 106 80 106 Q84 106 84 97 Z" fill="#ff7aa8"/>
+    <path d="M58 90 L32 86 M58 95 L34 99 M102 90 L128 86 M102 95 L126 99" stroke="#b9afc4" stroke-width="1.2"/>
+  </svg>
+</template>
+
+<!-- H: Smooth Jazz. A tuxedo cat with shades pushed up, a huge grin, crooked bow tie, chipped ear, shuffling chips. -->
+<template id="H">
+  <svg viewBox="0 0 160 170">
+    <!-- tux body with white chest blaze -->
+    <path d="M14 170 Q18 120 56 110 L80 116 L104 110 Q142 120 146 170 Z" fill="#101018"/>
+    <path d="M58 110 Q80 104 102 110 L92 150 Q80 158 68 150 Z" fill="#f2eef5"/>
+    <path d="M48 116 L62 110 L76 156 L54 170 Z M112 116 L98 110 L84 156 L106 170 Z" fill="#191927" stroke="#ff1f6b" stroke-opacity=".5" stroke-width="1"/>
+    <g transform="rotate(-14 80 118)"><path d="M80 118 L64 110 L64 126 Z M80 118 L96 110 L96 126 Z" fill="#00f0ff" class="gc"/><circle cx="80" cy="118" r="3.4" fill="#063038"/></g>
+    <!-- paw riffling a chip stack -->
+    <g class="gm"><ellipse cx="122" cy="158" rx="14" ry="4.5" fill="#0c1114" stroke="#ff1f6b" stroke-width="1.2"/><ellipse cx="122" cy="153" rx="14" ry="4.5" fill="#0c1114" stroke="#ff1f6b" stroke-width="1.2"/><ellipse cx="122" cy="148" rx="14" ry="4.5" fill="#0c1114" stroke="#ff1f6b" stroke-width="1.2"/></g>
+    <g class="gy" transform="rotate(-20 112 138)"><ellipse cx="112" cy="138" rx="14" ry="4.5" fill="#0c1114" stroke="#f6ff3b" stroke-width="1.2"/></g>
+    <ellipse cx="108" cy="146" rx="10" ry="8" fill="#101018"/><ellipse cx="104" cy="150" rx="4" ry="3" fill="#f2eef5"/>
+    <!-- ears, the right one chipped -->
+    <path d="M28 66 L32 20 L62 42 Z" fill="#101018"/><path d="M35 57 L37 32 L53 44 Z" fill="#c2456b"/>
+    <path d="M132 66 L128 20 L98 42 Z" fill="#101018"/><path d="M125 57 L123 32 L107 44 Z" fill="#c2456b"/>
+    <path d="M128 26 L124 30 L130 34 Z" fill="#07090b"/>
+    <!-- head with white muzzle -->
+    <ellipse cx="80" cy="74" rx="50" ry="42" fill="#101018"/>
+    <path d="M80 56 Q66 74 60 92 Q66 112 80 114 Q94 112 100 92 Q94 74 80 56 Z" fill="#f2eef5"/>
+    <!-- shades pushed up on the forehead -->
+    <g class="gm">
+      <rect x="44" y="34" width="30" height="16" rx="8" fill="#2a0a18" stroke="#ff1f6b" stroke-width="2"/>
+      <rect x="86" y="34" width="30" height="16" rx="8" fill="#2a0a18" stroke="#ff1f6b" stroke-width="2"/>
+      <path d="M74 40 Q80 36 86 40" stroke="#ff1f6b" stroke-width="2" fill="none"/>
+    </g>
+    <path d="M50 38 L58 38 M92 38 L100 38" stroke="#ffb3cf" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <!-- eyes -->
+    <g class="eyes">
+      <ellipse cx="58" cy="70" rx="11" ry="8.5" fill="#f6ff3b" class="gy"/><ellipse cx="102" cy="70" rx="11" ry="8.5" fill="#f6ff3b" class="gy"/>
+      <ellipse cx="59" cy="71" rx="2.4" ry="6.5" fill="#050308"/><ellipse cx="103" cy="71" rx="2.4" ry="6.5" fill="#050308"/>
+      <circle cx="55" cy="67" r="1.8" fill="#fff"/><circle cx="99" cy="67" r="1.8" fill="#fff"/>
+    </g>
+    <path d="M46 58 Q56 52 68 58 M92 54 Q104 50 114 58" stroke="#2c2c3c" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- nose and big toothy grin -->
+    <path d="M75 84 L85 84 L80 90 Z" fill="#c2456b"/>
+    <path d="M58 94 Q80 116 102 94 Q80 102 58 94 Z" fill="#3a0f20"/>
+    <path d="M62 95.5 Q80 103 98 95.5 L96 99 Q80 105 64 99 Z" fill="#fff"/>
+    <path d="M68 97 L68 101 M74 98.5 L74 103 M80 99 L80 104 M86 98.5 L86 103 M92 97 L92 101" stroke="#d8d4de" stroke-width=".8"/>
+    <path d="M58 94 Q54 90 54 86 M102 94 Q106 90 106 86" stroke="#2c2c3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- whiskers, one curly -->
+    <path d="M60 88 L28 82 M60 92 L30 96 M100 92 L130 96" stroke="#c8c2d0" stroke-width="1.3"/>
+    <path d="M100 88 Q116 82 126 86 Q132 90 128 94 Q124 96 122 92" stroke="#c8c2d0" stroke-width="1.3" fill="none"/>
+  </svg>
+</template>
+
+<div class="grid">
+  <div class="opt" data-t="E"><h2>E · Big Sal</h2><p>An orange tabby mob boss: pinstripe suit, fedora with a neon band, gold chain, gold tooth, notched ear, and a fishbone toothpick. Runs this table. Always has.</p><span class="line">bust. nothin personal, kid</span></div>
+  <div class="opt" data-t="F"><h2>F · Pip the Trainee</h2><p>A skinny grey rookie on day one: giant bow tie, "TRAINEE" name tag, huge nervous eyes, a sweat drop, ears flopped out, and the cards slipping out of his paws.</p><span class="line">oh no. you won. is that bad</span></div>
+  <div class="opt" data-t="G"><h2>G · Lucky Byte</h2><p>A calico lucky cat with a cyber eye implant, a waving paw, a bell collar, a "21" coin, cheek blush, and a little tongue blep. Very sure your luck is about to turn.</p><span class="line">*bell jingle* lucky!</span></div>
+  <div class="opt" data-t="H"><h2>H · Smooth Jazz</h2><p>A tuxedo cat lounge act: shades pushed up on his forehead, a huge toothy grin, a crooked bow tie, a chipped ear, a curly whisker, riffling a stack of chips.</p><span class="line">ohhh, smooth blackjack</span></div>
+</div>
+
+<script>
+  const moods = {
+    idle: () => {},
+    shocked: (svg) => svg.querySelector('.eyes').setAttribute('transform', 'translate(80 74) scale(1.2) translate(-80 -74)'),
+    smug: (svg) => svg.querySelector('.eyes').setAttribute('transform', 'translate(0 76) scale(1 .5) translate(0 -72)'),
+  };
+  document.querySelectorAll('.opt').forEach((opt) => {
+    const make = () => document.getElementById(opt.dataset.t).content.firstElementChild.cloneNode(true);
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const big = document.createElement('div'); big.append(make());
+    const small = document.createElement('div'); small.className = 'small'; small.append(make());
+    stage.append(big, small);
+    const row = document.createElement('div'); row.className = 'moods';
+    for (const [name, apply] of Object.entries(moods)) {
+      const d = document.createElement('div'); const svg = make(); apply(svg); d.append(svg, name); row.append(d);
+    }
+    opt.insertBefore(stage, opt.querySelector('.line'));
+    opt.insertBefore(row, opt.querySelector('.line'));
+  });
+</script>
+</body>
+</html>
