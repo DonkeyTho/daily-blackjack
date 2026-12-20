@@ -203,6 +203,32 @@ describe('usernames', () => {
     });
   });
 
+  it('cannot copy another name with look-alike characters', async () => {
+    await createUser(db, 'LuckyAce');
+    const id = await createUser(db, null);
+    for (const username of ['1uckyAce', 'Lucky_Ace', 'LUCKY4CE']) {
+      expect(await fails(id, { action: 'set-username', username }), username).toEqual({ status: 409, code: 'USERNAME_TAKEN' });
+    }
+  });
+
+  it('goes to only one of two players claiming it at the same time', async () => {
+    const a = await createUser(db, null);
+    const b = await createUser(db, null);
+    const results = await Promise.all([
+      handleGame(store, a, { action: 'set-username', username: 'HighRoller' }),
+      handleGame(store, b, { action: 'set-username', username: 'highroller' }),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([200, 409]);
+    const { rows } = await db.query("select count(*)::int as n from public.profiles where lower(username) = 'highroller'");
+    expect(rows).toEqual([{ n: 1 }]);
+  });
+
+  it('can be changed to a different case of your own name', async () => {
+    const id = await createUser(db, 'luckyace');
+    const s = await ok(id, { action: 'set-username', username: 'LuckyAce' });
+    expect(s.player.username).toBe('LuckyAce');
+  });
+
   it('must have a valid format', async () => {
     const id = await createUser(db, null);
     expect(await fails(id, { action: 'set-username', username: 'a b' })).toEqual({

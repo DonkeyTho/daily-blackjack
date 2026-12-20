@@ -193,13 +193,35 @@ describe('insurance and even money', () => {
     expect(s.wallet).toEqual({ daily: 90, bank: 0 });
   });
 
-  it('is called even money when the player has blackjack', () => {
+  it('is called even money when the player has blackjack, and pays 1:1 at once', () => {
     const s = deal('AS AH KD 7C');
     expect(toPublicView(s).evenMoneyOffer).toBe(true);
     const taken = play(s, 'insurance');
-    expect(taken.hands[0]!.outcome).toBe('blackjack');
-    // Pays 25 on the hand, lost 5 on insurance: +10 overall, same as even money.
-    expect(taken.wallet.bank - (taken.wagered.fromDaily + taken.wagered.fromBank)).toBe(10);
+    expect(taken.phase).toBe('settled');
+    expect(taken.insurance).toBeNull();
+    expect(taken.hands[0]!.outcome).toBe('win');
+    expect(taken.hands[0]!.payout).toBe(20);
+    expect(taken.wallet).toEqual({ daily: 90, bank: 20 });
+    expect(toPublicView(taken).evenMoney).toBe(true);
+  });
+
+  it('even money pays 1:1 even when the dealer has blackjack too', () => {
+    const taken = play(deal('AS AH KD KC'), 'insurance');
+    expect(taken.dealerBlackjack).toBe(true);
+    expect(taken.hands[0]!.payout).toBe(20);
+  });
+
+  it('even money needs no spare credits, so it is offered on an all-in blackjack', () => {
+    const s = deal('AS AH KD 7C', { bet: 100 });
+    expect(s.wallet).toEqual({ daily: 0, bank: 0 });
+    expect(legalActions(s)).toEqual(['insurance', 'decline-insurance']);
+    expect(play(s, 'insurance').wallet).toEqual({ daily: 0, bank: 200 });
+  });
+
+  it('insurance needs half the bet in spare credits', () => {
+    const s = deal('10S AH 9D 7C', { bet: 100 });
+    expect(legalActions(s)).toEqual(['decline-insurance']);
+    expect(toPublicView(s).insuranceCost).toBe(50);
   });
 
   it('cannot be taken on a 1-credit bet', () => {

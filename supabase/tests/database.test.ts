@@ -52,6 +52,19 @@ describe('profiles', () => {
     await expect(newUser('no spaces')).rejects.toThrow(/username_format/);
     await expect(newUser('ab')).rejects.toThrow(/username_format/);
   });
+
+  it('treat look-alike usernames as the same name', async () => {
+    await newUser('Donk');
+    for (const name of ['D0nk', 'd0n_k', 'DONK_', 'Do_n_k']) {
+      await expect(newUser(name), name).rejects.toThrow(/duplicate key/);
+    }
+    await newUser('Lucky_1');
+    await expect(newUser('luckyl')).rejects.toThrow(/duplicate key/);
+    await expect(newUser('Lucky_I')).rejects.toThrow(/duplicate key/);
+    // Different names are still fine.
+    await newUser('Donkey');
+    await newUser('Dank');
+  });
 });
 
 describe('start_round and advance_round', () => {

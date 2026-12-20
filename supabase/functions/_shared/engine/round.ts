@@ -43,6 +43,8 @@ export interface RoundState {
   activeHand: number;
   insuranceOffered: boolean;
   insurance: InsuranceBet | null;
+  /** The player took even money on a blackjack: paid 1:1 whatever the dealer has. Optional for older saved rounds. */
+  evenMoney?: boolean;
   dealerBlackjack: boolean;
   /** Where every credit staked this round came from. */
   wagered: Funding;
@@ -125,6 +127,12 @@ export function applyAction(current: RoundState, action: ActionType): RoundState
 
   switch (action) {
     case 'insurance': {
+      // On a blackjack this is even money: no extra stake, the hand is paid 1:1 at once.
+      if (isTwoCardTwentyOne(state.hands[0]!.cards)) {
+        state.evenMoney = true;
+        resolveOpening(state);
+        return state;
+      }
       const cost = insuranceCost(state);
       addFunding(state, fund(state.wallet, cost));
       state.insurance = { bet: cost, payout: 0 };
@@ -181,8 +189,9 @@ export function applyAction(current: RoundState, action: ActionType): RoundState
 export function legalActions(state: RoundState): ActionType[] {
   if (state.phase === 'settled') return [];
   if (state.phase === 'insurance') {
-    const cost = insuranceCost(state);
-    return cost >= 1 && cost <= totalCredits(state.wallet) ? ['insurance', 'decline-insurance'] : ['decline-insurance'];
+    // Even money costs nothing extra, so it's always on offer; insurance needs half the bet in spare credits.
+    if (isTwoCardTwentyOne(state.hands[0]!.cards)) return ['insurance', 'decline-insurance'];
+    return canAffordInsurance(state) ? ['insurance', 'decline-insurance'] : ['decline-insurance'];
   }
 
   const hand = activeHand(state);
@@ -227,6 +236,11 @@ function activeHand(state: RoundState): PlayerHand {
 
 function insuranceCost(state: RoundState): number {
   return Math.floor(state.hands[0]!.bet / 2);
+}
+
+function canAffordInsurance(state: RoundState): boolean {
+  const cost = insuranceCost(state);
+  return cost >= 1 && cost <= totalCredits(state.wallet);
 }
 
 function addFunding(state: RoundState, funding: Funding): void {
@@ -312,6 +326,9 @@ function settle(state: RoundState): void {
     } else if (hand.status === 'bust') {
       outcome = 'lose';
       payout = 0;
+    } else if (hand.status === 'blackjack' && state.evenMoney) {
+      outcome = 'win';
+      payout = hand.bet * 2;
     } else if (hand.status === 'blackjack') {
       if (state.dealerBlackjack) {
         outcome = 'push';
@@ -370,6 +387,10 @@ export interface PublicRoundView {
   insurance: InsuranceBet | null;
   /** Insurance offered while holding a blackjack is called "even money". */
   evenMoneyOffer: boolean;
+  /** Even money was taken this round. */
+  evenMoney: boolean;
+  /** In the insurance phase: what insurance would cost (half the bet). */
+  insuranceCost: number;
   dealerBlackjack: boolean;
   wagered: Funding;
   returned: number;
@@ -405,6 +426,8 @@ export function toPublicView(state: RoundState): PublicRoundView {
     legalActions: legalActions(state),
     insurance: state.insurance ? { ...state.insurance } : null,
     evenMoneyOffer: state.phase === 'insurance' && isTwoCardTwentyOne(state.hands[0]!.cards),
+    evenMoney: state.evenMoney === true,
+    insuranceCost: state.phase === 'insurance' ? insuranceCost(state) : 0,
     dealerBlackjack: revealed && state.dealerBlackjack,
     wagered: { ...state.wagered },
     returned: state.returned,

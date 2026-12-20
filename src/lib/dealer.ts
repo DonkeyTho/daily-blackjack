@@ -21,14 +21,12 @@ export function dealerReaction(round: PublicRoundView | null): DealerReaction {
   const net = round.returned - round.wagered.fromDaily - round.wagered.fromBank;
   const outcomes = round.hands.map((h) => h.outcome);
 
+  if (round.evenMoney) return { mood: 'annoyed', line: 'even money. smart' };
   if (round.dealerBlackjack) {
     // A ten showing means no insurance was offered: the dealer peeked and found the ace.
     const peeked = round.dealer[0]?.rank !== 'A';
     if (outcomes.includes('push') && !round.insurance) return { mood: 'shocked', line: 'double blackjack?! push' };
-    if (round.insurance && round.insurance.payout > 0) {
-      // Insurance taken on a player blackjack is even money.
-      return { mood: 'annoyed', line: round.hands[0]?.status === 'blackjack' ? 'even money. smart' : 'insured. smart' };
-    }
+    if (round.insurance && round.insurance.payout > 0) return { mood: 'annoyed', line: 'insured. smart' };
     return { mood: 'smug', line: peeked ? 'peeked. blackjack. sorry!' : 'blackjack! house luck' };
   }
   if (outcomes.includes('blackjack')) return { mood: 'shocked', line: 'blackjack!! lucky you' };
