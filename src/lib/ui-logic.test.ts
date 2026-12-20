@@ -4,6 +4,7 @@ import { chipLabel, DENOMINATIONS, MAX_DRAWN_PER_STACK, toChipStacks } from './c
 import { dealerReaction } from './dealer.ts';
 import { shouldReload } from './freshness.ts';
 import { msUntilReset } from './reset-time.ts';
+import { soundsForChange, tableSoundState } from './round-sounds.ts';
 
 function deal(codes: string, bet = 10): RoundState {
   return startRound({ wallet: { daily: 100, bank: 0 }, shoe: stackedShoe(codes.split(' ').map(parseCard)), bet });
@@ -67,6 +68,47 @@ describe('msUntilReset (midnight in New York)', () => {
     // 2026-03-08 is 23 hours long in New York, 2026-11-01 is 25.
     expect(msUntilReset(Date.parse('2026-03-08T05:00:00Z'))).toBe(23 * H);
     expect(msUntilReset(Date.parse('2026-11-01T04:00:00Z'))).toBe(25 * H);
+  });
+});
+
+describe('soundsForChange', () => {
+  const names = (s: { name: string }[]) => s.map((x) => x.name);
+  const state = (id: string | null, s: RoundState | null) => tableSoundState(id, s ? toPublicView(s) : null);
+
+  it('stays quiet on page load, even with a finished hand on the table', () => {
+    expect(soundsForChange(null, state('r1', applyAction(deal('10S 9H 9D 8C'), 'stand')))).toEqual([]);
+  });
+
+  it('deals four cards for a new round', () => {
+    expect(names(soundsForChange(state(null, null), state('r1', deal('10S 9H 7D 8C'))))).toEqual(['deal', 'deal', 'deal', 'deal']);
+  });
+
+  it('deals one card on a hit, then the loss on a bust', () => {
+    const start = deal('10S 10H 6D 6C KD');
+    expect(names(soundsForChange(state('r1', start), state('r1', applyAction(start, 'hit'))))).toEqual(['deal', 'lose']);
+  });
+
+  it('cheers and meows on a player blackjack', () => {
+    expect(names(soundsForChange(state(null, null), state('r1', deal('AS 9H KD 7C'))))).toEqual([
+      'deal', 'deal', 'deal', 'deal', 'blackjack', 'meow',
+    ]);
+  });
+
+  it('plays a win after the dealer draws, and a push on a tie', () => {
+    const win = deal('10S 9H 9D 6C 8H');
+    expect(names(soundsForChange(state('r1', win), state('r1', applyAction(win, 'stand'))))).toEqual(['deal', 'win']);
+    const tie = deal('10S 10H 8D 8C');
+    expect(names(soundsForChange(state('r1', tie), state('r1', applyAction(tie, 'stand'))))).toEqual(['push']);
+  });
+
+  it('plays nothing more once a round is settled', () => {
+    const done = state('r1', applyAction(deal('10S 10H 8D 8C'), 'stand'));
+    expect(soundsForChange(done, done)).toEqual([]);
+  });
+
+  it('spaces the sounds out in order', () => {
+    const delays = soundsForChange(state(null, null), state('r1', deal('AS 9H KD 7C'))).map((s) => s.delay);
+    expect(delays).toEqual([...delays].sort((a, b) => a - b));
   });
 });
 
