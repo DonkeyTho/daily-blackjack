@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ActionType, Outcome, PublicHand, PublicRoundView } from '@engine';
 import type { GameController } from '../hooks/useGame.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
+import { routeHref } from '../hooks/useRoute.ts';
 import { useTableSounds } from '../hooks/useTableSounds.ts';
 import { BET_CHIPS } from '../lib/chips.ts';
 import { dealerReaction } from '../lib/dealer.ts';
@@ -34,7 +35,10 @@ export function Table({ game }: { game: GameController }) {
   const inPlay = round !== null && round.phase !== 'settled';
   // Kept here so the last bet is remembered between hands. 0 means no chips on the table.
   const [bet, setBet] = useState(10);
-  const reaction = dealerReaction(round);
+  const available = player.daily + player.bank;
+  // Broke between hands: Lucky Byte dozes off until the daily credits come back.
+  const outOfChips = !inPlay && available < 1;
+  const reaction = outOfChips ? { mood: 'sleepy' as const, line: 'out of chips. see you tomorrow!' } : dealerReaction(round);
   useTableSounds(roundId, round);
 
   function act(move: ActionType) {
@@ -85,7 +89,7 @@ export function Table({ game }: { game: GameController }) {
           ))}
         </div>
       ) : (
-        <BetPanel game={game} available={player.daily + player.bank} daily={player.daily} bet={bet} setBet={setBet} />
+        <BetPanel game={game} available={available} daily={player.daily} bet={bet} setBet={setBet} />
       )}
     </section>
   );
@@ -144,7 +148,7 @@ function RoundView({ round }: { round: PublicRoundView }) {
 
 function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
   return (
-    <div className={`hand ${active ? 'active' : ''}`}>
+    <div className={`hand ${active ? 'active' : ''} ${handResultClass(hand)}`}>
       <div className="hand-main">
         <div className="cards">
           {hand.cards.map((card, i) => (
@@ -170,6 +174,33 @@ function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
   );
 }
 
+/** Winning hands glow and grow a little; losing ones (and busts, straight away) shrink and grey out. */
+function handResultClass(hand: PublicHand): string {
+  if (hand.outcome === 'win' || hand.outcome === 'blackjack') return 'hand-won';
+  if (hand.outcome === 'lose' || hand.outcome === 'surrender' || hand.status === 'bust') return 'hand-lost';
+  return '';
+}
+
+/** Shown instead of the chips when the player has nothing left to bet. */
+function OutOfChips() {
+  const clock = useResetCountdown('clock');
+  return (
+    <div className="bet-panel out-of-chips" role="status">
+      <h2>Out of chips</h2>
+      <p className="out-of-chips-clock">
+        <span className="stat-label">100 fresh credits in</span>
+        <span className="num">{clock}</span>
+      </p>
+      <p className="hint">
+        New daily credits arrive at midnight ET (New York time). Your bank and peak stay on the boards.
+      </p>
+      <a className="btn btn-quiet" href={routeHref('leaderboards')}>
+        See the leaderboards
+      </a>
+    </div>
+  );
+}
+
 interface BetPanelProps {
   game: GameController;
   available: number;
@@ -179,18 +210,9 @@ interface BetPanelProps {
 }
 
 function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
-  const countdown = useResetCountdown();
   const amount = Math.max(0, Math.min(bet, available));
 
-  if (available < 1) {
-    return (
-      <div className="bet-panel">
-        <p className="felt-message">
-          out of credits. new daily credits in <span className="num">{countdown}</span>
-        </p>
-      </div>
-    );
-  }
+  if (available < 1) return <OutOfChips />;
 
   const fromBank = Math.max(0, amount - daily);
 

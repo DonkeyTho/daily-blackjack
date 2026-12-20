@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { callGame, GameApiError, type GameRequest, type GameSnapshot } from '../lib/api.ts';
+import { useServerStatus } from '../lib/server-status.ts';
 
 // After these, the screen is out of date: reload the real state from the server.
 const RESYNC_CODES = new Set(['CONFLICT', 'NO_ACTIVE_ROUND', 'ROUND_IN_PROGRESS']);
@@ -17,12 +18,26 @@ export function useGame(userId: string): GameController {
   const [snapshot, setSnapshot] = useState<GameSnapshot | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const server = useServerStatus();
+  // Bumped to load again once the server comes back, if the first load failed while it was down.
+  const [attempt, setAttempt] = useState(0);
+  const loadFailed = !snapshot && error !== null;
+  const [wasDown, setWasDown] = useState(false);
+  if (server === 'down' && !wasDown) setWasDown(true);
+  if (server === 'up' && wasDown) {
+    setWasDown(false);
+    setError(null);
+    if (loadFailed) setAttempt((n) => n + 1);
+  }
 
   useEffect(() => {
     let cancelled = false;
     callGame({ action: 'state' })
       .then((s) => {
-        if (!cancelled) setSnapshot(s);
+        if (!cancelled) {
+          setSnapshot(s);
+          setError(null);
+        }
       })
       .catch((e: unknown) => {
         if (!cancelled) setError(e instanceof Error ? e.message : 'Could not load your game');
@@ -30,7 +45,7 @@ export function useGame(userId: string): GameController {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, attempt]);
 
   const send = useCallback(async (request: GameRequest): Promise<boolean> => {
     setBusy(true);
