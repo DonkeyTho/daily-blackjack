@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Daily Blackjack: tab icon options</title>
+<style>
+  body { margin: 0; padding: 28px; background: #07090b; color: #e6f1f0; font-family: system-ui, sans-serif; }
+  h1 { font: 600 13px system-ui; letter-spacing: .2em; text-transform: uppercase; color: #8a9a9e; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .opt { border: 1px solid rgba(0,240,255,.16); padding: 18px; background: #0c1114; }
+  .opt h2 { margin: 0 0 4px; font-size: 16px; color: #f6ff3b; }
+  .opt p { margin: 0 0 14px; font-size: 13px; color: #8a9a9e; min-height: 34px; }
+  .big { display: grid; place-items: center; height: 150px; background: radial-gradient(#141c20, #0a0e10); margin-bottom: 14px; }
+  .big svg { width: 128px; height: 128px; }
+  .tab { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px 8px 0 0; font-size: 12px; width: 190px; margin-bottom: 8px; }
+  .tab svg { width: 16px; height: 16px; flex: none; }
+  .tab.dark { background: #35363a; color: #e8eaed; }
+  .tab.light { background: #fff; color: #202124; }
+  .sizes { display: flex; gap: 12px; align-items: end; margin-top: 6px; font-size: 11px; color: #8a9a9e; }
+  .sizes div { text-align: center; }
+  .sizes svg { display: block; margin: 0 auto 3px; }
+</style>
+</head>
+<body>
+<h1>Tab icon options (design preview, not the real app)</h1>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.6" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="3" height="7" fill="#00f0ff" />
+    </pattern>
+  </defs>
+</svg>
+
+<template id="A">
+  <svg viewBox="0 0 64 64"><rect x="10" y="4" width="44" height="56" rx="6" fill="#0c1114" stroke="#00f0ff" stroke-width="3" filter="url(#glow)"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" fill="#f6ff3b" filter="url(#glow)">A</text>
+  <path d="M32 42 C27 47 24 49 26 52 C28 54 31 53 32 51 C33 53 36 54 38 52 C40 49 37 47 32 42 Z M30.5 51 L29.5 56 L34.5 56 L33.5 51 Z" fill="#ff1f6b"/></svg>
+</template>
+<template id="B">
+  <svg viewBox="0 0 64 64"><rect x="10" y="4" width="44" height="56" rx="6" fill="#062226" stroke="#00f0ff" stroke-width="3" filter="url(#glow)"/>
+  <rect x="15" y="9" width="34" height="46" rx="3" fill="url(#stripes)" opacity=".9"/>
+  <circle cx="32" cy="32" r="10" fill="#062226" stroke="#00f0ff" stroke-width="2"/>
+  <text x="32" y="37" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="13" fill="#f6ff3b">21</text></svg>
+</template>
+<template id="C">
+  <svg viewBox="0 0 64 64"><rect x="10" y="4" width="44" height="56" rx="6" fill="#0c0a10" stroke="#f6ff3b" stroke-width="3" filter="url(#glow)"/>
+  <path d="M17 20 L20 8 L28 16 Z M47 20 L44 8 L36 16 Z" fill="#2a1a33"/>
+  <ellipse cx="24" cy="32" rx="7" ry="5.5" fill="#f6ff3b" filter="url(#glow)"/><ellipse cx="40" cy="32" rx="7" ry="5.5" fill="#f6ff3b" filter="url(#glow)"/>
+  <ellipse cx="24" cy="32" rx="1.6" ry="5" fill="#050308"/><ellipse cx="40" cy="32" rx="1.6" ry="5" fill="#050308"/>
+  <path d="M25 47 L32 43 L39 47 L32 51 Z" fill="#ff1f6b" filter="url(#glow)"/></svg>
+</template>
+<template id="D">
+  <svg viewBox="0 0 64 64"><g transform="rotate(-12 32 34)"><rect x="8" y="8" width="34" height="46" rx="5" fill="#0c1114" stroke="#ff1f6b" stroke-width="3" filter="url(#glow)"/></g>
+  <g transform="rotate(10 32 34)"><rect x="22" y="8" width="34" height="46" rx="5" fill="#0c1114" stroke="#00f0ff" stroke-width="3" filter="url(#glow)"/>
+  <text x="39" y="38" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="20" fill="#f6ff3b" filter="url(#glow)">A</text></g></svg>
+</template>
+
+<div class="grid">
+  <div class="opt" data-t="A"><h2>A · Neon ace</h2><p>A single card with a glowing cyan edge, a yellow A and a magenta spade.</p></div>
+  <div class="opt" data-t="B"><h2>B · Card back</h2><p>The striped cyan card back from the table, with "21" in the middle.</p></div>
+  <div class="opt" data-t="C"><h2>C · Cat card</h2><p>A black card with the dealer's ears and glowing eyes, and a magenta bow tie.</p></div>
+  <div class="opt" data-t="D"><h2>D · Fanned pair</h2><p>Two neon cards fanned like a dealt hand, magenta behind, cyan ace in front.</p></div>
+</div>
+
+<script>
+  document.querySelectorAll('.opt').forEach((opt) => {
+    const svg = () => document.getElementById(opt.dataset.t).content.firstElementChild.cloneNode(true);
+    const big = document.createElement('div'); big.className = 'big'; big.append(svg()); opt.append(big);
+    for (const mode of ['dark', 'light']) {
+      const tab = document.createElement('div'); tab.className = `tab ${mode}`; tab.append(svg(), 'Daily Blackjack'); opt.append(tab);
+    }
+    const sizes = document.createElement('div'); sizes.className = 'sizes';
+    for (const s of [16, 32, 48]) { const d = document.createElement('div'); const i = svg(); i.setAttribute('width', s); i.setAttribute('height', s); d.append(i, `${s}px`); sizes.append(d); }
+    opt.append(sizes);
+  });
+</script>
+</body>
+</html>

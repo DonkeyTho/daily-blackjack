@@ -488,6 +488,17 @@ a.btn {
   text-shadow: none;
 }
 
+.mute {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--cyan);
+}
+
+.mute.is-muted {
+  color: var(--muted);
+}
+
 .btn-quiet:hover:not(:disabled) {
   color: var(--ink);
   border-color: var(--cyan);

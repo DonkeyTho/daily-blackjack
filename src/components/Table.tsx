@@ -2,8 +2,10 @@ import { useState } from 'react';
 import type { ActionType, Outcome, PublicHand, PublicRoundView } from '@engine';
 import type { GameController } from '../hooks/useGame.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
+import { useTableSounds } from '../hooks/useTableSounds.ts';
 import { BET_CHIPS } from '../lib/chips.ts';
 import { dealerReaction } from '../lib/dealer.ts';
+import { play, unlockAudio } from '../lib/sound.ts';
 import { CatDealer } from './CatDealer.tsx';
 import { ChipButton, ChipStacks } from './Chips.tsx';
 import { PlayingCard } from './PlayingCard.tsx';
@@ -33,8 +35,10 @@ export function Table({ game }: { game: GameController }) {
   // Kept here so the last bet is remembered between hands.
   const [bet, setBet] = useState(10);
   const reaction = dealerReaction(round);
+  useTableSounds(roundId, round);
 
   function act(move: ActionType) {
+    unlockAudio();
     if (roundId) void game.send({ action: 'act', roundId, move });
   }
 
@@ -193,7 +197,10 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
             key={chip.value}
             value={chip.value}
             color={chip.color}
-            onClick={() => setBet(Math.min(available, (bet === 1 ? 0 : amount) + chip.value))}
+            onClick={() => {
+              play('chip');
+              setBet(Math.min(available, (bet === 1 ? 0 : amount) + chip.value));
+            }}
             disabled={amount >= available}
           />
         ))}
@@ -222,7 +229,10 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
       </p>
       <button
         className="btn btn-primary btn-large"
-        onClick={() => void game.send({ action: 'deal', bet: amount })}
+        onClick={() => {
+          unlockAudio();
+          void game.send({ action: 'deal', bet: amount });
+        }}
         disabled={game.busy}
       >
         {game.busy ? 'Dealing…' : 'Deal'}

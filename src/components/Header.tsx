@@ -2,6 +2,7 @@ import type { GameSnapshot } from '../lib/api.ts';
 import { signInWithGitHub, supabase } from '../lib/supabase.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
 import { routeHref, type Route } from '../hooks/useRoute.ts';
+import { MuteButton } from './MuteButton.tsx';
 
 interface HeaderProps {
   route: Route;
@@ -37,6 +38,7 @@ export function Header({ route, signedIn, player }: HeaderProps) {
 
       <div className="who">
         {player?.username && <span className="username">{player.username}</span>}
+        <MuteButton />
         {signedIn ? (
           <button className="btn btn-quiet" onClick={() => void supabase.auth.signOut()}>
             Sign out
