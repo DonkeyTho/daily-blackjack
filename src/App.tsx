@@ -1,12 +1,14 @@
 import type { Session } from '@supabase/supabase-js';
 import { Header } from './components/Header.tsx';
 import { Leaderboards } from './components/Leaderboards.tsx';
+import { ServerBanner } from './components/ServerBanner.tsx';
 import { SignIn } from './components/SignIn.tsx';
 import { Table } from './components/Table.tsx';
 import { UsernamePicker } from './components/UsernamePicker.tsx';
 import { useGame } from './hooks/useGame.ts';
 import { useRoute, type Route } from './hooks/useRoute.ts';
 import { useSession } from './hooks/useSession.ts';
+import { useServerStatus } from './lib/server-status.ts';
 import { isConfigured } from './lib/supabase.ts';
 
 export default function App() {
@@ -26,7 +28,13 @@ export default function App() {
     );
   }
 
-  if (loading) return <main className="page" aria-busy="true" />;
+  if (loading) {
+    return (
+      <main className="page" aria-busy="true">
+        <ServerBanner />
+      </main>
+    );
+  }
 
   return (
     <main className="page">
@@ -45,6 +53,7 @@ function GuestView({ route }: { route: Route }) {
   return (
     <>
       <Header route={route} signedIn={false} player={null} />
+      <ServerBanner />
       {route === 'leaderboards' ? <Leaderboards username={null} /> : <SignIn />}
     </>
   );
@@ -54,12 +63,14 @@ function PlayerView({ session, route }: { session: Session; route: Route }) {
   // Lives above the routes, so switching to the leaderboards keeps a round in progress on screen.
   const game = useGame(session.user.id);
   const player = game.snapshot?.player ?? null;
+  const server = useServerStatus();
 
   let content;
   if (route === 'leaderboards') {
     content = <Leaderboards username={player?.username ?? null} />;
   } else if (!game.snapshot) {
-    content = game.error ? (
+    // While the server is down the banner says so; a second error box would only repeat it.
+    content = server === 'down' ? null : game.error ? (
       <section className="panel intro">
         <p className="error">{game.error}</p>
       </section>
@@ -75,6 +86,7 @@ function PlayerView({ session, route }: { session: Session; route: Route }) {
   return (
     <>
       <Header route={route} signedIn player={player} />
+      <ServerBanner />
       {content}
     </>
   );

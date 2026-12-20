@@ -172,6 +172,9 @@ export function CatDealer({ mood }: { mood: DealerMood }) {
 
 /** His left eye: a glowing yellow cat eye. */
 function NaturalEye({ mood, iris }: { mood: DealerMood; iris: string }) {
+  if (mood === 'sleepy') {
+    return <path d="M48 74 C54 80 66 80 72 74" stroke={INK} strokeWidth="3" fill="none" strokeLinecap="round" />;
+  }
   if (mood === 'smug') {
     return <path d="M48 77 C54 68 66 68 72 77" stroke={INK} strokeWidth="3" fill="none" strokeLinecap="round" />;
   }
@@ -207,8 +210,8 @@ function NaturalEye({ mood, iris }: { mood: DealerMood; iris: string }) {
 
 /** His right eye: a cyber implant with a glowing lens. */
 function CyberEye({ mood, metal }: { mood: DealerMood; metal: string }) {
-  const lens = mood === 'annoyed' ? '#ff1f6b' : '#00f0ff';
-  const glow = mood === 'annoyed' ? 'cat-glow-magenta' : 'cat-glow-cyan';
+  const lens = mood === 'annoyed' ? '#ff1f6b' : mood === 'sleepy' ? '#2f6f78' : '#00f0ff';
+  const glow = mood === 'annoyed' ? 'cat-glow-magenta' : mood === 'sleepy' ? '' : 'cat-glow-cyan';
   return (
     <g>
       <path
@@ -223,7 +226,9 @@ function CyberEye({ mood, metal }: { mood: DealerMood; metal: string }) {
       <circle cx="114" cy="78" r="1" fill="#a9b4c3" />
       <path d="M118 68 C124 64 126 56 124 50" stroke="#3a4452" strokeWidth="2.2" fill="none" strokeLinecap="round" />
       <circle cx="102" cy="74" r={mood === 'shocked' ? 10.5 : 9} fill="#061a1f" stroke={lens} strokeWidth="2" className={glow} />
-      {mood === 'smug' ? (
+      {mood === 'sleepy' ? (
+        <path d="M95.5 75 H108.5" stroke={lens} strokeWidth="2.4" strokeLinecap="round" />
+      ) : mood === 'smug' ? (
         <path d="M95.5 75 C99 79 105 79 108.5 75" stroke={lens} strokeWidth="2.6" fill="none" strokeLinecap="round" className={glow} />
       ) : (
         <>
@@ -232,13 +237,26 @@ function CyberEye({ mood, metal }: { mood: DealerMood; metal: string }) {
           <path d="M102 66.5 V68 M102 80 V81.5 M94.5 74 H96 M108 74 H109.5" stroke={lens} strokeWidth="1.2" strokeLinecap="round" />
         </>
       )}
-      <circle cx="115.5" cy="84.5" r="1.6" fill="#ff1f6b" className="cat-glow-magenta cat-led" />
+      {mood !== 'sleepy' && <circle cx="115.5" cy="84.5" r="1.6" fill="#ff1f6b" className="cat-glow-magenta cat-led" />}
     </g>
   );
 }
 
 function Mouth({ mood }: { mood: DealerMood }) {
   const line = { stroke: INK, strokeWidth: 2, fill: 'none', strokeLinecap: 'round' as const };
+  if (mood === 'sleepy') {
+    return (
+      <g>
+        <path d="M80 93 V96" {...line} />
+        <ellipse cx="80" cy="100" rx="2.6" ry="2.2" fill="#5a1530" stroke={INK} strokeWidth="1.3" />
+        <g className="cat-zzz" fontFamily="Audiowide, sans-serif" fill="#00f0ff">
+          <text x="120" y="52" fontSize="11">z</text>
+          <text x="130" y="40" fontSize="14">z</text>
+          <text x="142" y="25" fontSize="17">Z</text>
+        </g>
+      </g>
+    );
+  }
   if (mood === 'shocked') {
     return (
       <g>

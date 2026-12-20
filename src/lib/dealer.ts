@@ -1,7 +1,7 @@
 import type { PublicRoundView } from '@engine';
 
 /** How Lucky Byte, the dealer, is feeling about the round in front of him. */
-export type DealerMood = 'idle' | 'shocked' | 'annoyed' | 'smug';
+export type DealerMood = 'idle' | 'shocked' | 'annoyed' | 'smug' | 'sleepy';
 
 export interface DealerReaction {
   mood: DealerMood;

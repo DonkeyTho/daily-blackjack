@@ -1,5 +1,6 @@
 import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
 import type { GameRequest, GameSnapshot } from '../../supabase/functions/game/handler.ts';
+import { isServerTrouble, reportServerTrouble, reportServerUp } from './server-status.ts';
 import { supabase } from './supabase.ts';
 
 export type { GameRequest, GameSnapshot };
@@ -16,8 +17,20 @@ export class GameApiError extends Error {
   }
 }
 
-/** Calls the `game` Edge Function as the signed-in player. */
+/** Calls the `game` Edge Function as the signed-in player, and notes whether the server answered. */
 export async function callGame(request: GameRequest): Promise<GameSnapshot> {
+  try {
+    const snapshot = await invokeGame(request);
+    reportServerUp();
+    return snapshot;
+  } catch (e) {
+    if (e instanceof GameApiError && isServerTrouble(e.status)) reportServerTrouble();
+    else reportServerUp();
+    throw e;
+  }
+}
+
+async function invokeGame(request: GameRequest): Promise<GameSnapshot> {
   const { data, error } = await supabase.functions.invoke<GameSnapshot>('game', { body: request });
   if (!error && data) return data;
 
