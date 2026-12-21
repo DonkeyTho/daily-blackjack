@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Daily Blackjack: chips raining on a bonked Lucky Byte">
+  <title>Daily Blackjack: chips raining on a bonked Lucky Byte</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Chakra+Petch:wght@600;700&amp;family=Share+Tech+Mono&amp;display=swap');</style>
+  <defs>
+    <radialGradient id="fur" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#f1ecf4"/><stop offset="1" stop-color="#d6cce0"/></radialGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7b45e"/><stop offset="1" stop-color="#df7d2c"/></linearGradient>
+    <linearGradient id="black" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3242"/><stop offset="1" stop-color="#1c1722"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb7cc"/><stop offset="1" stop-color="#f48aa8"/></linearGradient>
+    <radialGradient id="iris" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fffbc2"/><stop offset="0.55" stop-color="#f6ff3b"/><stop offset="1" stop-color="#bfc800"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8899"/><stop offset="0.5" stop-color="#4a5566"/><stop offset="1" stop-color="#2a3240"/></linearGradient>
+    <radialGradient id="gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1a8"/><stop offset="0.5" stop-color="#ffd23d"/><stop offset="1" stop-color="#c08a00"/></radialGradient>
+    <linearGradient id="collar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a92"/><stop offset="1" stop-color="#c40f4e"/></linearGradient>
+    <radialGradient id="blush"><stop offset="0" stop-color="#ff1f6b" stop-opacity="0.75"/><stop offset="1" stop-color="#ff1f6b" stop-opacity="0"/></radialGradient>
+    <clipPath id="headclip"><path d="M28 78 C24 60 26 44 30 28 C31 20 36 18 42 24 C48 30 54 36 60 40 C72 36 88 36 100 40 C106 36 112 30 118 24 C124 18 129 20 130 28 C134 44 136 60 132 78 C138 84 136 92 130 94 C132 100 126 106 120 106 C108 116 92 120 80 120 C68 120 52 116 40 106 C34 106 28 100 30 94 C24 92 22 84 28 78 Z"/></clipPath>
+    <clipPath id="bodyclip"><path d="M36 166 C30 140 40 118 60 112 L100 112 C120 118 130 140 124 166 C106 171 54 171 36 166 Z"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glowbig" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glowsm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.75"/></filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#00f0ff" stroke-opacity="0.07" stroke-width="1"/></pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" fill-opacity="0.12"/></pattern>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></radialGradient>
+    <linearGradient id="streak0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00f0ff" stop-opacity="0"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0.55"/></linearGradient><linearGradient id="streak1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff1f6b" stop-opacity="0"/><stop offset="1" stop-color="#ff1f6b" stop-opacity="0.55"/></linearGradient><linearGradient id="streak2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3bff8f" stop-opacity="0"/><stop offset="1" stop-color="#3bff8f" stop-opacity="0.55"/></linearGradient><linearGradient id="streak3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ff3b" stop-opacity="0"/><stop offset="1" stop-color="#f6ff3b" stop-opacity="0.55"/></linearGradient><linearGradient id="streak4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b26bff" stop-opacity="0"/><stop offset="1" stop-color="#b26bff" stop-opacity="0.55"/></linearGradient><linearGradient id="streak5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity="0"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0.55"/></linearGradient><linearGradient id="streak6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.55"/></linearGradient>
+  </defs>
+  <defs><filter id="bgblur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="70"/></filter></defs>
+
+  
+  <rect width="1200" height="630" fill="#07090b"/>
+  <circle cx="930" cy="330" r="260" fill="#00f0ff" opacity="0.2" filter="url(#bgblur)"/><circle cx="160" cy="520" r="220" fill="#ff1f6b" opacity="0.16" filter="url(#bgblur)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g opacity="0.39">
+       <path d="M223.76 33.02 L247.56 33.02 L237.76 8.76 L233.56 8.76 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="220.96" y="8.1" width="1.5" height="10.92" fill="url(#streak6)"/>
+       <rect x="249.38" y="17.34" width="1.5" height="7.28" fill="url(#streak6)"/></g><g transform="translate(235.66 33.02) rotate(30.1)" opacity="0.5500461152439805" filter="url(#glowsm)">
+    <path d="M-14 0 v3.8 A14 3.65 0 0 0 14 3.8 v-3.8 A14 3.65 0 0 1 -14 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1"/>
+    <path d="M-14 1.9 A14 3.65 0 0 0 14 1.9" fill="none" stroke="#ffffff" stroke-width="2.28" stroke-dasharray="2.52 3.08" opacity="0.85"/>
+    <g transform="scale(1 0.26)"><circle r="14" fill="#0c1114"/>
+    <circle r="12.46" fill="none" stroke="#ffffff" stroke-width="3.08" stroke-dasharray="2.35 4.18"/>
+    <circle r="14" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="10.36" fill="#0c1114" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.4 1.12"/>
+    </g>
+  </g>
+<g opacity="0.39">
+       <path d="M1151.45 258.16 L1175.43 258.16 L1165.56 229.11 L1161.33 229.11 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="1148.63" y="230.98" width="1.5" height="13.07" fill="url(#streak6)"/>
+       <rect x="1177.27" y="240.98" width="1.5" height="8.72" fill="url(#streak6)"/></g><g transform="translate(1163.44 258.16) rotate(6.84)" opacity="0.5521762313168328" filter="url(#glowsm)">
+    <path d="M-14.11 0 v3.84 A14.11 3.53 0 0 0 14.11 3.84 v-3.84 A14.11 3.53 0 0 1 -14.11 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1"/>
+    <path d="M-14.11 1.92 A14.11 3.53 0 0 0 14.11 1.92" fill="none" stroke="#ffffff" stroke-width="2.31" stroke-dasharray="2.54 3.1" opacity="0.85"/>
+    <g transform="scale(1 0.25)"><circle r="14.11" fill="#0c1114"/>
+    <circle r="12.55" fill="none" stroke="#ffffff" stroke-width="3.1" stroke-dasharray="2.37 4.21"/>
+    <circle r="14.11" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="10.44" fill="#0c1114" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.41 1.13"/>
+    </g>
+  </g>
+<g opacity="0.39">
+       <path d="M678.32 332.22 L702.55 332.22 L692.57 281.03 L688.3 281.03 Z" fill="url(#streak4)" opacity="0.45"/>
+       <rect x="675.47" y="294.93" width="1.5" height="23.03" fill="url(#streak4)"/>
+       <rect x="704.4" y="308.31" width="1.5" height="15.36" fill="url(#streak4)"/></g><g transform="translate(690.43 332.22) rotate(-3.3)" opacity="0.5552098206982166" filter="url(#glowsm)">
+    <path d="M-14.25 0 v3.76 A14.25 5.13 0 0 0 14.25 3.76 v-3.76 A14.25 5.13 0 0 1 -14.25 0 Z" fill="#0a0f12" stroke="#b26bff" stroke-width="1"/>
+    <path d="M-14.25 1.88 A14.25 5.13 0 0 0 14.25 1.88" fill="none" stroke="#b26bff" stroke-width="2.26" stroke-dasharray="2.57 3.14" opacity="0.85"/>
+    <g transform="scale(1 0.36)"><circle r="14.25" fill="#0c1114"/>
+    <circle r="12.69" fill="none" stroke="#b26bff" stroke-width="3.14" stroke-dasharray="2.39 4.25"/>
+    <circle r="14.25" fill="none" stroke="#b26bff" stroke-width="1" opacity="0.7"/>
+    <circle r="10.55" fill="#0c1114" stroke="#b26bff" stroke-width="0.8" stroke-dasharray="1.43 1.14"/>
+    <text y="3.42" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="8.27" fill="#b26bff" text-anchor="middle">500</text></g>
+  </g>
+<g opacity="0.39">
+       <path d="M316.89 58.6 L341.27 58.6 L331.23 33.05 L326.93 33.05 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="314.02" y="32.76" width="1.5" height="11.5" fill="url(#streak6)"/>
+       <rect x="343.13" y="42.33" width="1.5" height="7.66" fill="url(#streak6)"/></g><g transform="translate(329.08 58.6) rotate(16.84)" opacity="0.557008539514986" filter="url(#glowsm)">
+    <path d="M-14.34 0 v3.46 A14.34 7.84 0 0 0 14.34 3.46 v-3.46 A14.34 7.84 0 0 1 -14.34 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1"/>
+    <path d="M-14.34 1.73 A14.34 7.84 0 0 0 14.34 1.73" fill="none" stroke="#ffffff" stroke-width="2.07" stroke-dasharray="2.58 3.16" opacity="0.85"/>
+    <g transform="scale(1 0.55)"><circle r="14.34" fill="#0c1114"/>
+    <circle r="12.76" fill="none" stroke="#ffffff" stroke-width="3.16" stroke-dasharray="2.41 4.28"/>
+    <circle r="14.34" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="10.61" fill="#0c1114" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.43 1.15"/>
+    <text y="3.44" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="8.32" fill="#ffffff" text-anchor="middle">10K</text></g>
+  </g>
+<g opacity="0.39">
+       <path d="M700.46 409.61 L724.85 409.61 L714.81 374.97 L710.5 374.97 Z" fill="url(#streak3)" opacity="0.45"/>
+       <rect x="697.59" y="379.67" width="1.5" height="15.59" fill="url(#streak3)"/>
+       <rect x="726.71" y="390.61" width="1.5" height="10.39" fill="url(#streak3)"/></g><g transform="translate(712.66 409.61) rotate(-34.42)" opacity="0.5570562667368902" filter="url(#glowsm)">
+    <path d="M-14.34 0 v2.57 A14.34 11.68 0 0 0 14.34 2.57 v-2.57 A14.34 11.68 0 0 1 -14.34 0 Z" fill="#0a0f12" stroke="#f6ff3b" stroke-width="1"/>
+    <path d="M-14.34 1.29 A14.34 11.68 0 0 0 14.34 1.29" fill="none" stroke="#f6ff3b" stroke-width="1.54" stroke-dasharray="2.58 3.16" opacity="0.85"/>
+    <g transform="scale(1 0.81)"><circle r="14.34" fill="#0c1114"/>
+    <circle r="12.77" fill="none" stroke="#f6ff3b" stroke-width="3.16" stroke-dasharray="2.41 4.28"/>
+    <circle r="14.34" fill="none" stroke="#f6ff3b" stroke-width="1" opacity="0.7"/>
+    <circle r="10.62" fill="#0c1114" stroke="#f6ff3b" stroke-width="0.8" stroke-dasharray="1.43 1.15"/>
+    <text y="3.44" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="8.32" fill="#f6ff3b" text-anchor="middle">100</text></g>
+  </g>
+<g opacity="0.39">
+       <path d="M826.86 118.13 L851.28 118.13 L841.22 82.48 L836.91 82.48 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="823.98" y="87.72" width="1.5" height="16.04" fill="url(#streak6)"/>
+       <rect x="853.14" y="98.81" width="1.5" height="10.69" fill="url(#streak6)"/></g><g transform="translate(839.07 118.13) rotate(-35.37)" opacity="0.5574559437190718" filter="url(#glowsm)">
+    <path d="M-14.36 0 v3.21 A14.36 9.26 0 0 0 14.36 3.21 v-3.21 A14.36 9.26 0 0 1 -14.36 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1"/>
+    <path d="M-14.36 1.6 A14.36 9.26 0 0 0 14.36 1.6" fill="none" stroke="#ffffff" stroke-width="1.93" stroke-dasharray="2.59 3.16" opacity="0.85"/>
+    <g transform="scale(1 0.64)"><circle r="14.36" fill="#0c1114"/>
+    <circle r="12.78" fill="none" stroke="#ffffff" stroke-width="3.16" stroke-dasharray="2.41 4.28"/>
+    <circle r="14.36" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="10.63" fill="#0c1114" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.44 1.15"/>
+    <text y="3.45" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="8.33" fill="#ffffff" text-anchor="middle">10K</text></g>
+  </g>
+<g opacity="0.39">
+       <path d="M744.61 84.29 L769.41 84.29 L759.2 34.67 L754.82 34.67 Z" fill="url(#streak4)" opacity="0.45"/>
+       <rect x="741.69" y="47.37" width="1.5" height="22.33" fill="url(#streak4)"/>
+       <rect x="771.3" y="60.65" width="1.5" height="14.89" fill="url(#streak4)"/></g><g transform="translate(757.01 84.29) rotate(-3.73)" opacity="0.5620268927376213" filter="url(#glowsm)">
+    <path d="M-14.59 0 v3.41 A14.59 8.61 0 0 0 14.59 3.41 v-3.41 A14.59 8.61 0 0 1 -14.59 0 Z" fill="#0a0f12" stroke="#b26bff" stroke-width="1"/>
+    <path d="M-14.59 1.71 A14.59 8.61 0 0 0 14.59 1.71" fill="none" stroke="#b26bff" stroke-width="2.05" stroke-dasharray="2.63 3.21" opacity="0.85"/>
+    <g transform="scale(1 0.59)"><circle r="14.59" fill="#0c1114"/>
+    <circle r="12.98" fill="none" stroke="#b26bff" stroke-width="3.21" stroke-dasharray="2.45 4.35"/>
+    <circle r="14.59" fill="none" stroke="#b26bff" stroke-width="1" opacity="0.7"/>
+    <circle r="10.8" fill="#0c1114" stroke="#b26bff" stroke-width="0.8" stroke-dasharray="1.46 1.17"/>
+    <text y="3.5" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="8.46" fill="#b26bff" text-anchor="middle">500</text></g>
+  </g>
+<g opacity="0.39">
+       <path d="M119.98 42.73 L144.89 42.73 L134.63 -2.16 L130.24 -2.16 Z" fill="url(#streak1)" opacity="0.45"/>
+       <rect x="117.05" y="7.87" width="1.5" height="20.2" fill="url(#streak1)"/>
+       <rect x="146.8" y="20.47" width="1.5" height="13.47" fill="url(#streak1)"/></g><g transform="translate(132.44 42.73) rotate(-18.64)" opacity="0.5634450783691212" filter="url(#glowsm)">
+    <path d="M-14.66 0 v2.98 A14.66 10.73 0 0 0 14.66 2.98 v-2.98 A14.66 10.73 0 0 1 -14.66 0 Z" fill="#0a0f12" stroke="#ff1f6b" stroke-width="1"/>
+    <path d="M-14.66 1.49 A14.66 10.73 0 0 0 14.66 1.49" fill="none" stroke="#ff1f6b" stroke-width="1.79" stroke-dasharray="2.64 3.22" opacity="0.85"/>
+    <g transform="scale(1 0.73)"><circle r="14.66" fill="#0c1114"/>
+    <circle r="13.05" fill="none" stroke="#ff1f6b" stroke-width="3.22" stroke-dasharray="2.46 4.37"/>
+    <circle r="14.66" fill="none" stroke="#ff1f6b" stroke-width="1" opacity="0.7"/>
+    <circle r="10.85" fill="#0c1114" stroke="#ff1f6b" stroke-width="0.8" stroke-dasharray="1.47 1.17"/>
+    <text y="3.52" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="10.55" fill="#ff1f6b" text-anchor="middle">5</text></g>
+  </g>
+<g opacity="0.4">
+       <path d="M1150.75 293.74 L1176.14 293.74 L1165.68 262.92 L1161.2 262.92 Z" fill="url(#streak2)" opacity="0.45"/>
+       <rect x="1147.76" y="264.94" width="1.5" height="13.87" fill="url(#streak2)"/>
+       <rect x="1178.08" y="275.53" width="1.5" height="9.25" fill="url(#streak2)"/></g><g transform="translate(1163.44 293.74) rotate(-27.13)" opacity="0.5691582948762626" filter="url(#glowsm)">
+    <path d="M-14.94 0 v3.45 A14.94 9.04 0 0 0 14.94 3.45 v-3.45 A14.94 9.04 0 0 1 -14.94 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1"/>
+    <path d="M-14.94 1.73 A14.94 9.04 0 0 0 14.94 1.73" fill="none" stroke="#3bff8f" stroke-width="2.07" stroke-dasharray="2.69 3.29" opacity="0.85"/>
+    <g transform="scale(1 0.61)"><circle r="14.94" fill="#0c1114"/>
+    <circle r="13.29" fill="none" stroke="#3bff8f" stroke-width="3.29" stroke-dasharray="2.51 4.45"/>
+    <circle r="14.94" fill="none" stroke="#3bff8f" stroke-width="1" opacity="0.7"/>
+    <circle r="11.05" fill="#0c1114" stroke="#3bff8f" stroke-width="0.8" stroke-dasharray="1.49 1.19"/>
+    <text y="3.58" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="10.75" fill="#3bff8f" text-anchor="middle">25</text></g>
+  </g>
+<g opacity="0.4">
+       <path d="M669.01 95.96 L694.52 95.96 L684.02 59.42 L679.52 59.42 Z" fill="url(#streak5)" opacity="0.45"/>
+       <rect x="666.01" y="64.52" width="1.5" height="16.44" fill="url(#streak5)"/>
+       <rect x="696.47" y="76" width="1.5" height="10.96" fill="url(#streak5)"/></g><g transform="translate(681.77 95.96) rotate(-26.52)" opacity="0.5704988405214269" filter="url(#glowsm)">
+    <path d="M-15 0 v3.01 A15 11.15 0 0 0 15 3.01 v-3.01 A15 11.15 0 0 1 -15 0 Z" fill="#0a0f12" stroke="#ff8a3d" stroke-width="1"/>
+    <path d="M-15 1.5 A15 11.15 0 0 0 15 1.5" fill="none" stroke="#ff8a3d" stroke-width="1.81" stroke-dasharray="2.7 3.3" opacity="0.85"/>
+    <g transform="scale(1 0.74)"><circle r="15" fill="#0c1114"/>
+    <circle r="13.35" fill="none" stroke="#ff8a3d" stroke-width="3.3" stroke-dasharray="2.52 4.47"/>
+    <circle r="15" fill="none" stroke="#ff8a3d" stroke-width="1" opacity="0.7"/>
+    <circle r="11.1" fill="#0c1114" stroke="#ff8a3d" stroke-width="0.8" stroke-dasharray="1.5 1.2"/>
+    <text y="3.6" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="10.8" fill="#ff8a3d" text-anchor="middle">1K</text></g>
+  </g>
+<g opacity="0.4">
+       <path d="M770.6 146.88 L796.21 146.88 L785.66 109.25 L781.14 109.25 Z" fill="url(#streak3)" opacity="0.45"/>
+       <rect x="767.58" y="114.88" width="1.5" height="16.93" fill="url(#streak3)"/>
+       <rect x="798.16" y="126.55" width="1.5" height="11.29" fill="url(#streak3)"/></g><g transform="translate(783.4 146.88) rotate(-2.39)" opacity="0.5717701230402412" filter="url(#glowsm)">
+    <path d="M-15.06 0 v3.47 A15.06 9.15 0 0 0 15.06 3.47 v-3.47 A15.06 9.15 0 0 1 -15.06 0 Z" fill="#0a0f12" stroke="#f6ff3b" stroke-width="1"/>
+    <path d="M-15.06 1.74 A15.06 9.15 0 0 0 15.06 1.74" fill="none" stroke="#f6ff3b" stroke-width="2.08" stroke-dasharray="2.71 3.31" opacity="0.85"/>
+    <g transform="scale(1 0.61)"><circle r="15.06" fill="#0c1114"/>
+    <circle r="13.41" fill="none" stroke="#f6ff3b" stroke-width="3.31" stroke-dasharray="2.53 4.49"/>
+    <circle r="15.06" fill="none" stroke="#f6ff3b" stroke-width="1" opacity="0.7"/>
+    <circle r="11.15" fill="#0c1114" stroke="#f6ff3b" stroke-width="0.8" stroke-dasharray="1.51 1.21"/>
+    <text y="3.62" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="8.74" fill="#f6ff3b" text-anchor="middle">100</text></g>
+  </g>
+<g opacity="0.41">
+       <path d="M707.79 195.24 L734.31 195.24 L723.39 162.88 L718.71 162.88 Z" fill="url(#streak5)" opacity="0.45"/>
+       <rect x="704.67" y="165.08" width="1.5" height="14.56" fill="url(#streak5)"/>
+       <rect x="736.33" y="176.17" width="1.5" height="9.71" fill="url(#streak5)"/></g><g transform="translate(721.05 195.24) rotate(4.66)" opacity="0.5826981287760469" filter="url(#glowsm)">
+    <path d="M-15.6 0 v3.2 A15.6 11.34 0 0 0 15.6 3.2 v-3.2 A15.6 11.34 0 0 1 -15.6 0 Z" fill="#0a0f12" stroke="#ff8a3d" stroke-width="1"/>
+    <path d="M-15.6 1.6 A15.6 11.34 0 0 0 15.6 1.6" fill="none" stroke="#ff8a3d" stroke-width="1.92" stroke-dasharray="2.81 3.43" opacity="0.85"/>
+    <g transform="scale(1 0.73)"><circle r="15.6" fill="#0c1114"/>
+    <circle r="13.88" fill="none" stroke="#ff8a3d" stroke-width="3.43" stroke-dasharray="2.62 4.65"/>
+    <circle r="15.6" fill="none" stroke="#ff8a3d" stroke-width="1" opacity="0.7"/>
+    <circle r="11.54" fill="#0c1114" stroke="#ff8a3d" stroke-width="0.8" stroke-dasharray="1.56 1.25"/>
+    <text y="3.74" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="11.23" fill="#ff8a3d" text-anchor="middle">1K</text></g>
+  </g>
+<g opacity="0.41">
+       <path d="M781.43 96.7 L808.3 96.7 L797.24 65.61 L792.49 65.61 Z" fill="url(#streak5)" opacity="0.45"/>
+       <rect x="778.27" y="66.9" width="1.5" height="13.99" fill="url(#streak5)"/>
+       <rect x="810.36" y="77.89" width="1.5" height="9.33" fill="url(#streak5)"/></g><g transform="translate(794.87 96.7) rotate(34.73)" opacity="0.5870253349495662" filter="url(#glowsm)">
+    <path d="M-15.81 0 v3.72 A15.81 9.2 0 0 0 15.81 3.72 v-3.72 A15.81 9.2 0 0 1 -15.81 0 Z" fill="#0a0f12" stroke="#ff8a3d" stroke-width="1"/>
+    <path d="M-15.81 1.86 A15.81 9.2 0 0 0 15.81 1.86" fill="none" stroke="#ff8a3d" stroke-width="2.23" stroke-dasharray="2.85 3.48" opacity="0.85"/>
+    <g transform="scale(1 0.58)"><circle r="15.81" fill="#0c1114"/>
+    <circle r="14.07" fill="none" stroke="#ff8a3d" stroke-width="3.48" stroke-dasharray="2.65 4.72"/>
+    <circle r="15.81" fill="none" stroke="#ff8a3d" stroke-width="1" opacity="0.7"/>
+    <circle r="11.7" fill="#0c1114" stroke="#ff8a3d" stroke-width="0.8" stroke-dasharray="1.58 1.26"/>
+    <text y="3.79" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="11.38" fill="#ff8a3d" text-anchor="middle">1K</text></g>
+  </g>
+<g opacity="0.41">
+       <path d="M603.13 51.13 L630.3 51.13 L619.11 20.45 L614.32 20.45 Z" fill="url(#streak0)" opacity="0.45"/>
+       <rect x="599.94" y="21.35" width="1.5" height="13.81" fill="url(#streak0)"/>
+       <rect x="632.38" y="32.34" width="1.5" height="9.2" fill="url(#streak0)"/></g><g transform="translate(616.72 51.13) rotate(26.72)" opacity="0.5905299414904119" filter="url(#glowsm)">
+    <path d="M-15.98 0 v4.3 A15.98 4.78 0 0 0 15.98 4.3 v-4.3 A15.98 4.78 0 0 1 -15.98 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1"/>
+    <path d="M-15.98 2.15 A15.98 4.78 0 0 0 15.98 2.15" fill="none" stroke="#00f0ff" stroke-width="2.58" stroke-dasharray="2.88 3.52" opacity="0.85"/>
+    <g transform="scale(1 0.3)"><circle r="15.98" fill="#0c1114"/>
+    <circle r="14.22" fill="none" stroke="#00f0ff" stroke-width="3.52" stroke-dasharray="2.68 4.77"/>
+    <circle r="15.98" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.7"/>
+    <circle r="11.83" fill="#0c1114" stroke="#00f0ff" stroke-width="0.8" stroke-dasharray="1.6 1.28"/>
+    </g>
+  </g>
+<g opacity="0.41">
+       <path d="M686.25 449.67 L713.61 449.67 L702.34 407.01 L697.51 407.01 Z" fill="url(#streak3)" opacity="0.45"/>
+       <rect x="683.03" y="414.38" width="1.5" height="19.2" fill="url(#streak3)"/>
+       <rect x="715.7" y="427.22" width="1.5" height="12.8" fill="url(#streak3)"/></g><g transform="translate(699.93 449.67) rotate(-24.81)" opacity="0.5927850423860345" filter="url(#glowsm)">
+    <path d="M-16.09 0 v2.85 A16.09 13.2 0 0 0 16.09 2.85 v-2.85 A16.09 13.2 0 0 1 -16.09 0 Z" fill="#0a0f12" stroke="#f6ff3b" stroke-width="1"/>
+    <path d="M-16.09 1.43 A16.09 13.2 0 0 0 16.09 1.43" fill="none" stroke="#f6ff3b" stroke-width="1.71" stroke-dasharray="2.9 3.54" opacity="0.85"/>
+    <g transform="scale(1 0.82)"><circle r="16.09" fill="#0c1114"/>
+    <circle r="14.32" fill="none" stroke="#f6ff3b" stroke-width="3.54" stroke-dasharray="2.7 4.8"/>
+    <circle r="16.09" fill="none" stroke="#f6ff3b" stroke-width="1" opacity="0.7"/>
+    <circle r="11.91" fill="#0c1114" stroke="#f6ff3b" stroke-width="0.8" stroke-dasharray="1.61 1.29"/>
+    <text y="3.86" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="9.33" fill="#f6ff3b" text-anchor="middle">100</text></g>
+  </g>
+<g opacity="0.43">
+       <path d="M1133.42 97.4 L1162.44 97.4 L1150.49 64.54 L1145.37 64.54 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="1130.01" y="65.55" width="1.5" height="14.79" fill="url(#streak6)"/>
+       <rect x="1164.66" y="77.3" width="1.5" height="9.86" fill="url(#streak6)"/></g><g transform="translate(1147.93 97.4) rotate(33.15)" opacity="0.6127298156507245" filter="url(#glowsm)">
+    <path d="M-17.07 0 v2.43 A17.07 15.43 0 0 0 17.07 2.43 v-2.43 A17.07 15.43 0 0 1 -17.07 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1"/>
+    <path d="M-17.07 1.22 A17.07 15.43 0 0 0 17.07 1.22" fill="none" stroke="#ffffff" stroke-width="1.46" stroke-dasharray="3.07 3.75" opacity="0.85"/>
+    <g transform="scale(1 0.9)"><circle r="17.07" fill="#0c1114"/>
+    <circle r="15.19" fill="none" stroke="#ffffff" stroke-width="3.75" stroke-dasharray="2.86 5.09"/>
+    <circle r="17.07" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="12.63" fill="#0c1114" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.71 1.37"/>
+    <text y="4.1" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="9.9" fill="#ffffff" text-anchor="middle">10K</text></g>
+  </g>
+<g opacity="0.43">
+       <path d="M1127.62 54.02 L1157.35 54.02 L1145.11 7.1 L1139.86 7.1 Z" fill="url(#streak1)" opacity="0.45"/>
+       <rect x="1124.12" y="15.42" width="1.5" height="21.11" fill="url(#streak1)"/>
+       <rect x="1159.62" y="29.45" width="1.5" height="14.08" fill="url(#streak1)"/></g><g transform="translate(1142.48 54.02) rotate(-4.27)" opacity="0.6213635392187609" filter="url(#glowsm)">
+    <path d="M-17.49 0 v3.47 A17.49 13.15 0 0 0 17.49 3.47 v-3.47 A17.49 13.15 0 0 1 -17.49 0 Z" fill="#0a0f12" stroke="#ff1f6b" stroke-width="1"/>
+    <path d="M-17.49 1.73 A17.49 13.15 0 0 0 17.49 1.73" fill="none" stroke="#ff1f6b" stroke-width="2.08" stroke-dasharray="3.15 3.85" opacity="0.85"/>
+    <g transform="scale(1 0.75)"><circle r="17.49" fill="#0c1114"/>
+    <circle r="15.57" fill="none" stroke="#ff1f6b" stroke-width="3.85" stroke-dasharray="2.93 5.22"/>
+    <circle r="17.49" fill="none" stroke="#ff1f6b" stroke-width="1" opacity="0.7"/>
+    <circle r="12.94" fill="#0c1114" stroke="#ff1f6b" stroke-width="0.8" stroke-dasharray="1.75 1.4"/>
+    <text y="4.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="12.59" fill="#ff1f6b" text-anchor="middle">5</text></g>
+  </g>
+<g opacity="0.44">
+       <path d="M872.41 20.56 L902.45 20.56 L890.08 -12.88 L884.78 -12.88 Z" fill="url(#streak1)" opacity="0.45"/>
+       <rect x="868.88" y="-12.16" width="1.5" height="15.05" fill="url(#streak1)"/>
+       <rect x="904.75" y="-0.07" width="1.5" height="10.03" fill="url(#streak1)"/></g><g transform="translate(887.43 20.56) rotate(-33.63)" opacity="0.6250759143800768" filter="url(#glowsm)">
+    <path d="M-17.67 0 v2.61 A17.67 15.78 0 0 0 17.67 2.61 v-2.61 A17.67 15.78 0 0 1 -17.67 0 Z" fill="#0a0f12" stroke="#ff1f6b" stroke-width="1"/>
+    <path d="M-17.67 1.31 A17.67 15.78 0 0 0 17.67 1.31" fill="none" stroke="#ff1f6b" stroke-width="1.57" stroke-dasharray="3.18 3.89" opacity="0.85"/>
+    <g transform="scale(1 0.89)"><circle r="17.67" fill="#0c1114"/>
+    <circle r="15.73" fill="none" stroke="#ff1f6b" stroke-width="3.89" stroke-dasharray="2.96 5.27"/>
+    <circle r="17.67" fill="none" stroke="#ff1f6b" stroke-width="1" opacity="0.7"/>
+    <circle r="13.08" fill="#0c1114" stroke="#ff1f6b" stroke-width="0.8" stroke-dasharray="1.77 1.41"/>
+    <text y="4.24" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="12.72" fill="#ff1f6b" text-anchor="middle">5</text></g>
+  </g>
+<g opacity="0.45">
+       <path d="M505.11 30.9 L536.1 30.9 L523.34 -15.39 L517.87 -15.39 Z" fill="url(#streak2)" opacity="0.45"/>
+       <rect x="501.46" y="-8.17" width="1.5" height="20.83" fill="url(#streak2)"/>
+       <rect x="538.48" y="6.07" width="1.5" height="13.89" fill="url(#streak2)"/></g><g transform="translate(520.61 30.9) rotate(21.44)" opacity="0.6365854072846066" filter="url(#glowsm)">
+    <path d="M-18.23 0 v4.97 A18.23 4.49 0 0 0 18.23 4.97 v-4.97 A18.23 4.49 0 0 1 -18.23 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1"/>
+    <path d="M-18.23 2.49 A18.23 4.49 0 0 0 18.23 2.49" fill="none" stroke="#3bff8f" stroke-width="2.98" stroke-dasharray="3.28 4.01" opacity="0.85"/>
+    <g transform="scale(1 0.25)"><circle r="18.23" fill="#0c1114"/>
+    <circle r="16.23" fill="none" stroke="#3bff8f" stroke-width="4.01" stroke-dasharray="3.06 5.44"/>
+    <circle r="18.23" fill="none" stroke="#3bff8f" stroke-width="1" opacity="0.7"/>
+    <circle r="13.49" fill="#0c1114" stroke="#3bff8f" stroke-width="0.8" stroke-dasharray="1.82 1.46"/>
+    </g>
+  </g>
+<g opacity="0.46">
+       <path d="M832.25 73.3 L865.36 73.3 L851.72 4.27 L845.88 4.27 Z" fill="url(#streak4)" opacity="0.45"/>
+       <rect x="828.35" y="22.76" width="1.5" height="31.07" fill="url(#streak4)"/>
+       <rect x="867.89" y="40.91" width="1.5" height="20.71" fill="url(#streak4)"/></g><g transform="translate(848.8 73.3) rotate(-18.51)" opacity="0.6620696086458226" filter="url(#glowsm)">
+    <path d="M-19.48 0 v4.93 A19.48 8.98 0 0 0 19.48 4.93 v-4.93 A19.48 8.98 0 0 1 -19.48 0 Z" fill="#0a0f12" stroke="#b26bff" stroke-width="1"/>
+    <path d="M-19.48 2.46 A19.48 8.98 0 0 0 19.48 2.46" fill="none" stroke="#b26bff" stroke-width="2.96" stroke-dasharray="3.51 4.29" opacity="0.85"/>
+    <g transform="scale(1 0.46)"><circle r="19.48" fill="#0c1114"/>
+    <circle r="17.34" fill="none" stroke="#b26bff" stroke-width="4.29" stroke-dasharray="3.27 5.81"/>
+    <circle r="19.48" fill="none" stroke="#b26bff" stroke-width="1" opacity="0.7"/>
+    <circle r="14.41" fill="#0c1114" stroke="#b26bff" stroke-width="0.8" stroke-dasharray="1.95 1.56"/>
+    <text y="4.67" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="11.3" fill="#b26bff" text-anchor="middle">500</text></g>
+  </g>
+<g opacity="0.47">
+       <path d="M363.69 43.24 L397.03 43.24 L383.3 -11.5 L377.42 -11.5 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="359.77" y="-1" width="1.5" height="24.63" fill="url(#streak6)"/>
+       <rect x="399.58" y="15.05" width="1.5" height="16.42" fill="url(#streak6)"/></g><g transform="translate(380.36 43.24) rotate(21.77)" opacity="0.6647557901250494" filter="url(#glowsm)">
+    <path d="M-19.61 0 v4.84 A19.61 9.98 0 0 0 19.61 4.84 v-4.84 A19.61 9.98 0 0 1 -19.61 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1"/>
+    <path d="M-19.61 2.42 A19.61 9.98 0 0 0 19.61 2.42" fill="none" stroke="#ffffff" stroke-width="2.9" stroke-dasharray="3.53 4.31" opacity="0.85"/>
+    <g transform="scale(1 0.51)"><circle r="19.61" fill="#0c1114"/>
+    <circle r="17.45" fill="none" stroke="#ffffff" stroke-width="4.31" stroke-dasharray="3.29 5.85"/>
+    <circle r="19.61" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="14.51" fill="#0c1114" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="1.96 1.57"/>
+    <text y="4.71" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="11.37" fill="#ffffff" text-anchor="middle">10K</text></g>
+  </g>
+<g opacity="0.48">
+       <path d="M1083.3 25.54 L1118.69 25.54 L1104.12 -21.15 L1097.87 -21.15 Z" fill="url(#streak2)" opacity="0.45"/>
+       <rect x="1079.13" y="-16.29" width="1.5" height="21.01" fill="url(#streak2)"/>
+       <rect x="1121.4" y="-0.96" width="1.5" height="14.01" fill="url(#streak2)"/></g><g transform="translate(1100.99 25.54) rotate(3.1)" opacity="0.6894998167764761" filter="url(#glowsm)">
+    <path d="M-20.82 0 v5.64 A20.82 5.71 0 0 0 20.82 5.64 v-5.64 A20.82 5.71 0 0 1 -20.82 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1"/>
+    <path d="M-20.82 2.82 A20.82 5.71 0 0 0 20.82 2.82" fill="none" stroke="#3bff8f" stroke-width="3.38" stroke-dasharray="3.75 4.58" opacity="0.85"/>
+    <g transform="scale(1 0.27)"><circle r="20.82" fill="#0c1114"/>
+    <circle r="18.53" fill="none" stroke="#3bff8f" stroke-width="4.58" stroke-dasharray="3.49 6.21"/>
+    <circle r="20.82" fill="none" stroke="#3bff8f" stroke-width="1" opacity="0.7"/>
+    <circle r="15.41" fill="#0c1114" stroke="#3bff8f" stroke-width="0.8" stroke-dasharray="2.08 1.67"/>
+    </g>
+  </g>
+<g opacity="0.49">
+       <path d="M683.49 524.5 L720.29 524.5 L705.14 484.92 L698.65 484.92 Z" fill="url(#streak5)" opacity="0.45"/>
+       <rect x="679.16" y="485.05" width="1.52" height="17.81" fill="url(#streak5)"/>
+       <rect x="723.1" y="499.64" width="1.52" height="11.87" fill="url(#streak5)"/></g><g transform="translate(701.89 524.5) rotate(31.4)" opacity="0.706388743783017" filter="url(#glowsm)">
+    <path d="M-21.65 0 v4.89 A21.65 13.71 0 0 0 21.65 4.89 v-4.89 A21.65 13.71 0 0 1 -21.65 0 Z" fill="#0a0f12" stroke="#ff8a3d" stroke-width="1"/>
+    <path d="M-21.65 2.44 A21.65 13.71 0 0 0 21.65 2.44" fill="none" stroke="#ff8a3d" stroke-width="2.93" stroke-dasharray="3.9 4.76" opacity="0.85"/>
+    <g transform="scale(1 0.63)"><circle r="21.65" fill="#0c1114"/>
+    <circle r="19.26" fill="none" stroke="#ff8a3d" stroke-width="4.76" stroke-dasharray="3.63 6.46"/>
+    <circle r="21.65" fill="none" stroke="#ff8a3d" stroke-width="1" opacity="0.7"/>
+    <circle r="16.02" fill="#0c1114" stroke="#ff8a3d" stroke-width="0.8" stroke-dasharray="2.16 1.73"/>
+    <text y="5.19" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="15.58" fill="#ff8a3d" text-anchor="middle">1K</text></g>
+  </g>
+<g opacity="0.53">
+       <path d="M947.04 65.41 L988.26 65.41 L971.29 4.98 L964.01 4.98 Z" fill="url(#streak1)" opacity="0.45"/>
+       <rect x="942.19" y="13.96" width="1.7" height="27.19" fill="url(#streak1)"/>
+       <rect x="991.41" y="32.73" width="1.7" height="18.13" fill="url(#streak1)"/></g><g transform="translate(967.65 65.41) rotate(33.44)" opacity="0.7596399700318974" filter="url(#glowsm)">
+    <path d="M-24.25 0 v4.66 A24.25 18.74 0 0 0 24.25 4.66 v-4.66 A24.25 18.74 0 0 1 -24.25 0 Z" fill="#0a0f12" stroke="#ff1f6b" stroke-width="1"/>
+    <path d="M-24.25 2.33 A24.25 18.74 0 0 0 24.25 2.33" fill="none" stroke="#ff1f6b" stroke-width="2.8" stroke-dasharray="4.36 5.33" opacity="0.85"/>
+    <g transform="scale(1 0.77)"><circle r="24.25" fill="#0c1114"/>
+    <circle r="21.58" fill="none" stroke="#ff1f6b" stroke-width="5.33" stroke-dasharray="4.07 7.23"/>
+    <circle r="24.25" fill="none" stroke="#ff1f6b" stroke-width="1" opacity="0.7"/>
+    <circle r="17.94" fill="#0c1114" stroke="#ff1f6b" stroke-width="0.85" stroke-dasharray="2.42 1.94"/>
+    <text y="5.82" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="17.46" fill="#ff1f6b" text-anchor="middle">5</text></g>
+  </g>
+<g opacity="0.53">
+       <path d="M441.44 20.6 L482.94 20.6 L465.85 -33.04 L458.53 -33.04 Z" fill="url(#streak5)" opacity="0.45"/>
+       <rect x="436.55" y="-27.95" width="1.71" height="24.14" fill="url(#streak5)"/>
+       <rect x="486.12" y="-10.14" width="1.71" height="16.09" fill="url(#streak5)"/></g><g transform="translate(462.19 20.6) rotate(30.99)" opacity="0.7630301441949034" filter="url(#glowsm)">
+    <path d="M-24.41 0 v4.54 A24.41 19.37 0 0 0 24.41 4.54 v-4.54 A24.41 19.37 0 0 1 -24.41 0 Z" fill="#0a0f12" stroke="#ff8a3d" stroke-width="1"/>
+    <path d="M-24.41 2.27 A24.41 19.37 0 0 0 24.41 2.27" fill="none" stroke="#ff8a3d" stroke-width="2.73" stroke-dasharray="4.39 5.37" opacity="0.85"/>
+    <g transform="scale(1 0.79)"><circle r="24.41" fill="#0c1114"/>
+    <circle r="21.73" fill="none" stroke="#ff8a3d" stroke-width="5.37" stroke-dasharray="4.1 7.28"/>
+    <circle r="24.41" fill="none" stroke="#ff8a3d" stroke-width="1" opacity="0.7"/>
+    <circle r="18.07" fill="#0c1114" stroke="#ff8a3d" stroke-width="0.85" stroke-dasharray="2.44 1.95"/>
+    <text y="5.86" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="17.58" fill="#ff8a3d" text-anchor="middle">1K</text></g>
+  </g>
+<g opacity="0.55">
+       <path d="M1058.05 83.2 L1100.87 83.2 L1083.24 -10.32 L1075.68 -10.32 Z" fill="url(#streak6)" opacity="0.45"/>
+       <rect x="1053.02" y="15.93" width="1.76" height="42.08" fill="url(#streak6)"/>
+       <rect x="1104.14" y="40.04" width="1.76" height="28.06" fill="url(#streak6)"/></g><g transform="translate(1079.46 83.2) rotate(11.93)" opacity="0.7788009394324906" filter="url(#glowsm)">
+    <path d="M-25.19 0 v5.94 A25.19 14.54 0 0 0 25.19 5.94 v-5.94 A25.19 14.54 0 0 1 -25.19 0 Z" fill="#0a0f12" stroke="#ffffff" stroke-width="1.01"/>
+    <path d="M-25.19 2.97 A25.19 14.54 0 0 0 25.19 2.97" fill="none" stroke="#ffffff" stroke-width="3.57" stroke-dasharray="4.53 5.54" opacity="0.85"/>
+    <g transform="scale(1 0.58)"><circle r="25.19" fill="#0c1114"/>
+    <circle r="22.42" fill="none" stroke="#ffffff" stroke-width="5.54" stroke-dasharray="4.23 7.51"/>
+    <circle r="25.19" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+    <circle r="18.64" fill="#0c1114" stroke="#ffffff" stroke-width="0.88" stroke-dasharray="2.52 2.01"/>
+    <text y="6.04" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="14.61" fill="#ffffff" text-anchor="middle">10K</text></g>
+  </g>
+<g opacity="0.56">
+       <path d="M879.12 136.62 L924.13 136.62 L905.6 76.09 L897.66 76.09 Z" fill="url(#streak4)" opacity="0.45"/>
+       <rect x="873.83" y="82.91" width="1.85" height="27.24" fill="url(#streak4)"/>
+       <rect x="927.57" y="102.58" width="1.85" height="18.16" fill="url(#streak4)"/></g><g transform="translate(901.63 136.62) rotate(-1.44)" opacity="0.8051587176817045" filter="url(#glowsm)">
+    <path d="M-26.47 0 v7.3 A26.47 4.9 0 0 0 26.47 7.3 v-7.3 A26.47 4.9 0 0 1 -26.47 0 Z" fill="#0a0f12" stroke="#b26bff" stroke-width="1.06"/>
+    <path d="M-26.47 3.65 A26.47 4.9 0 0 0 26.47 3.65" fill="none" stroke="#b26bff" stroke-width="4.38" stroke-dasharray="4.77 5.82" opacity="0.85"/>
+    <g transform="scale(1 0.18)"><circle r="26.47" fill="#0c1114"/>
+    <circle r="23.56" fill="none" stroke="#b26bff" stroke-width="5.82" stroke-dasharray="4.44 7.9"/>
+    <circle r="26.47" fill="none" stroke="#b26bff" stroke-width="1" opacity="0.7"/>
+    <circle r="19.59" fill="#0c1114" stroke="#b26bff" stroke-width="0.93" stroke-dasharray="2.65 2.12"/>
+    </g>
+  </g>
+<g opacity="0.58">
+       <path d="M991.47 28.39 L1037.86 28.39 L1018.76 -42.96 L1010.57 -42.96 Z" fill="url(#streak2)" opacity="0.45"/>
+       <rect x="986.01" y="-31.01" width="1.91" height="32.11" fill="url(#streak2)"/>
+       <rect x="1041.41" y="-9.39" width="1.91" height="21.4" fill="url(#streak2)"/></g><g transform="translate(1014.67 28.39) rotate(-23.42)" opacity="0.8218521272754298" filter="url(#glowsm)">
+    <path d="M-27.29 0 v7.28 A27.29 8.94 0 0 0 27.29 7.28 v-7.28 A27.29 8.94 0 0 1 -27.29 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1.09"/>
+    <path d="M-27.29 3.64 A27.29 8.94 0 0 0 27.29 3.64" fill="none" stroke="#3bff8f" stroke-width="4.37" stroke-dasharray="4.91 6" opacity="0.85"/>
+    <g transform="scale(1 0.33)"><circle r="27.29" fill="#0c1114"/>
+    <circle r="24.29" fill="none" stroke="#3bff8f" stroke-width="6" stroke-dasharray="4.58 8.14"/>
+    <circle r="27.29" fill="none" stroke="#3bff8f" stroke-width="1" opacity="0.7"/>
+    <circle r="20.2" fill="#0c1114" stroke="#3bff8f" stroke-width="0.96" stroke-dasharray="2.73 2.18"/>
+    <text y="6.55" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="19.65" fill="#3bff8f" text-anchor="middle">25</text></g>
+  </g>
+<g opacity="0.62">
+       <path d="M726.71 27.78 L778.45 27.78 L757.14 -87.53 L748.01 -87.53 Z" fill="url(#streak5)" opacity="0.45"/>
+       <rect x="720.62" y="-54.55" width="2.13" height="51.89" fill="url(#streak5)"/>
+       <rect x="782.41" y="-25.08" width="2.13" height="34.59" fill="url(#streak5)"/></g><g transform="translate(752.58 27.78) rotate(7.59)" opacity="0.886164762050885" filter="url(#glowsm)">
+    <path d="M-30.43 0 v6.8 A30.43 19.61 0 0 0 30.43 6.8 v-6.8 A30.43 19.61 0 0 1 -30.43 0 Z" fill="#0a0f12" stroke="#ff8a3d" stroke-width="1.22"/>
+    <path d="M-30.43 3.4 A30.43 19.61 0 0 0 30.43 3.4" fill="none" stroke="#ff8a3d" stroke-width="4.08" stroke-dasharray="5.48 6.7" opacity="0.85"/>
+    <g transform="scale(1 0.64)"><circle r="30.43" fill="#0c1114"/>
+    <circle r="27.09" fill="none" stroke="#ff8a3d" stroke-width="6.7" stroke-dasharray="5.11 9.08"/>
+    <circle r="30.43" fill="none" stroke="#ff8a3d" stroke-width="1.07" opacity="0.7"/>
+    <circle r="22.52" fill="#0c1114" stroke="#ff8a3d" stroke-width="1.07" stroke-dasharray="3.04 2.43"/>
+    <text y="7.3" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.91" fill="#ff8a3d" text-anchor="middle">1K</text></g>
+  </g>
+<g opacity="0.64">
+       <path d="M47.66 38.06 L101.96 38.06 L79.6 -53.51 L70.02 -53.51 Z" fill="url(#streak3)" opacity="0.45"/>
+       <rect x="41.27" y="-35.09" width="2.24" height="41.2" fill="url(#streak3)"/>
+       <rect x="106.11" y="-8.58" width="2.24" height="27.47" fill="url(#streak3)"/></g><g transform="translate(74.81 38.06) rotate(33.69)" opacity="0.9170237083892447" filter="url(#glowsm)">
+    <path d="M-31.94 0 v4.84 A31.94 28.28 0 0 0 31.94 4.84 v-4.84 A31.94 28.28 0 0 1 -31.94 0 Z" fill="#0a0f12" stroke="#f6ff3b" stroke-width="1.28"/>
+    <path d="M-31.94 2.42 A31.94 28.28 0 0 0 31.94 2.42" fill="none" stroke="#f6ff3b" stroke-width="2.91" stroke-dasharray="5.75 7.03" opacity="0.85"/>
+    <g transform="scale(1 0.89)"><circle r="31.94" fill="#0c1114"/>
+    <circle r="28.43" fill="none" stroke="#f6ff3b" stroke-width="7.03" stroke-dasharray="5.36 9.53"/>
+    <circle r="31.94" fill="none" stroke="#f6ff3b" stroke-width="1.12" opacity="0.7"/>
+    <circle r="23.64" fill="#0c1114" stroke="#f6ff3b" stroke-width="1.12" stroke-dasharray="3.19 2.56"/>
+    <text y="7.67" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="18.53" fill="#f6ff3b" text-anchor="middle">100</text></g>
+  </g>
+  <g transform="translate(690 150) rotate(-4 220 233.75) scale(2.75)" filter="url(#shadow)"><g>
+    <path d="M36 166 C30 140 40 118 60 112 L100 112 C120 118 130 140 124 166 C106 171 54 171 36 166 Z" fill="url(#fur)" stroke="#2b2233" stroke-width="2.2" stroke-linejoin="round"/>
+    <g clip-path="url(#bodyclip)">
+      <path d="M30 150 C40 138 56 144 56 158 C56 170 40 174 30 168 Z" fill="url(#orange)"/>
+      <path d="M112 136 C120 130 132 136 130 150 C126 156 116 152 112 136 Z" fill="url(#black)"/>
+    </g>
+    <path d="M66 130 C69 136 72 133 74 139 C76 134 79 136 80 141 C81 136 84 134 86 139 C88 133 91 136 94 130" stroke="#2b2233" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.55"/>
+    <ellipse cx="58" cy="148" rx="17" ry="12" fill="url(#gold)" stroke="#8a6400" stroke-width="1.6"/>
+    <ellipse cx="58" cy="148" rx="12.5" ry="8.4" fill="none" stroke="#a87a00" stroke-width="1"/>
+    <text x="58" y="152.5" text-anchor="middle" font-family="Audiowide, 'Arial Black', 'Segoe UI', sans-serif" font-size="12" fill="#6e4f00">21</text>
+    <path d="M52 140.5 C54 139.5 57 139.5 59 140.5" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M38 158 C38 150 48 147 55 151 C60 155 58 163 50 165 C43 166 38 162 38 158 Z" fill="url(#fur)" stroke="#2b2233" stroke-width="1.8"/>
+    <path d="M45 151.5 C45.5 154 45.5 156 45 158 M51 151 C51.5 153.5 51.5 155.5 51 157.5" stroke="#2b2233" stroke-width="1" opacity="0.5" fill="none"/>
+    <path d="M50 114 C66 122 94 122 110 114 L110 120 C94 129 66 129 50 120 Z" fill="url(#collar)" stroke="#2b2233" stroke-width="1.6"/>
+    <circle cx="80" cy="130" r="7" fill="url(#gold)" stroke="#8a6400" stroke-width="1.4"/>
+    <path d="M75.5 131.5 H84.5 M80 131.5 V136" stroke="#7a5a00" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="77.5" cy="127" rx="2" ry="1.3" fill="#fff" opacity="0.85"/>
+    <path d="M28 78 C24 60 26 44 30 28 C31 20 36 18 42 24 C48 30 54 36 60 40 C72 36 88 36 100 40 C106 36 112 30 118 24 C124 18 129 20 130 28 C134 44 136 60 132 78 C138 84 136 92 130 94 C132 100 126 106 120 106 C108 116 92 120 80 120 C68 120 52 116 40 106 C34 106 28 100 30 94 C24 92 22 84 28 78 Z" fill="url(#fur)"/>
+    <g clip-path="url(#headclip)">
+      <path d="M18 18 C40 12 64 28 62 46 C58 60 42 62 30 72 C20 60 14 34 18 18 Z" fill="url(#orange)"/>
+      <path d="M96 36 C104 20 128 8 142 24 C144 46 140 64 128 68 C118 58 106 48 96 36 Z" fill="url(#black)"/>
+      <path d="M74 46 C77 42 84 42 86 47 C84 51 77 51 74 46 Z" fill="url(#orange)" opacity="0.9"/>
+      <ellipse cx="80" cy="104" rx="30" ry="14" fill="#ffffff" opacity="0.55"/>
+    </g>
+    <path d="M28 78 C24 60 26 44 30 28 C31 20 36 18 42 24 C48 30 54 36 60 40 C72 36 88 36 100 40 C106 36 112 30 118 24 C124 18 129 20 130 28 C134 44 136 60 132 78 C138 84 136 92 130 94 C132 100 126 106 120 106 C108 116 92 120 80 120 C68 120 52 116 40 106 C34 106 28 100 30 94 C24 92 22 84 28 78 Z" fill="none" stroke="#2b2233" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M36 32 C38 27 42 27 46 31 C50 35 53 38 55 42 C47 44 40 50 36 57 C34 48 34 39 36 32 Z" fill="url(#pink)" opacity="0.95"/>
+    <path d="M124 32 C122 27 118 27 114 31 C110 35 107 38 105 42 C113 44 120 50 124 57 C126 48 126 39 124 32 Z" fill="url(#pink)" opacity="0.9"/>
+    <path d="M39 40 C41 44 42 47 42 51 M121 40 C119 44 118 47 118 51" stroke="#fff" stroke-width="1.2" opacity="0.7" fill="none" stroke-linecap="round"/>
+    <path d="M73 39 C74 34 76 34 77 39 M79 38 C80 32 82 32 83 38" stroke="#2b2233" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M27 86 L21 87 M28 92 L23 95 M133 86 L139 87 M132 92 L137 95" stroke="#2b2233" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="44" cy="94" rx="10" ry="6" fill="url(#blush)"/><ellipse cx="116" cy="94" rx="10" ry="6" fill="url(#blush)"/>
+    
+    <circle cx="60" cy="73" r="12.5" fill="url(#iris)" stroke="#2b2233" stroke-width="1.8" filter="url(#glowsm)"/>
+    <circle cx="55.5" cy="67.5" r="2.4" fill="#1a1410"/>
+    <circle cx="64" cy="77" r="1.7" fill="#fff"/>
+    <path d="M46 56 C52 50 62 51 69 55" stroke="#2b2233" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M86 62 C92 57 112 57 118 63 C121 71 121 80 116 86 C108 91 94 91 88 86 C84 80 83 68 86 62 Z" fill="url(#metal)" stroke="#2b2233" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M89 66 L93 63.5 M113 63 L117 67 M88 82 L91 85" stroke="#1a2029" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="90.5" cy="74" r="1" fill="#a9b4c3"/><circle cx="114" cy="78" r="1" fill="#a9b4c3"/>
+    <path d="M118 68 C124 64 126 56 124 50" stroke="#3a4452" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="102" cy="74" r="9.5" fill="#061a1f" stroke="#00f0ff" stroke-width="2" filter="url(#glowsm)"/>
+    <circle cx="106.5" cy="79" r="3.2" fill="#00f0ff" filter="url(#glowsm)"/>
+    <circle cx="106.5" cy="79" r="1.1" fill="#e9feff"/>
+    <path d="M95 68 L99 71 M97 66 L98 69" stroke="#00f0ff" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="115.5" cy="84.5" r="1.6" fill="#ff1f6b" filter="url(#glowsm)"/>
+    <path d="M76 88 C76 85 84 85 84 88 C84 90 81 92 80 93 C79 92 76 90 76 88 Z" fill="#e8789c" stroke="#2b2233" stroke-width="1.3" stroke-linejoin="round"/>
+    <ellipse cx="78.5" cy="87.3" rx="1.6" ry="0.9" fill="#fff" opacity="0.8"/>
+    
+    <path d="M80 93 V96 M80 96 C78 100.5 72 100.5 69 97 M80 96 C82 99.5 86.5 99.5 90 96.5" stroke="#2b2233" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M81.5 98.6 C84 98 88.5 98 89.6 103 C90.8 109.5 84.5 112 82.2 107.5 C81.2 105 81 101.5 81.5 98.6 Z" fill="#ff86b0" stroke="#2b2233" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M85.6 100.5 C86.2 103 86 105 85.4 107" stroke="#d65a86" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <g stroke="#8f849c" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M56 92 C44 88 34 88 22 90"/><path d="M56 96 C44 96 35 98 24 103"/><path d="M104 92 C116 88 126 88 138 90"/><path d="M104 96 C116 96 125 98 136 103"/></g>
+    <path d="M104 134 C112 120 117 102 120 90 C121 81 130 76 137 80 C145 84 146 95 140 101 C134 106 130 114 125 131 C121 141 113 147 106 145 Z" fill="url(#fur)" stroke="#2b2233" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="133" cy="92" rx="4.6" ry="3.8" fill="url(#pink)"/>
+    <circle cx="127.6" cy="85.4" r="1.9" fill="url(#pink)"/><circle cx="132.6" cy="83" r="1.9" fill="url(#pink)"/><circle cx="137.8" cy="85.6" r="1.9" fill="url(#pink)"/><path d="M148 74 C152 78 152 84 149 88 M153 68 C159 74 159 86 154 92" stroke="#00f0ff" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#glowsm)"/>
+    
+    
+    <polygon points="36,8 37.59,11.82 41.71,12.15 38.57,14.83 39.53,18.85 36,16.7 32.47,18.85 33.43,14.83 30.29,12.15 34.41,11.82" fill="#f6ff3b" transform="rotate(10 36 14)" filter="url(#glowsm)"/><polygon points="126,3 127.32,6.18 130.76,6.45 128.14,8.7 128.94,12.05 126,10.25 123.06,12.05 123.86,8.7 121.24,6.45 124.68,6.18" fill="#00f0ff" transform="rotate(-12 126 8)" filter="url(#glowsm)"/><polygon points="84,-2.5 85.19,0.36 88.28,0.61 85.93,2.63 86.65,5.64 84,4.03 81.35,5.64 82.07,2.63 79.72,0.61 82.81,0.36" fill="#ff1f6b" transform="rotate(20 84 2)" filter="url(#glowsm)"/><polygon points="146,26.4 146.95,28.69 149.42,28.89 147.54,30.5 148.12,32.91 146,31.62 143.88,32.91 144.46,30.5 142.58,28.89 145.05,28.69" fill="#f6ff3b" transform="rotate(0 146 30)" filter="url(#glowsm)"/>
+    <path d="M100 26 l6 -8 M108 32 l9 -4 M96 22 l1 -10" stroke="#f6ff3b" stroke-width="2" stroke-linecap="round" filter="url(#glowsm)"/>
+  </g></g>
+  <path d="M904 214 C918 150 948 120 990 96" stroke="#f6ff3b" stroke-width="2.5" fill="none" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.6"/>
+  <g transform="translate(918 214) rotate(24)" opacity="1" filter="url(#glowsm)">
+    <path d="M-34 0 v8.77 A34 14.28 0 0 0 34 8.77 v-8.77 A34 14.28 0 0 1 -34 0 Z" fill="#0a0f12" stroke="#f6ff3b" stroke-width="1.36"/>
+    <path d="M-34 4.38 A34 14.28 0 0 0 34 4.38" fill="none" stroke="#f6ff3b" stroke-width="5.26" stroke-dasharray="6.12 7.48" opacity="0.85"/>
+    <g transform="scale(1 0.42)"><circle r="34" fill="#0c1114"/>
+    <circle r="30.26" fill="none" stroke="#f6ff3b" stroke-width="7.48" stroke-dasharray="5.7 10.14"/>
+    <circle r="34" fill="none" stroke="#f6ff3b" stroke-width="1.19" opacity="0.7"/>
+    <circle r="25.16" fill="#0c1114" stroke="#f6ff3b" stroke-width="1.19" stroke-dasharray="3.4 2.72"/>
+    <text y="8.16" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="19.72" fill="#f6ff3b" text-anchor="middle">100</text></g>
+  </g>
+  <g opacity="0.7">
+       <path d="M707.9 160 L752.1 160 L733.9 90 L726.1 90 Z" fill="url(#streak1)" opacity="0.45"/>
+       <rect x="702.7" y="102.5" width="1.82" height="31.5" fill="url(#streak1)"/>
+       <rect x="755.48" y="123.4" width="1.82" height="21" fill="url(#streak1)"/></g><g transform="translate(730 160) rotate(-20)" opacity="1" filter="url(#glowsm)">
+    <path d="M-26 0 v5.5 A26 18.2 0 0 0 26 5.5 v-5.5 A26 18.2 0 0 1 -26 0 Z" fill="#0a0f12" stroke="#ff1f6b" stroke-width="1.04"/>
+    <path d="M-26 2.75 A26 18.2 0 0 0 26 2.75" fill="none" stroke="#ff1f6b" stroke-width="3.3" stroke-dasharray="4.68 5.72" opacity="0.85"/>
+    <g transform="scale(1 0.7)"><circle r="26" fill="#0c1114"/>
+    <circle r="23.14" fill="none" stroke="#ff1f6b" stroke-width="5.72" stroke-dasharray="4.36 7.75"/>
+    <circle r="26" fill="none" stroke="#ff1f6b" stroke-width="1" opacity="0.7"/>
+    <circle r="19.24" fill="#0c1114" stroke="#ff1f6b" stroke-width="0.91" stroke-dasharray="2.6 2.08"/>
+    <text y="6.24" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="18.72" fill="#ff1f6b" text-anchor="middle">5</text></g>
+  </g>
+  <g transform="translate(730 596) rotate(0)" opacity="1">
+    <path d="M-34 0 v8.84 A34 13.6 0 0 0 34 8.84 v-8.84 A34 13.6 0 0 1 -34 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1.36"/>
+    <path d="M-34 4.42 A34 13.6 0 0 0 34 4.42" fill="none" stroke="#3bff8f" stroke-width="5.3" stroke-dasharray="6.12 7.48" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="34" fill="#0c1114"/>
+    <circle r="30.26" fill="none" stroke="#3bff8f" stroke-width="7.48" stroke-dasharray="5.7 10.14"/>
+    <circle r="34" fill="none" stroke="#3bff8f" stroke-width="1.19" opacity="0.7"/>
+    <circle r="25.16" fill="#0c1114" stroke="#3bff8f" stroke-width="1.19" stroke-dasharray="3.4 2.72"/>
+    <text y="8.16" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="24.48" fill="#3bff8f" text-anchor="middle">25</text></g>
+  </g><g transform="translate(730 585.8) rotate(0)" opacity="1">
+    <path d="M-34 0 v8.84 A34 13.6 0 0 0 34 8.84 v-8.84 A34 13.6 0 0 1 -34 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1.36"/>
+    <path d="M-34 4.42 A34 13.6 0 0 0 34 4.42" fill="none" stroke="#3bff8f" stroke-width="5.3" stroke-dasharray="6.12 7.48" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="34" fill="#0c1114"/>
+    <circle r="30.26" fill="none" stroke="#3bff8f" stroke-width="7.48" stroke-dasharray="5.7 10.14"/>
+    <circle r="34" fill="none" stroke="#3bff8f" stroke-width="1.19" opacity="0.7"/>
+    <circle r="25.16" fill="#0c1114" stroke="#3bff8f" stroke-width="1.19" stroke-dasharray="3.4 2.72"/>
+    <text y="8.16" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="24.48" fill="#3bff8f" text-anchor="middle">25</text></g>
+  </g><g transform="translate(730 575.6) rotate(0)" opacity="1">
+    <path d="M-34 0 v8.84 A34 13.6 0 0 0 34 8.84 v-8.84 A34 13.6 0 0 1 -34 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1.36"/>
+    <path d="M-34 4.42 A34 13.6 0 0 0 34 4.42" fill="none" stroke="#3bff8f" stroke-width="5.3" stroke-dasharray="6.12 7.48" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="34" fill="#0c1114"/>
+    <circle r="30.26" fill="none" stroke="#3bff8f" stroke-width="7.48" stroke-dasharray="5.7 10.14"/>
+    <circle r="34" fill="none" stroke="#3bff8f" stroke-width="1.19" opacity="0.7"/>
+    <circle r="25.16" fill="#0c1114" stroke="#3bff8f" stroke-width="1.19" stroke-dasharray="3.4 2.72"/>
+    <text y="8.16" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="24.48" fill="#3bff8f" text-anchor="middle">25</text></g>
+  </g><g transform="translate(730 565.4) rotate(0)" opacity="1" filter="url(#glowsm)">
+    <path d="M-34 0 v8.84 A34 13.6 0 0 0 34 8.84 v-8.84 A34 13.6 0 0 1 -34 0 Z" fill="#0a0f12" stroke="#3bff8f" stroke-width="1.36"/>
+    <path d="M-34 4.42 A34 13.6 0 0 0 34 4.42" fill="none" stroke="#3bff8f" stroke-width="5.3" stroke-dasharray="6.12 7.48" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="34" fill="#0c1114"/>
+    <circle r="30.26" fill="none" stroke="#3bff8f" stroke-width="7.48" stroke-dasharray="5.7 10.14"/>
+    <circle r="34" fill="none" stroke="#3bff8f" stroke-width="1.19" opacity="0.7"/>
+    <circle r="25.16" fill="#0c1114" stroke="#3bff8f" stroke-width="1.19" stroke-dasharray="3.4 2.72"/>
+    <text y="8.16" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="24.48" fill="#3bff8f" text-anchor="middle">25</text></g>
+  </g>
+  <g transform="translate(1080 596) rotate(0)" opacity="1">
+    <path d="M-30 0 v7.8 A30 12 0 0 0 30 7.8 v-7.8 A30 12 0 0 1 -30 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1.2"/>
+    <path d="M-30 3.9 A30 12 0 0 0 30 3.9" fill="none" stroke="#00f0ff" stroke-width="4.68" stroke-dasharray="5.4 6.6" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="30" fill="#0c1114"/>
+    <circle r="26.7" fill="none" stroke="#00f0ff" stroke-width="6.6" stroke-dasharray="5.03 8.95"/>
+    <circle r="30" fill="none" stroke="#00f0ff" stroke-width="1.05" opacity="0.7"/>
+    <circle r="22.2" fill="#0c1114" stroke="#00f0ff" stroke-width="1.05" stroke-dasharray="3 2.4"/>
+    <text y="7.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.6" fill="#00f0ff" text-anchor="middle">1</text></g>
+  </g><g transform="translate(1080 587) rotate(0)" opacity="1">
+    <path d="M-30 0 v7.8 A30 12 0 0 0 30 7.8 v-7.8 A30 12 0 0 1 -30 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1.2"/>
+    <path d="M-30 3.9 A30 12 0 0 0 30 3.9" fill="none" stroke="#00f0ff" stroke-width="4.68" stroke-dasharray="5.4 6.6" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="30" fill="#0c1114"/>
+    <circle r="26.7" fill="none" stroke="#00f0ff" stroke-width="6.6" stroke-dasharray="5.03 8.95"/>
+    <circle r="30" fill="none" stroke="#00f0ff" stroke-width="1.05" opacity="0.7"/>
+    <circle r="22.2" fill="#0c1114" stroke="#00f0ff" stroke-width="1.05" stroke-dasharray="3 2.4"/>
+    <text y="7.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.6" fill="#00f0ff" text-anchor="middle">1</text></g>
+  </g><g transform="translate(1080 578) rotate(0)" opacity="1">
+    <path d="M-30 0 v7.8 A30 12 0 0 0 30 7.8 v-7.8 A30 12 0 0 1 -30 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1.2"/>
+    <path d="M-30 3.9 A30 12 0 0 0 30 3.9" fill="none" stroke="#00f0ff" stroke-width="4.68" stroke-dasharray="5.4 6.6" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="30" fill="#0c1114"/>
+    <circle r="26.7" fill="none" stroke="#00f0ff" stroke-width="6.6" stroke-dasharray="5.03 8.95"/>
+    <circle r="30" fill="none" stroke="#00f0ff" stroke-width="1.05" opacity="0.7"/>
+    <circle r="22.2" fill="#0c1114" stroke="#00f0ff" stroke-width="1.05" stroke-dasharray="3 2.4"/>
+    <text y="7.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.6" fill="#00f0ff" text-anchor="middle">1</text></g>
+  </g><g transform="translate(1080 569) rotate(0)" opacity="1">
+    <path d="M-30 0 v7.8 A30 12 0 0 0 30 7.8 v-7.8 A30 12 0 0 1 -30 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1.2"/>
+    <path d="M-30 3.9 A30 12 0 0 0 30 3.9" fill="none" stroke="#00f0ff" stroke-width="4.68" stroke-dasharray="5.4 6.6" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="30" fill="#0c1114"/>
+    <circle r="26.7" fill="none" stroke="#00f0ff" stroke-width="6.6" stroke-dasharray="5.03 8.95"/>
+    <circle r="30" fill="none" stroke="#00f0ff" stroke-width="1.05" opacity="0.7"/>
+    <circle r="22.2" fill="#0c1114" stroke="#00f0ff" stroke-width="1.05" stroke-dasharray="3 2.4"/>
+    <text y="7.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.6" fill="#00f0ff" text-anchor="middle">1</text></g>
+  </g><g transform="translate(1080 560) rotate(0)" opacity="1">
+    <path d="M-30 0 v7.8 A30 12 0 0 0 30 7.8 v-7.8 A30 12 0 0 1 -30 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1.2"/>
+    <path d="M-30 3.9 A30 12 0 0 0 30 3.9" fill="none" stroke="#00f0ff" stroke-width="4.68" stroke-dasharray="5.4 6.6" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="30" fill="#0c1114"/>
+    <circle r="26.7" fill="none" stroke="#00f0ff" stroke-width="6.6" stroke-dasharray="5.03 8.95"/>
+    <circle r="30" fill="none" stroke="#00f0ff" stroke-width="1.05" opacity="0.7"/>
+    <circle r="22.2" fill="#0c1114" stroke="#00f0ff" stroke-width="1.05" stroke-dasharray="3 2.4"/>
+    <text y="7.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.6" fill="#00f0ff" text-anchor="middle">1</text></g>
+  </g><g transform="translate(1080 551) rotate(0)" opacity="1" filter="url(#glowsm)">
+    <path d="M-30 0 v7.8 A30 12 0 0 0 30 7.8 v-7.8 A30 12 0 0 1 -30 0 Z" fill="#0a0f12" stroke="#00f0ff" stroke-width="1.2"/>
+    <path d="M-30 3.9 A30 12 0 0 0 30 3.9" fill="none" stroke="#00f0ff" stroke-width="4.68" stroke-dasharray="5.4 6.6" opacity="0.85"/>
+    <g transform="scale(1 0.4)"><circle r="30" fill="#0c1114"/>
+    <circle r="26.7" fill="none" stroke="#00f0ff" stroke-width="6.6" stroke-dasharray="5.03 8.95"/>
+    <circle r="30" fill="none" stroke="#00f0ff" stroke-width="1.05" opacity="0.7"/>
+    <circle r="22.2" fill="#0c1114" stroke="#00f0ff" stroke-width="1.05" stroke-dasharray="3 2.4"/>
+    <text y="7.2" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="21.6" fill="#00f0ff" text-anchor="middle">1</text></g>
+  </g>
+  <text x="70" y="110" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="22" fill="#00f0ff" text-anchor="start" opacity="0.75">&gt; lucky_byte.exe: ow</text>
+  <g><text x="70" y="236" font-family="Audiowide, 'Arial Black', 'Segoe UI', sans-serif" font-size="96" fill="#f6ff3b" text-anchor="start" textLength="263.14" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">Daily</text><text x="70" y="333.92" font-family="Audiowide, 'Arial Black', 'Segoe UI', sans-serif" font-size="96" fill="#00f0ff" text-anchor="start" textLength="508.32" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">Blackjack</text></g>
+  <g>
+    <path d="M74 377.6 h78 l11.2 11.2 v32.8 h-78 l-11.2 -11.2 Z" fill="#f6ff3b" filter="url(#glowsm)"/>
+    <text x="118.6" y="412" font-family="'Share Tech Mono', Consolas, 'Courier New', monospace" font-size="42" fill="#07090b" text-anchor="middle">100</text>
+    <text x="176.8" y="412" font-family="'Chakra Petch', 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="40" fill="#e6f1f0" letter-spacing="2.4">FREE CHIPS <tspan fill="#00f0ff">EVERY DAY</tspan></text>
+  </g>
+  <text x="74" y="470" font-family="'Chakra Petch', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="30" fill="#8a9a9e" text-anchor="start" letter-spacing="0.6">Bank your wins. Climb the leaderboard.</text>
+  
+  <rect width="1200" height="630" fill="url(#scan)"/>
+  <rect width="1200" height="630" fill="url(#vignette)"/>
+  <path d="M38 16 H1184 V592 L1162 614 H16 V38 Z" fill="none" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="2"/>
+</svg>
