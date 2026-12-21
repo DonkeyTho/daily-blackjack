@@ -554,6 +554,39 @@ a.btn {
   color: var(--muted);
 }
 
+/* Tablets and small laptops: shrink the header a little so it stays on one line whatever the
+   numbers are, instead of jumping between one and two rows as balances change. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .header {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-size: 1.1rem;
+  }
+  .nav a {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+  .stats {
+    gap: 0.6rem;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+  .stat-value {
+    font-size: 1.1rem;
+  }
+  .stat-reset {
+    padding-left: 0.4rem;
+  }
+  .who .username {
+    display: none;
+  }
+}
+
 /* Narrower than a wide monitor: the sound button is just its icon, so the header stays on one line. */
 @media (max-width: 1400px) {
   .mute .hide-sm {
@@ -806,6 +839,21 @@ a.btn {
 
 .hand-won .card {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 255, 143, 0.9), 0 0 14px rgba(59, 255, 143, 0.55);
+}
+
+.hand-won,
+.hand-lost {
+  transform-origin: center bottom;
+}
+
+/* Three or four hands sit near the table's curved edge: grow winners less so they stay inside it. */
+.hands:has(> .hand:nth-child(3)) .hand-won {
+  transform: scale(1.03);
+}
+
+.table > div > .error,
+.table > .error {
+  text-align: center;
 }
 
 .hand-lost {

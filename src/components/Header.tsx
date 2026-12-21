@@ -2,6 +2,7 @@ import type { GameSnapshot } from '../lib/api.ts';
 import { signInWithGitHub, supabase } from '../lib/supabase.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
 import { routeHref, type Route } from '../hooks/useRoute.ts';
+import { useServerStatus } from '../lib/server-status.ts';
 import { MuteButton } from './MuteButton.tsx';
 
 interface HeaderProps {
@@ -13,6 +14,7 @@ interface HeaderProps {
 export function Header({ route, signedIn, player }: HeaderProps) {
   const countdown = useResetCountdown();
   const clock = useResetCountdown('clock');
+  const serverDown = useServerStatus() === 'down';
 
   return (
     <header className="header">
@@ -53,7 +55,12 @@ export function Header({ route, signedIn, player }: HeaderProps) {
             Sign out
           </button>
         ) : (
-          <button className="btn btn-quiet" onClick={() => void signInWithGitHub()}>
+          <button
+            className="btn btn-quiet"
+            onClick={() => void signInWithGitHub()}
+            disabled={serverDown}
+            title={serverDown ? "Sign-in is off while the game server is down" : undefined}
+          >
             Sign in
           </button>
         )}

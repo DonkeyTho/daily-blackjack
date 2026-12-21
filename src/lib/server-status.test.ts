@@ -31,6 +31,16 @@ describe('server status', () => {
     expect(getServerStatus()).toBe('down');
   });
 
+  it("doesn't let a slow failed check override a request that just worked", async () => {
+    let fail!: () => void;
+    const slow = () => new Promise<Response>((_, reject) => (fail = () => reject(new TypeError('timeout'))));
+    const pending = checkServer(slow);
+    reportServerUp(); // a game request came back fine meanwhile
+    fail();
+    await pending;
+    expect(getServerStatus()).toBe('up');
+  });
+
   it('counts network failures and 5xx as server trouble, not player errors', () => {
     expect(isServerTrouble(0)).toBe(true);
     expect(isServerTrouble(503)).toBe(true);

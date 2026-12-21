@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ActionType, Outcome, PublicHand, PublicRoundView } from '@engine';
 import type { GameController } from '../hooks/useGame.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
@@ -21,6 +21,18 @@ const ACTION_LABEL: Record<ActionType, string> = {
   'decline-insurance': 'No insurance',
 };
 
+/** Whole credits with thousands separators, like the header: 2,585. */
+const fmt = (n: number) => n.toLocaleString();
+
+/** +20, −5 or ±0. */
+function signed(n: number): string {
+  return n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : '±0';
+}
+
+// After a round ends the chips appear where the action buttons were: ignore clicks this soon after,
+// so the second click of a double-click on Stand doesn't quietly add a chip to the next bet.
+const ARM_DELAY_MS = 450;
+
 const OUTCOME_LABEL: Record<Outcome, string> = {
   blackjack: 'Blackjack',
   win: 'Win',
@@ -40,6 +52,16 @@ export function Table({ game }: { game: GameController }) {
   const outOfChips = !inPlay && available < 1;
   const reaction = outOfChips ? { mood: 'sleepy' as const, line: 'out of chips. see you tomorrow!' } : dealerReaction(round);
   useTableSounds(roundId, round);
+
+  // On a phone the buttons can end up below the screen as the table grows: bring them into view
+  // whenever what the player can do changes.
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const controlsKey = `${roundId}:${round?.phase}:${round?.activeHand}:${round?.hands.length}`;
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      controlsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [controlsKey]);
 
   function act(move: ActionType) {
     unlockAudio();
@@ -76,11 +98,12 @@ export function Table({ game }: { game: GameController }) {
         </p>
       )}
 
+      <div ref={controlsRef}>
       {inPlay ? (
         <div className="actions">
           {/* Insurance the player can't afford stays visible, greyed out, so the choice isn't silently missing. */}
           {round.phase === 'insurance' && !round.legalActions.includes('insurance') && (
-            <button className="btn" disabled title="Not enough spare credits for insurance">
+            <button className="btn" disabled title={insuranceMessage(round).replace('Dealer shows an ace. ', '')}>
               Insurance
             </button>
           )}
@@ -95,8 +118,16 @@ export function Table({ game }: { game: GameController }) {
           ))}
         </div>
       ) : (
-        <BetPanel game={game} available={available} daily={player.daily} bet={bet} setBet={setBet} />
+        <BetPanel
+          game={game}
+          available={available}
+          daily={player.daily}
+          bet={bet}
+          setBet={setBet}
+          afterRound={round !== null}
+        />
       )}
+      </div>
     </section>
   );
 }
@@ -130,7 +161,7 @@ function RoundView({ round }: { round: PublicRoundView }) {
         {round.phase === 'insurance' && <p className="felt-message">{insuranceMessage(round)}</p>}
         {settled && (
           <p className={`felt-message result ${net > 0 ? 'up' : net < 0 ? 'down' : ''}`}>
-            {net > 0 ? `+${net}` : net < 0 ? `${net}` : '±0'}
+            {signed(net)}
             {round.insurance && (
               <span className="felt-note"> insurance {round.insurance.payout > 0 ? 'paid' : 'lost'}</span>
             )}
@@ -170,7 +201,8 @@ function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
         {hand.outcome && (
           <span className={`outcome outcome-${hand.outcome}`}>
             {OUTCOME_LABEL[hand.outcome]}
-            {hand.payout > 0 && <span className="bet"> +{hand.payout}</span>}
+            {/* What the hand made or lost, matching the result above: a surrender on 10 reads −5. */}
+            {hand.outcome !== 'push' && <span className="bet"> {signed(hand.payout - hand.bet)}</span>}
           </span>
         )}
       </div>
@@ -181,13 +213,13 @@ function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
 function insuranceMessage(round: PublicRoundView): string {
   if (round.evenMoneyOffer) return 'Dealer shows an ace. Take even money (1:1 now) on your blackjack?';
   if (round.legalActions.includes('insurance')) {
-    return `Dealer shows an ace. Insurance costs ${round.insuranceCost} (half your bet) and pays 2:1.`;
+    return `Dealer shows an ace. Insurance costs ${fmt(round.insuranceCost)} (half your bet) and pays 2:1.`;
   }
   if (round.insuranceCost < 1) return 'Dealer shows an ace. Insurance needs a bet of 2 or more.';
   const spare = round.wallet.daily + round.wallet.bank;
   return spare > 0
-    ? `Dealer shows an ace. Insurance costs ${round.insuranceCost}, but you only have ${spare} spare.`
-    : `Dealer shows an ace. Insurance costs ${round.insuranceCost}, but all your credits are on the table.`;
+    ? `Dealer shows an ace. Insurance costs ${fmt(round.insuranceCost)}, but you only have ${fmt(spare)} spare.`
+    : `Dealer shows an ace. Insurance costs ${fmt(round.insuranceCost)}, but all your credits are on the table.`;
 }
 
 /** Winning hands glow and grow a little; losing ones (and busts, straight away) shrink and grey out. */
@@ -201,8 +233,9 @@ function handResultClass(hand: PublicHand): string {
 function OutOfChips() {
   const clock = useResetCountdown('clock');
   return (
-    <div className="bet-panel out-of-chips" role="status">
-      <h2>Out of chips</h2>
+    <div className="bet-panel out-of-chips">
+      {/* Only the heading is announced: the ticking clock would be read out every second. */}
+      <h2 role="status">Out of chips</h2>
       <p className="out-of-chips-clock">
         <span className="stat-label">100 fresh credits in</span>
         <span className="num">{clock}</span>
@@ -223,14 +256,38 @@ interface BetPanelProps {
   daily: number;
   bet: number;
   setBet: (bet: number) => void;
+  /** True when this replaces the action buttons of a round that just ended. */
+  afterRound: boolean;
 }
 
-function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
+function BetPanel({ game, available, daily, bet, setBet, afterRound }: BetPanelProps) {
   const amount = Math.max(0, Math.min(bet, available));
+  const [armed, setArmed] = useState(!afterRound);
+  const dealRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (armed) return;
+    const timer = setTimeout(() => setArmed(true), ARM_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [armed]);
+
+  // The button a keyboard player pressed is gone: put focus on Deal instead of the page top.
+  useEffect(() => {
+    if (afterRound && (document.activeElement === document.body || document.activeElement === null)) {
+      dealRef.current?.focus({ preventScroll: true });
+    }
+  }, [afterRound]);
 
   if (available < 1) return <OutOfChips />;
 
   const fromBank = Math.max(0, amount - daily);
+  const canDeal = !game.busy && amount >= 1;
+
+  function deal() {
+    if (!armed || !canDeal) return;
+    unlockAudio();
+    void game.send({ action: 'deal', bet: amount });
+  }
 
   return (
     <div className="bet-panel">
@@ -243,6 +300,7 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
               value={chip.value}
               color={chip.color}
               onClick={() => {
+                if (!armed) return;
                 play('chip');
                 setBet(Math.min(available, amount + chip.value));
               }}
@@ -263,6 +321,9 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
             value={amount || ''}
             placeholder="0"
             onChange={(e) => setBet(Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') deal();
+            }}
           />
         </label>
         <button className="btn btn-quiet" onClick={() => setBet(0)} disabled={amount === 0}>
@@ -271,19 +332,16 @@ function BetPanel({ game, available, daily, bet, setBet }: BetPanelProps) {
         <button className="btn btn-quiet" onClick={() => setBet(available)}>
           All in
         </button>
-        <button
-          className="btn btn-primary btn-deal"
-          onClick={() => {
-            unlockAudio();
-            void game.send({ action: 'deal', bet: amount });
-          }}
-          disabled={game.busy || amount < 1}
-        >
+        <button ref={dealRef} className="btn btn-primary btn-deal" onClick={deal} disabled={!canDeal}>
           {game.busy ? 'Dealing…' : 'Deal'}
         </button>
       </div>
       <p className="hint num">
-        {amount === 0 ? 'min bet 1' : fromBank > 0 ? `${amount - fromBank} daily + ${fromBank} bank` : `${amount} from daily credits`}
+        {amount === 0
+          ? 'min bet 1'
+          : fromBank > 0
+            ? `${fmt(amount - fromBank)} daily + ${fmt(fromBank)} bank`
+            : `${fmt(amount)} from daily credits`}
       </p>
     </div>
   );
