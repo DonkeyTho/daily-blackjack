@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Daily Blackjack: link preview options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; padding: 32px; background: #07090b; color: #e6f1f0; font-family: 'Chakra Petch', system-ui, sans-serif; }
+  h1 { font: 400 26px Audiowide, sans-serif; color: #f6ff3b; margin: 0 0 6px; }
+  .intro { color: #8a9a9e; margin: 0 0 32px; max-width: 900px; line-height: 1.5; }
+  .opt { border: 1px solid rgba(0,240,255,.16); background: #0c1114; padding: 22px; margin-bottom: 36px; }
+  .opt h2 { margin: 0 0 4px; font: 400 22px Audiowide, sans-serif; color: #00f0ff; }
+  .opt h2 span { color: #f6ff3b; margin-right: 10px; }
+  .opt p { margin: 0 0 16px; color: #8a9a9e; }
+  .row { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .full { width: 1200px; max-width: 100%; aspect-ratio: 1200 / 630; outline: 1px dashed rgba(255,255,255,.12); position: relative; }
+  .full svg, .chat svg { display: block; width: 100%; height: auto; }
+  .safe { position: absolute; left: 4.1667%; top: 3.968%; width: 91.667%; height: 92.063%; outline: 1px dashed rgba(255,31,107,.5); pointer-events: none; display: none; }
+  body.show-safe .safe { display: block; }
+  .label { font: 12px 'Share Tech Mono', monospace; color: #8a9a9e; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .1em; }
+  /* a chat-app style embed, roughly like Discord / Slack */
+  .chat { width: 400px; background: #2b2d31; border-radius: 6px; border-left: 4px solid #00f0ff; padding: 10px 14px 14px; font-family: system-ui, sans-serif; }
+  .chat .site { font-size: 12px; color: #b5bac1; margin-bottom: 4px; }
+  .chat .ttl { font-size: 15px; font-weight: 600; color: #00a8fc; margin-bottom: 4px; }
+  .chat .desc { font-size: 13px; color: #dbdee1; margin-bottom: 10px; }
+  .chat .img { border-radius: 4px; overflow: hidden; }
+  .imsg { width: 300px; margin-top: 18px; border-radius: 18px; overflow: hidden; background: #e9e9eb; font-family: system-ui, sans-serif; }
+  .imsg .cap { padding: 8px 12px 10px; font-size: 13px; color: #111; }
+  .imsg .cap small { display: block; color: #6b6b70; font-size: 12px; }
+  .imsg svg { display: block; width: 100%; height: auto; }
+  label.toggle { color: #8a9a9e; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Link preview options</h1>
+<p class="intro">
+  The picture shown when the site link is pasted into LinkedIn, Discord, iMessage or X. Each is a 1200 × 630 SVG
+  (<code>option-a.svg</code> … in this folder, made by <code>build.mjs</code>). Left: full size. Right: about how it shows up in a chat.
+  Design preview only: nothing here is wired into the site yet.
+  <br /><label class="toggle"><input type="checkbox" id="safe" /> show the safe area (the middle 1100 × 580)</label>
+</p>
+<div id="list"></div>
+
+<script>
+  const OPTIONS = [
+    ['a', 'Chip shower', 'Chips rain down and one bonks Lucky Byte on the head: giant pinprick eye, cyber lens knocked into the corner, tongue hanging out, stars circling.'],
+    ['b', 'Buried', 'A mountain of chips; only his head pokes out, cheeks stuffed like a hamster, a chip in his teeth, both eyes crossed looking at it.'],
+    ['c', 'Jackpot scream', 'A neon burst and chips exploding outward while he screams with both paws up, cyber eye flashing "21".'],
+    ['d', 'Minimal', 'The logo big and centred; a small, totally unbothered Lucky Byte (half-lidded, tongue blep) with a chip tower balanced on his head.'],
+    ['e', 'Glitch', 'A chip storm crashes his cyber eye: RGB split, ERR, sparks, a dizzy spiral eye and a wobbly drooling mouth.'],
+  ];
+
+  // Inline each SVG so it uses this page's web fonts, giving its ids a unique prefix per copy.
+  function inline(text, prefix) {
+    const ids = [...text.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    for (const id of ids) {
+      text = text
+        .replaceAll(`id="${id}"`, `id="${prefix}${id}"`)
+        .replaceAll(`url(#${id})`, `url(#${prefix}${id})`)
+        .replaceAll(`href="#${id}"`, `href="#${prefix}${id}"`);
+    }
+    return text.replace(/^<\?xml[^>]*>\s*/, '');
+  }
+
+  async function main() {
+    const list = document.getElementById('list');
+    for (const [k, name, desc] of OPTIONS) {
+      const src = await (await fetch(`option-${k}.svg?${Date.now()}`)).text();
+      const el = document.createElement('section');
+      el.className = 'opt';
+      el.id = `opt-${k}`;
+      el.innerHTML = `
+        <h2><span>${k.toUpperCase()}</span>${name}</h2>
+        <p>${desc}</p>
+        <div class="row">
+          <div>
+            <div class="label">full size · 1200 × 630 · <a href="option-${k}.svg" style="color:#00f0ff">open svg</a></div>
+            <div class="full">${inline(src, k + 'f-')}<div class="safe"></div></div>
+          </div>
+          <div>
+            <div class="label">in a chat · 400 px wide</div>
+            <div class="chat">
+              <div class="site">donkeytho.github.io</div>
+              <div class="ttl">Daily Blackjack</div>
+              <div class="desc">100 free credits every day. Bank your wins and climb the leaderboard.</div>
+              <div class="img">${inline(src, k + 's-')}</div>
+            </div>
+            <div class="imsg">${inline(src, k + 'm-')}<div class="cap">Daily Blackjack<small>donkeytho.github.io</small></div></div>
+          </div>
+        </div>`;
+      list.appendChild(el);
+    }
+  }
+  document.getElementById('safe').addEventListener('change', (e) => document.body.classList.toggle('show-safe', e.target.checked));
+  main();
+</script>
+</body>
+</html>
