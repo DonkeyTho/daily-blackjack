@@ -4,6 +4,7 @@ import { useResetCountdown } from '../hooks/useResetCountdown.ts';
 import { routeHref, type Route } from '../hooks/useRoute.ts';
 import { useServerStatus } from '../lib/server-status.ts';
 import { MuteButton } from './MuteButton.tsx';
+import { StreakFlame } from './StreakFlame.tsx';
 
 interface HeaderProps {
   route: Route;
@@ -48,6 +49,7 @@ export function Header({ route, signedIn, player }: HeaderProps) {
       </div>
 
       <div className="who">
+        {player?.username && player.streak && <StreakFlame streak={player.streak} />}
         {player?.username && <span className="username">{player.username}</span>}
         <MuteButton />
         {signedIn ? (

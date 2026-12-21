@@ -36,6 +36,31 @@ export interface PlayerSummary {
   roundsPlayed: number;
   /** The current game day (the date in New York). */
   day: string;
+  streak: Streak;
+}
+
+/** Days in a row (New York time) with at least one bet. */
+export interface Streak {
+  /** The streak as it stands: 0 once a whole day has gone by without a bet. */
+  days: number;
+  /** True once the player has bet today; false means today's bet would keep (or start) the streak. */
+  playedToday: boolean;
+  best: number;
+}
+
+/** The day before a "YYYY-MM-DD" date. */
+function dayBefore(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+export function currentStreak(profile: PlayerRecord['profile'], today: string): Streak {
+  const last = profile.streak_last_day;
+  const best = profile.best_streak ?? 0;
+  if (last === today) return { days: profile.streak_days, playedToday: true, best };
+  if (last === dayBefore(today)) return { days: profile.streak_days, playedToday: false, best };
+  return { days: 0, playedToday: false, best };
 }
 
 export interface GameSnapshot {
@@ -175,6 +200,7 @@ function snapshot(player: PlayerRecord, state: RoundState | null, roundId: strin
       bestRoundProfit: profile.best_round_profit,
       roundsPlayed: profile.rounds_played,
       day: player.day,
+      streak: currentStreak(profile, player.day),
     },
     round: state ? toPublicView(state) : null,
     roundId: state ? roundId : null,

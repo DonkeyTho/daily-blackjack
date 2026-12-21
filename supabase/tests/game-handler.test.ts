@@ -377,3 +377,49 @@ describe('delete-account', () => {
     await ok(other, { action: 'set-username', username: 'player1' });
   });
 });
+
+describe('streaks', () => {
+  async function shiftDays(id: string, by: number) {
+    // Moves the player's history back `by` days, as if it happened that long ago.
+    await db.query('update public.rounds set day = day - $2::integer where user_id = $1', [id, by]);
+    await db.query(
+      'update public.profiles set streak_last_day = streak_last_day - $2::integer where id = $1',
+      [id, by],
+    );
+  }
+
+  async function playHand(id: string) {
+    await stackShoe(id, '10S 9H 10D 8C');
+    const s = await ok(id, { action: 'deal', bet: 1 });
+    if (s.round!.phase !== 'settled') await ok(id, { action: 'act', roundId: s.roundId, move: 'stand' });
+    return (await ok(id, { action: 'state' })).player.streak;
+  }
+
+  it('starts at 0 and counts the first bet of the day', async () => {
+    const id = await createUser(db, 'player1', 100);
+    expect((await ok(id, { action: 'state' })).player.streak).toEqual({ days: 0, playedToday: false, best: 0 });
+    expect(await playHand(id)).toEqual({ days: 1, playedToday: true, best: 1 });
+    // More hands the same day don't add to it.
+    expect(await playHand(id)).toEqual({ days: 1, playedToday: true, best: 1 });
+  });
+
+  it('grows on consecutive days and is at risk, not lost, until a full day is missed', async () => {
+    const id = await createUser(db, 'player1', 100);
+    await playHand(id);
+    await shiftDays(id, 1);
+    expect((await ok(id, { action: 'state' })).player.streak).toEqual({ days: 1, playedToday: false, best: 1 });
+    expect(await playHand(id)).toEqual({ days: 2, playedToday: true, best: 2 });
+    await shiftDays(id, 1);
+    expect(await playHand(id)).toEqual({ days: 3, playedToday: true, best: 3 });
+  });
+
+  it('resets after a missed day but keeps the best', async () => {
+    const id = await createUser(db, 'player1', 100);
+    await playHand(id);
+    await shiftDays(id, 1);
+    await playHand(id);
+    await shiftDays(id, 2); // skipped a whole day
+    expect((await ok(id, { action: 'state' })).player.streak).toEqual({ days: 0, playedToday: false, best: 2 });
+    expect(await playHand(id)).toEqual({ days: 1, playedToday: true, best: 2 });
+  });
+});

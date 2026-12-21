@@ -1663,3 +1663,246 @@ a.btn {
 .btn-danger:hover:not(:disabled) {
   background: rgba(255, 31, 107, 0.15);
 }
+
+/* ---------------------------------------------------------------------------
+   Daily streak: an animated flame next to the player's name
+   --------------------------------------------------------------------------- */
+
+.streak {
+  --flame: #ff8a3d;
+  --flame-core: #ffe2a8;
+  --flame-glow: rgba(255, 138, 61, 0.55);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 3rem;
+  cursor: help;
+  outline: none;
+  flex-shrink: 0;
+}
+
+/* Colour tiers: 1, 3, 7, 14, 31, 100 days and a year. */
+.streak-ember { --flame: #ff8a3d; --flame-core: #ffe2a8; --flame-glow: rgba(255, 138, 61, 0.55); }
+.streak-spark { --flame: #f6ff3b; --flame-core: #fffbd0; --flame-glow: rgba(246, 255, 59, 0.5); }
+.streak-blaze { --flame: #3bff8f; --flame-core: #d6ffe8; --flame-glow: rgba(59, 255, 143, 0.5); }
+.streak-inferno { --flame: #00f0ff; --flame-core: #d4fdff; --flame-glow: rgba(0, 240, 255, 0.55); }
+.streak-plasma { --flame: #b46bff; --flame-core: #efe0ff; --flame-glow: rgba(180, 107, 255, 0.55); }
+.streak-supernova { --flame: #ff1f6b; --flame-core: #ffd3e2; --flame-glow: rgba(255, 31, 107, 0.6); }
+.streak-eternal { --flame: #ffd23b; --flame-core: #ffffff; --flame-glow: rgba(255, 255, 255, 0.6); }
+
+.flame,
+.streak-count {
+  grid-area: 1 / 1;
+}
+
+.flame {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 0 4px var(--flame-glow)) drop-shadow(0 0 10px var(--flame-glow));
+  animation: flame-flicker 1.6s ease-in-out infinite;
+}
+
+.flame-outer {
+  fill: var(--flame);
+}
+
+.flame-inner {
+  fill: var(--flame-core);
+  opacity: 0.9;
+  transform-origin: 50% 90%;
+  animation: flame-core 1.1s ease-in-out infinite alternate;
+}
+
+/* A year: the flame cycles through every colour. */
+.streak-eternal .flame {
+  animation: flame-flicker 1.6s ease-in-out infinite, flame-rainbow 4s linear infinite;
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(0.97, 1.05) skewX(-2deg); }
+  50% { transform: scale(1.02, 0.97) skewX(1.5deg); }
+  75% { transform: scale(0.98, 1.04) skewX(-1deg); }
+}
+
+@keyframes flame-core {
+  from { transform: scale(0.9, 0.92); opacity: 0.75; }
+  to { transform: scale(1.04, 1.06); opacity: 1; }
+}
+
+@keyframes flame-rainbow {
+  from { filter: drop-shadow(0 0 6px var(--flame-glow)) hue-rotate(0deg); }
+  to { filter: drop-shadow(0 0 6px var(--flame-glow)) hue-rotate(360deg); }
+}
+
+.streak-count {
+  /* Above the flame, whose animation puts it on its own layer. */
+  position: relative;
+  z-index: 1;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #07090b;
+  line-height: 1;
+}
+
+/* Three or four digits still fit inside the flame. */
+.streak-count.is-3 {
+  font-size: 0.72rem;
+}
+
+.streak-count.is-4 {
+  font-size: 0.58rem;
+}
+
+/* Not bet today yet: the fire burns low until the first hand. */
+.streak-at-risk .flame {
+  opacity: 0.55;
+  animation-duration: 2.6s;
+}
+
+/* No streak: an unlit, grey flame. */
+.streak-out .flame {
+  filter: none;
+  animation: none;
+}
+
+.streak-out .flame-outer {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+.streak-out .flame-inner {
+  display: none;
+}
+
+.streak-out .streak-count {
+  color: var(--muted);
+}
+
+/* The explanation, on hover or keyboard focus (and a tap on touch screens). */
+.streak-tip {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: -0.5rem;
+  z-index: 20;
+  width: 17rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem;
+  background: #0b0f12;
+  border: 1px solid var(--flame);
+  box-shadow: 0 0 16px var(--flame-glow), 0 10px 24px rgba(0, 0, 0, 0.6);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  pointer-events: none;
+}
+
+.streak-out .streak-tip {
+  border-color: var(--line);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.streak:hover .streak-tip,
+.streak:focus-visible .streak-tip,
+.streak:focus .streak-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.streak:focus-visible .flame {
+  outline: 1px dashed var(--flame);
+  outline-offset: 3px;
+}
+
+.streak-tip strong {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flame);
+}
+
+.streak-out .streak-tip strong {
+  color: var(--ink);
+}
+
+.streak-tip-alert {
+  color: var(--yellow);
+}
+
+.streak-tip-ok {
+  color: var(--green);
+}
+
+.streak-ladder {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-num);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.streak-rung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.streak-rung i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--flame);
+  box-shadow: 0 0 5px var(--flame-glow);
+}
+
+.streak-rung.is-current {
+  color: var(--ink);
+}
+
+.streak-rung.is-current i {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame,
+  .flame-inner,
+  .streak-eternal .flame {
+    animation: none;
+  }
+}
+
+/* Phones: the flame sits mid-row, so the explanation spans the width under the header instead. */
+@media (max-width: 640px) {
+  .header {
+    position: relative;
+  }
+  .streak {
+    position: static;
+  }
+  .streak-tip {
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: auto;
+  }
+}

@@ -246,3 +246,26 @@ describe('access from the browser roles', () => {
     }
   });
 });
+
+describe('streak backfill', () => {
+  it('works out current and best streaks from past rounds', async () => {
+    const { readFileSync } = await import('node:fs');
+    const id = await newUser('alice');
+    // Days played: 10 days ago, then 6, 5, 4 days ago (best 3), then yesterday and today (current 2).
+    for (const ago of [10, 6, 5, 4, 1, 0]) {
+      await db.query(
+        `insert into public.rounds (user_id, day, status, state, bet) values ($1, public.utc_today() - $2::integer, 'settled', '{}', 1)`,
+        [id, ago],
+      );
+    }
+    await db.query('update public.profiles set streak_days = 0, streak_last_day = null, best_streak = 0 where id = $1', [id]);
+    const sql = readFileSync(new URL('../migrations/20261223000000_streaks.sql', import.meta.url), 'utf8');
+    const backfill = sql.slice(sql.indexOf('with days as'), sql.indexOf(' where l.user_id = p.id;') + ' where l.user_id = p.id;'.length);
+    await db.exec(backfill);
+    const { rows } = await db.query<{ streak_days: number; best_streak: number; last: boolean }>(
+      'select streak_days, best_streak, streak_last_day = public.utc_today() as last from public.profiles where id = $1',
+      [id],
+    );
+    expect(rows[0]).toEqual({ streak_days: 2, best_streak: 3, last: true });
+  });
+});
