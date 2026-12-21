@@ -45,7 +45,8 @@ alter table public.rounds add constraint rounds_status_check check (status in ('
 -- The wallet check alone missed one case: another round dealt and pushed in between, leaving the
 -- balances where they were, and the slow request then saved an older shoe and replayed its cards.
 
-drop function public.start_round(uuid, bigint, integer, jsonb);
+-- The old four-argument version stays for now, so the game keeps working whichever of this
+-- migration and the new game function goes live first. Drop it in a later migration.
 
 create function public.start_round(
   p_user uuid,
@@ -128,3 +129,23 @@ revoke execute on function
 from public, anon, authenticated;
 
 grant execute on function public.start_round(uuid, bigint, integer, integer, jsonb) to service_role;
+
+-- The old version, until the new game function is deployed: same as before but with a bigint bet.
+create or replace function public.start_round(
+  p_user uuid,
+  p_expected_bank bigint,
+  p_expected_daily integer,
+  p_state jsonb
+)
+returns jsonb
+language sql
+set search_path = ''
+as $$
+  select public.start_round(
+    p_user,
+    p_expected_bank,
+    p_expected_daily,
+    (select (s.state ->> 'position')::integer from public.shoes s where s.user_id = p_user),
+    p_state
+  );
+$$;
