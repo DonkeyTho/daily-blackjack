@@ -36,5 +36,7 @@ export function dealerReaction(round: PublicRoundView | null): DealerReaction {
     const allBust = round.hands.every((h) => h.status === 'bust');
     return { mood: 'smug', line: allBust ? 'bust. unlucky!' : 'house wins this one' };
   }
+  // Came out even without a tie: one split hand won what another lost.
+  if (!outcomes.every((o) => o === 'push')) return { mood: 'idle', line: 'one up, one down. even' };
   return { mood: 'idle', line: 'push. go again?' };
 }

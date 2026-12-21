@@ -174,14 +174,21 @@ function RoundView({ round }: { round: PublicRoundView }) {
 
       <div className="hands">
         {round.hands.map((hand, i) => (
-          <HandView key={i} hand={hand} active={!settled && i === round.activeHand && round.phase === 'player'} />
+          <HandView
+            key={i}
+            hand={hand}
+            active={!settled && i === round.activeHand && round.phase === 'player'}
+            split={round.hands.length > 1}
+          />
         ))}
       </div>
     </>
   );
 }
 
-function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
+function HandView({ hand, active, split }: { hand: PublicHand; active: boolean; split: boolean }) {
+  // An ace and a ten after a split is 21, not a blackjack: say so, so the 1:1 payout isn't a surprise.
+  const splitTwentyOne = split && hand.cards.length === 2 && hand.total === 21;
   return (
     <div className={`hand ${active ? 'active' : ''} ${handResultClass(hand)}`}>
       <div className="hand-main">
@@ -198,6 +205,11 @@ function HandView({ hand, active }: { hand: PublicHand; active: boolean }) {
       <div className="seat-label">
         <span className="total">{hand.soft && hand.total < 21 ? `soft ${hand.total}` : hand.total}</span>
         {hand.doubled && <span>doubled</span>}
+        {splitTwentyOne && (
+          <span className="split-note" title="A 21 after a split isn't a blackjack, so it pays 1:1 instead of 3:2">
+            split 21 · pays 1:1
+          </span>
+        )}
         {hand.outcome && (
           <span className={`outcome outcome-${hand.outcome}`}>
             {OUTCOME_LABEL[hand.outcome]}
