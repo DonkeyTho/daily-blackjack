@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { Header } from './components/Header.tsx';
 import { Leaderboards } from './components/Leaderboards.tsx';
+import { Privacy } from './components/Privacy.tsx';
 import { ServerBanner } from './components/ServerBanner.tsx';
 import { SignIn } from './components/SignIn.tsx';
 import { Table } from './components/Table.tsx';
@@ -54,7 +55,13 @@ function GuestView({ route }: { route: Route }) {
     <>
       <Header route={route} signedIn={false} player={null} />
       <ServerBanner />
-      {route === 'leaderboards' ? <Leaderboards username={null} /> : <SignIn />}
+      {route === 'leaderboards' ? (
+        <Leaderboards username={null} />
+      ) : route === 'privacy' ? (
+        <Privacy signedIn={false} />
+      ) : (
+        <SignIn />
+      )}
     </>
   );
 }
@@ -68,6 +75,8 @@ function PlayerView({ session, route }: { session: Session; route: Route }) {
   let content;
   if (route === 'leaderboards') {
     content = <Leaderboards username={player?.username ?? null} />;
+  } else if (route === 'privacy') {
+    content = <Privacy signedIn />;
   } else if (!game.snapshot) {
     // While the server is down the banner says so; a second error box would only repeat it.
     content = server === 'down' ? null : game.error ? (

@@ -106,4 +106,8 @@ export class PgliteStore implements GameStore {
       throw err;
     }
   }
+
+  async deleteAccount(userId: string): Promise<void> {
+    await this.db.query('delete from auth.users where id = $1', [userId]);
+  }
 }

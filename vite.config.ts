@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { fileURLToPath } from 'node:url';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // The engine lives with the Edge Functions so the server can deploy it; the app imports it as @engine.
@@ -24,10 +24,37 @@ function versionFile(): Plugin {
   };
 }
 
+/**
+ * A Content Security Policy for the built site: only this site's own scripts run, and the page can
+ * only talk to Supabase. If someone ever got a script tag into the page, the browser would refuse to
+ * run it, and couldn't send a player's session anywhere else. GitHub Pages can't send headers, so it
+ * goes in a <meta> tag. Build only: the dev server injects inline scripts for hot reload.
+ */
+function contentSecurityPolicy(supabaseUrl: string | undefined): Plugin {
+  const supabase = supabaseUrl ? new URL(supabaseUrl).origin : '';
+  const policy = [
+    "default-src 'self'",
+    "script-src 'self'",
+    // React sets a few style properties at runtime (chip colours).
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    'font-src https://fonts.gstatic.com',
+    "img-src 'self' data:",
+    `connect-src 'self' ${supabase}`.trim(),
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ');
+  return {
+    name: 'content-security-policy',
+    apply: 'build',
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy }, injectTo: 'head-prepend' }],
+  };
+}
+
 // GitHub Pages serves the site from /<repo-name>/.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: '/daily-blackjack/',
-  plugins: [react(), versionFile()],
+  plugins: [react(), versionFile(), contentSecurityPolicy(loadEnv(mode, process.cwd()).VITE_SUPABASE_URL)],
   define: { __BUILD_ID__: JSON.stringify(buildId) },
   resolve: {
     alias: { '@engine': engine },
@@ -39,4 +66,4 @@ export default defineConfig({
       exclude: ['**/*.test.ts', '**/test-helpers.ts', 'supabase/functions/game/index.ts', 'supabase/functions/game/supabase-store.ts'],
     },
   },
-});
+}));

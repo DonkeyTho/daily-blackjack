@@ -30,6 +30,16 @@ export async function callGame(request: GameRequest): Promise<GameSnapshot> {
   }
 }
 
+/**
+ * Deletes the signed-in player's account and all their game data on the server, then signs out
+ * this browser. Cannot be undone.
+ */
+export async function deleteAccount(): Promise<void> {
+  await invokeGame({ action: 'delete-account', confirm: 'DELETE' });
+  // The account is gone, so only the session saved in this browser is left to clear.
+  await supabase.auth.signOut({ scope: 'local' });
+}
+
 async function invokeGame(request: GameRequest): Promise<GameSnapshot> {
   const { data, error } = await supabase.functions.invoke<GameSnapshot>('game', { body: request });
   if (!error && data) return data;

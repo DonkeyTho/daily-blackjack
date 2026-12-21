@@ -44,4 +44,10 @@ export class SupabaseStore implements GameStore {
     if (error?.code === '23505') throw new StoreError('taken', 'Username is taken');
     if (error) throw new Error(error.message);
   }
+
+  async deleteAccount(userId: string): Promise<void> {
+    // A hard delete: Supabase Auth removes the user and its linked identities (GitHub, Google).
+    const { error } = await this.db.auth.admin.deleteUser(userId);
+    if (error) throw new Error(error.message);
+  }
 }

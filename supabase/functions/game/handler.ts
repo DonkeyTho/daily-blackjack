@@ -16,12 +16,15 @@ import { checkUsername } from './username.ts';
  *   deal          start a round with a bet
  *   act           take an action on the round in progress
  *   set-username  choose the name shown on the leaderboards
+ *   delete-account  delete the player's account and everything stored about them, for good
+ *                   (must send confirm: "DELETE")
  */
 export type GameRequest =
   | { action: 'state' }
   | { action: 'deal'; bet: number }
   | { action: 'act'; roundId: string; move: ActionType }
-  | { action: 'set-username'; username: string };
+  | { action: 'set-username'; username: string }
+  | { action: 'delete-account'; confirm: 'DELETE' };
 
 export interface PlayerSummary {
   username: string | null;
@@ -56,7 +59,7 @@ export type ErrorCode =
 
 export interface GameResponse {
   status: number;
-  body: GameSnapshot | { error: { code: ErrorCode; message: string } };
+  body: GameSnapshot | { deleted: true } | { error: { code: ErrorCode; message: string } };
 }
 
 const MOVES: readonly ActionType[] = ['hit', 'stand', 'double', 'split', 'surrender', 'insurance', 'decline-insurance'];
@@ -76,6 +79,11 @@ class HttpError extends Error {
 export async function handleGame(store: GameStore, userId: string, body: unknown): Promise<GameResponse> {
   try {
     const request = parseRequest(body);
+    if (request.action === 'delete-account') {
+      // Removes the sign-in account; the profile, wallets, shoe and rounds go with it (on delete cascade).
+      await store.deleteAccount(userId);
+      return { status: 200, body: { deleted: true } };
+    }
     const snapshot = await dispatch(store, userId, request);
     return { status: 200, body: snapshot };
   } catch (err) {
@@ -90,7 +98,11 @@ export async function handleGame(store: GameStore, userId: string, body: unknown
   }
 }
 
-async function dispatch(store: GameStore, userId: string, request: GameRequest): Promise<GameSnapshot> {
+async function dispatch(
+  store: GameStore,
+  userId: string,
+  request: Exclude<GameRequest, { action: 'delete-account' }>,
+): Promise<GameSnapshot> {
   const player = await loadPlayer(store, userId);
 
   switch (request.action) {
@@ -192,8 +204,11 @@ function parseRequest(body: unknown): GameRequest {
     case 'set-username':
       if (typeof b.username !== 'string') throw badRequest('"username" is required');
       return { action: 'set-username', username: b.username };
+    case 'delete-account':
+      if (b.confirm !== 'DELETE') throw badRequest('Send confirm: "DELETE" to delete your account');
+      return { action: 'delete-account', confirm: 'DELETE' };
     default:
-      throw badRequest('"action" must be one of: state, deal, act, set-username');
+      throw badRequest('"action" must be one of: state, deal, act, set-username, delete-account');
   }
 }
 
