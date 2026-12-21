@@ -44,7 +44,8 @@ export async function enabledProviders(): Promise<Provider[]> {
     const res = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key ?? '' } });
     if (!res.ok) return ['github'];
     const settings = (await res.json()) as { external?: Partial<Record<Provider, boolean>> };
-    const on = (['github', 'google'] as const).filter((p) => settings.external?.[p]);
+    // Most popular first: the first button is the highlighted one.
+    const on = (['google', 'github'] as const).filter((p) => settings.external?.[p]);
     return on.length > 0 ? on : ['github'];
   } catch {
     return ['github'];
