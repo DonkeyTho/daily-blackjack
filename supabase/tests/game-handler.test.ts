@@ -347,3 +347,33 @@ describe('fixes from the bug hunt', () => {
     await ok(id, { action: 'deal', bet: 10 });
   });
 });
+
+describe('delete-account', () => {
+  it('needs an explicit confirmation', async () => {
+    const id = await createUser(db, 'player1', 100);
+    expect(await fails(id, { action: 'delete-account' })).toEqual({ status: 400, code: 'BAD_REQUEST' });
+    expect(await fails(id, { action: 'delete-account', confirm: 'yes' })).toEqual({ status: 400, code: 'BAD_REQUEST' });
+    expect((await ok(id, { action: 'state' })).player.username).toBe('player1');
+  });
+
+  it('removes the account and all of its game data, even mid-round, and frees the name', async () => {
+    const id = await createUser(db, 'player1', 100);
+    const other = await createUser(db, 'player2', 50);
+    await ok(id, { action: 'deal', bet: 10 });
+
+    const res = await handleGame(store, id, { action: 'delete-account', confirm: 'DELETE' });
+    expect(res).toEqual({ status: 200, body: { deleted: true } });
+
+    for (const table of ['auth.users', 'public.profiles']) {
+      const { rows } = await db.query(`select 1 from ${table} where id = $1`, [id]);
+      expect(rows, table).toEqual([]);
+    }
+    for (const table of ['public.daily_wallets', 'public.shoes', 'public.rounds']) {
+      const { rows } = await db.query(`select 1 from ${table} where user_id = $1`, [id]);
+      expect(rows, table).toEqual([]);
+    }
+    // Nobody else is touched, and the old name can be taken again.
+    expect((await ok(other, { action: 'state' })).player.bank).toBe(50);
+    await ok(other, { action: 'set-username', username: 'player1' });
+  });
+});

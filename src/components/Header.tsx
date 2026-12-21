@@ -1,5 +1,5 @@
 import type { GameSnapshot } from '../lib/api.ts';
-import { signInWithGitHub, supabase } from '../lib/supabase.ts';
+import { supabase } from '../lib/supabase.ts';
 import { useResetCountdown } from '../hooks/useResetCountdown.ts';
 import { routeHref, type Route } from '../hooks/useRoute.ts';
 import { useServerStatus } from '../lib/server-status.ts';
@@ -55,14 +55,15 @@ export function Header({ route, signedIn, player }: HeaderProps) {
             Sign out
           </button>
         ) : (
-          <button
-            className="btn btn-quiet"
-            onClick={() => void signInWithGitHub()}
-            disabled={serverDown}
-            title={serverDown ? "Sign-in is off while the game server is down" : undefined}
+          // Goes to the home page, which has a button for each way to sign in.
+          <a
+            className={`btn btn-quiet ${serverDown ? 'is-disabled' : ''}`}
+            href={routeHref('table')}
+            aria-disabled={serverDown || undefined}
+            title={serverDown ? 'Sign-in is off while the game server is down' : undefined}
           >
             Sign in
-          </button>
+          </a>
         )}
       </div>
     </header>

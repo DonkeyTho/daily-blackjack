@@ -33,6 +33,8 @@ export interface GameStore {
   startRound(userId: string, expected: Wallet, expectedShoePosition: number | null, state: RoundState): Promise<SavedRound>;
   advanceRound(userId: string, roundId: string, expectedVersion: number, state: RoundState): Promise<SavedRound>;
   setUsername(userId: string, username: string): Promise<void>;
+  /** Deletes the player's sign-in account and, through cascades, all their game data. */
+  deleteAccount(userId: string): Promise<void>;
 }
 
 export type StoreErrorKind = 'conflict' | 'not-found' | 'taken';
