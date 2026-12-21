@@ -9,6 +9,10 @@ export interface PlayerRecord {
     peak_reached_at: string | null;
     best_round_profit: number;
     rounds_played: number;
+    /** Game days in a row with a bet, as of `streak_last_day`. */
+    streak_days: number;
+    streak_last_day: string | null;
+    best_streak: number;
   };
   /** Today's game day: the date in New York, e.g. "2026-12-19". */
   day: string;

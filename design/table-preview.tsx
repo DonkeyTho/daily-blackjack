@@ -1,6 +1,7 @@
 // Dev-only preview: the real Table, played locally on the engine with no sign-in or server.
 // Open /daily-blackjack/design/table-preview.html on the dev server.
 // Add ?cards=AS,9H,KD,7C to stack the next deal (player, dealer up, player, dealer hole, then draws).
+// Add ?streak=12 for a 12-day streak (and &today=0 to show it at risk).
 import { StrictMode, useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
@@ -20,7 +21,8 @@ import type { GameController } from '../src/hooks/useGame.ts';
 import type { GameRequest } from '../src/lib/api.ts';
 import '../src/index.css';
 
-const stacked = new URLSearchParams(location.search).get('cards');
+const params = new URLSearchParams(location.search);
+const stacked = params.get('cards');
 
 // A dev-only entry point, not a component module, so fast refresh doesn't apply.
 // eslint-disable-next-line react-refresh/only-export-components
@@ -68,6 +70,11 @@ function Preview() {
         bestRoundProfit: 0,
         roundsPlayed: 0,
         day: '2026-12-20',
+        streak: {
+          days: Number(params.get('streak') ?? 5),
+          playedToday: params.get('today') !== '0',
+          best: Math.max(Number(params.get('streak') ?? 5), Number(params.get('best') ?? 0)),
+        },
       },
       round: state ? toPublicView(state) : null,
       roundId,
