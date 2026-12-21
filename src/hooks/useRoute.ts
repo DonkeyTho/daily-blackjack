@@ -5,7 +5,7 @@ export type Route = 'table' | 'leaderboards';
 // Hash routes (#/leaderboards) work on GitHub Pages without any server rewrites,
 // and give each screen a link that can be shared.
 function readRoute(): Route {
-  return window.location.hash.replace(/^#\/?/, '') === 'leaderboards' ? 'leaderboards' : 'table';
+  return window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '') === 'leaderboards' ? 'leaderboards' : 'table';
 }
 
 export function routeHref(route: Route): string {

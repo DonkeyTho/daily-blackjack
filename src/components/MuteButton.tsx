@@ -15,8 +15,9 @@ export function MuteButton() {
     <button
       className={`btn btn-quiet mute ${muted ? 'is-muted' : ''}`}
       onClick={toggle}
+      // A toggle: the name stays the same and aria-pressed says whether it's on.
       aria-pressed={!muted}
-      aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+      aria-label="Sound"
       title={muted ? 'Sound off' : 'Sound on'}
     >
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">

@@ -26,8 +26,11 @@ export interface SavedRound {
 /** Persistence used by the game handler. Production uses Supabase; tests use PGlite. */
 export interface GameStore {
   getPlayer(userId: string): Promise<PlayerRecord | null>;
-  /** Saves a new round. `expected` is the wallet the round was dealt from. */
-  startRound(userId: string, expected: Wallet, state: RoundState): Promise<SavedRound>;
+  /**
+   * Saves a new round. `expected` is the wallet the round was dealt from, and `expectedShoePosition`
+   * the position of the saved shoe it was dealt from (null if the player had no shoe yet).
+   */
+  startRound(userId: string, expected: Wallet, expectedShoePosition: number | null, state: RoundState): Promise<SavedRound>;
   advanceRound(userId: string, roundId: string, expectedVersion: number, state: RoundState): Promise<SavedRound>;
   setUsername(userId: string, username: string): Promise<void>;
 }

@@ -16,11 +16,12 @@ export class SupabaseStore implements GameStore {
     return (data as PlayerRecord | null) ?? null;
   }
 
-  async startRound(userId: string, expected: Wallet, state: RoundState): Promise<SavedRound> {
+  async startRound(userId: string, expected: Wallet, expectedShoePosition: number | null, state: RoundState): Promise<SavedRound> {
     const { data, error } = await this.db.rpc('start_round', {
       p_user: userId,
       p_expected_bank: expected.bank,
       p_expected_daily: expected.daily,
+      p_expected_shoe_position: expectedShoePosition,
       p_state: state,
     });
     if (error) throw storeErrorFromPostgres(error.code, error.message);

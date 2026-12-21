@@ -1,3 +1,4 @@
+import { reportServerTrouble, reportServerUp } from './server-status.ts';
 import { supabase } from './supabase.ts';
 
 export type Board = 'all-time' | 'current';
@@ -37,6 +38,17 @@ export interface BoardData<B extends Board> {
 
 /** Reads a leaderboard through the public Data API (row-level security allows these views). */
 export async function fetchBoard<B extends Board>(board: B, username: string | null): Promise<BoardData<B>> {
+  try {
+    const data = await readBoard(board, username);
+    reportServerUp();
+    return data;
+  } catch (err) {
+    reportServerTrouble();
+    throw new Error("Couldn't reach the leaderboard. Try again in a moment.", { cause: err });
+  }
+}
+
+async function readBoard<B extends Board>(board: B, username: string | null): Promise<BoardData<B>> {
   const view = VIEW[board];
   const top = await supabase.from(view).select('*').order('rank').order('username').limit(TOP_N);
   if (top.error) throw new Error(top.error.message);

@@ -269,3 +269,81 @@ describe('usernames', () => {
     }
   });
 });
+
+describe('fixes from the bug hunt', () => {
+  it("doesn't let yesterday's daily credits pay for a split after midnight", async () => {
+    const id = await createUser(db, 'player1', 100);
+    await stackShoe(id, '8S 9H 8D 7C 3S 2H 10D 10C 10S 10H');
+    const dealt = await ok(id, { action: 'deal', bet: 25 });
+    expect(dealt.round!.wallet).toEqual({ daily: 75, bank: 100 });
+
+    // Midnight in New York: the round and its wallet row now belong to yesterday.
+    await db.query('update public.daily_wallets set day = day - 1 where user_id = $1', [id]);
+    await db.query('update public.rounds set day = day - 1 where user_id = $1', [id]);
+
+    const split = await ok(id, { action: 'act', roundId: dealt.roundId, move: 'split' });
+    expect(split.round!.wagered).toEqual({ fromDaily: 25, fromBank: 25 });
+    expect(split.player.bank).toBe(75);
+    // Today's fresh credits are untouched.
+    expect(split.player.daily).toBe(100);
+  });
+
+  it('refuses a split after midnight when the bank alone cannot cover it', async () => {
+    const id = await createUser(db, 'player1', 0);
+    await stackShoe(id, '8S 9H 8D 7C 3S 2H 10D 10C');
+    const dealt = await ok(id, { action: 'deal', bet: 25 });
+    await db.query('update public.daily_wallets set day = day - 1 where user_id = $1', [id]);
+    await db.query('update public.rounds set day = day - 1 where user_id = $1', [id]);
+    expect(await fails(id, { action: 'act', roundId: dealt.roundId, move: 'split' })).toEqual({
+      status: 400,
+      code: 'ILLEGAL_ACTION',
+    });
+  });
+
+  it('rejects a deal made from a shoe that has moved on since it was read', async () => {
+    const id = await createUser(db, 'player1', 50);
+    await stackShoe(id, '10S 7D 10H 7C 10D 7S 10C 7H');
+    const stale = (await store.getPlayer(id))!;
+    await ok(id, { action: 'deal', bet: 10 }); // 17 v 17, stand: a push leaves the wallet as it was
+    // (the deal above settles only after a stand)
+    const round = (await store.getPlayer(id))!.round!;
+    await ok(id, { action: 'act', roundId: round.id, move: 'stand' });
+
+    const { startRound } = await import('../functions/_shared/engine/index.ts');
+    const replay = startRound({ wallet: { daily: stale.daily, bank: stale.profile.bank }, shoe: stale.shoe, bet: 10 });
+    await expect(
+      store.startRound(id, { daily: stale.daily, bank: stale.profile.bank }, stale.shoe?.position ?? null, replay),
+    ).rejects.toMatchObject({ kind: 'conflict' });
+  });
+
+  it('accepts bets beyond the 32-bit integer range', async () => {
+    const id = await createUser(db, 'whale', 3_000_000_000);
+    const s = await ok(id, { action: 'deal', bet: 2_200_000_000 });
+    expect(s.round!.hands[0]!.bet).toBe(2_200_000_000);
+  });
+
+  it('rejects names with no letter or digit, and filter look-alikes', async () => {
+    const id = await createUser(db, null);
+    for (const username of ['___', 'FVCK', 'shlt_happens', 'NlGGER', 'phuck', 'm0d', 'Owner']) {
+      expect(await fails(id, { action: 'set-username', username }), username).toEqual({ status: 400, code: 'USERNAME_INVALID' });
+    }
+    for (const name of ['Pilot', 'Devin', 'Modern', 'Philly_Cheese', 'Silvia', 'Ownership']) {
+      expect(checkUsername(name), name).toBe(null);
+    }
+  });
+
+  it('can void a stuck round and refund what was staked', async () => {
+    const id = await createUser(db, 'player1', 100);
+    await stackShoe(id, '8S 9H 8D 7C 3S 2H 10D 10C 10S 10H');
+    const dealt = await ok(id, { action: 'deal', bet: 25 });
+    // Someone edits the bank by hand mid-round: every move now fails its balance check.
+    await db.query('update public.profiles set bank = bank + 5 where id = $1', [id]);
+    expect((await fails(id, { action: 'act', roundId: dealt.roundId, move: 'stand' })).code).toBe('CONFLICT');
+
+    await db.query('select public.void_round($1)', [id]);
+    const after = await ok(id, { action: 'state' });
+    expect(after.round).toBeNull();
+    expect(after.player.bank).toBe(130); // 105 + the 25 staked
+    await ok(id, { action: 'deal', bet: 10 });
+  });
+});

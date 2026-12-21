@@ -73,6 +73,9 @@ function PlayerView({ session, route }: { session: Session; route: Route }) {
     content = server === 'down' ? null : game.error ? (
       <section className="panel intro">
         <p className="error">{game.error}</p>
+        <button className="btn" onClick={game.reload}>
+          Try again
+        </button>
       </section>
     ) : (
       <p className="loading">Shuffling…</p>

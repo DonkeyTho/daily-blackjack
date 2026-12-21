@@ -118,7 +118,7 @@ async function dispatch(store: GameStore, userId: string, request: GameRequest):
       if (player.round) throw new HttpError(409, 'ROUND_IN_PROGRESS', 'Finish the round in progress first');
       const wallet = { daily: player.daily, bank: player.profile.bank };
       const state = startRound({ wallet, shoe: player.shoe, bet: request.bet });
-      const saved = await store.startRound(userId, wallet, state);
+      const saved = await store.startRound(userId, wallet, player.shoe?.position ?? null, state);
       return snapshot(await loadPlayer(store, userId), state, saved.id);
     }
 
@@ -128,6 +128,9 @@ async function dispatch(store: GameStore, userId: string, request: GameRequest):
         throw new HttpError(409, 'NO_ACTIVE_ROUND', 'That round is no longer in progress');
       }
       const current = activeRoundState(player)!;
+      // A round dealt before midnight (New York) keeps going, but yesterday's unused daily credits
+      // have expired: any further stake (double, split, insurance) comes from the bank.
+      if (round.day !== player.day) current.wallet = { ...current.wallet, daily: 0 };
       const next = applyAction(current, request.move);
       await store.advanceRound(userId, round.id, round.version, next);
       return snapshot(await loadPlayer(store, userId), next, round.id);
@@ -178,7 +181,7 @@ function parseRequest(body: unknown): GameRequest {
     case 'state':
       return { action: 'state' };
     case 'deal':
-      if (typeof b.bet !== 'number' || !Number.isInteger(b.bet)) throw badRequest('"bet" must be a whole number');
+      if (typeof b.bet !== 'number' || !Number.isSafeInteger(b.bet)) throw badRequest('"bet" must be a whole number');
       return { action: 'deal', bet: b.bet };
     case 'act':
       if (typeof b.roundId !== 'string') throw badRequest('"roundId" is required');

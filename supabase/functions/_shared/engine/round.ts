@@ -72,7 +72,10 @@ export function startRound(input: StartRoundInput): RoundState {
   const wallet = { ...input.wallet };
   const { bet } = input;
 
-  if (!Number.isInteger(bet)) throw new RuleError('INVALID_AMOUNT', 'Bet must be a whole number');
+  for (const amount of [wallet.daily, wallet.bank]) {
+    if (!Number.isSafeInteger(amount) || amount < 0) throw new RuleError('INVALID_AMOUNT', 'Wallet amounts must be whole numbers');
+  }
+  if (!Number.isSafeInteger(bet)) throw new RuleError('INVALID_AMOUNT', 'Bet must be a whole number');
   if (bet < rules.minBet) throw new RuleError('BET_TOO_SMALL', `Minimum bet is ${rules.minBet}`);
   if (bet > totalCredits(wallet)) throw new RuleError('INSUFFICIENT_CREDITS', 'Not enough credits');
 
@@ -214,7 +217,10 @@ export function legalActions(state: RoundState): ActionType[] {
   actions.push('hit', 'stand');
   if (twoCards && canAfford && (!hand.fromSplit || rules.doubleAfterSplit)) actions.push('double');
   if (canSplit) actions.push('split');
-  if (rules.lateSurrender && twoCards && state.hands.length === 1 && !hand.fromSplit) actions.push('surrender');
+  // Surrender gives back half the bet, rounded down: on a 1-credit bet that is nothing, so it isn't offered.
+  if (rules.lateSurrender && twoCards && state.hands.length === 1 && !hand.fromSplit && hand.bet >= 2) {
+    actions.push('surrender');
+  }
   return actions;
 }
 
