@@ -166,6 +166,21 @@ describe('dealerReaction', () => {
     expect(dealerReaction(view(applyAction(deal('10S AH 9D KC'), 'insurance'))).line).toBe('insured. smart');
   });
 
+  it("doesn't call it a push when split hands win and lose the same", () => {
+    // Split jacks against the dealer's 19: J 3 9 busts, then J A makes 21 (not a blackjack) and wins 1:1.
+    let s = deal('JH KC JS 9C 3D 9H AH');
+    s = applyAction(s, 'split');
+    s = applyAction(s, 'hit');
+    const v = view(s);
+    expect(v.phase).toBe('settled');
+    expect(v.hands.map((h) => h.outcome)).toEqual(['lose', 'win']);
+    expect(dealerReaction(v)).toEqual({ mood: 'idle', line: 'one up, one down. even' });
+  });
+
+  it('still calls a real tie a push', () => {
+    expect(dealerReaction(view(applyAction(deal('10S 9H 9D 10C'), 'stand'))).line).toBe('push. go again?');
+  });
+
   it('is annoyed when the player wins', () => {
     expect(dealerReaction(view(applyAction(deal('10S 9H 9D 8C'), 'stand'))).mood).toBe('annoyed');
   });

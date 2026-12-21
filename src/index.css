@@ -1906,3 +1906,13 @@ a.btn {
     width: auto;
   }
 }
+
+/* "split 21 · pays 1:1": why an ace and a ten after a split isn't paid as a blackjack. */
+.split-note {
+  font-family: var(--font-num);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+  cursor: help;
+}
